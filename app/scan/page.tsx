@@ -1,24 +1,41 @@
 'use client'
 
-import { useState, useRef } from 'react'
-import { Camera, Upload, Loader2, CheckCircle, AlertCircle } from 'lucide-react'
-import { InvoiceData } from '@/lib/mistral'
+import { useState, useRef, ChangeEvent } from 'react'
+import { Camera, Upload, Loader2, CheckCircle2, AlertCircle, Save, ArrowLeft, Building2, Calculator, Mail, Download, FileText, Plus, Trash2 } from 'lucide-react'
 import { saveInvoice } from '@/app/actions/invoices'
+import { sendInvoiceEmail } from '@/app/actions/email'
+import { InvoiceData } from '@/lib/mistral'
+import Link from 'next/link'
+import { cn } from '@/lib/utils'
 
 export default function ScanPage() {
-    const [loading, setLoading] = useState(false)
-    const [saving, setSaving] = useState(false)
-    const [result, setResult] = useState<InvoiceData | null>(null)
+    const [step, setStep] = useState<'scan' | 'edit' | 'preview'>('scan')
+    const [isScanning, setIsScanning] = useState(false)
     const [error, setError] = useState<string | null>(null)
+    const [result, setResult] = useState<InvoiceData | null>(null)
     const fileInputRef = useRef<HTMLInputElement>(null)
 
-    const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0]
+    // Form State
+    const [formData, setFormData] = useState<InvoiceData | null>(null)
+
+    // UI Features State
+    const [isB2B, setIsB2B] = useState(false)
+    const [vatMode, setVatMode] = useState<'TTC' | 'HT'>('TTC')
+    const [isSaving, setIsSaving] = useState(false)
+
+    // Email State
+    const [showEmailModal, setShowEmailModal] = useState(false)
+    const [emailTo, setEmailTo] = useState('')
+    const [isSending, setIsSending] = useState(false)
+
+    const handleFileUpload = async (event: ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0]
         if (!file) return
 
-        setLoading(true)
+        setIsScanning(true)
         setError(null)
         setResult(null)
+        setFormData(null)
 
         const formData = new FormData()
         formData.append('file', file)
@@ -29,139 +46,596 @@ export default function ScanPage() {
                 body: formData,
             })
 
-            if (!response.ok) throw new Error('Erreur lors de l\'analyse')
-
             const data = await response.json()
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Failed to scan invoice')
+            }
+
             setResult(data)
+            // Ensure items array exists
+            setFormData({ ...data, items: data.items || [] })
+            setStep('edit')
         } catch (err) {
-            setError('Impossible d\'analyser la facture. Veuillez réessayer.')
-            console.error(err)
+            setError(err instanceof Error ? err.message : 'Une erreur est survenue')
         } finally {
-            setLoading(false)
+            setIsScanning(false)
         }
+    }
+
+    const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+        if (!formData) return
+        const { name, value } = e.target
+        setFormData(prev => prev ? ({ ...prev, [name]: value }) : null)
+    }
+
+    const handleAmountChange = (e: ChangeEvent<HTMLInputElement>) => {
+        if (!formData) return
+        const { name, value } = e.target
+        const numValue = parseFloat(value)
+        setFormData(prev => prev ? ({ ...prev, [name]: isNaN(numValue) ? 0 : numValue }) : null)
+    }
+
+    // --- LINE ITEMS MANAGEMENT ---
+    const handleAddItem = () => {
+        setFormData(prev => {
+            if (!prev) return null
+            const newItems = [...(prev.items || []), {
+                description: '',
+                quantity: 1,
+                unit_price: 0,
+                total: 0,
+                tax_rate: 21
+            }]
+            return { ...prev, items: newItems }
+        })
+    }
+
+    const handleItemChange = (index: number, field: keyof NonNullable<InvoiceData['items']>[0], value: any) => {
+        setFormData(prev => {
+            if (!prev) return null
+            const newItems = [...(prev.items || [])]
+            newItems[index] = { ...newItems[index], [field]: value }
+
+            // Auto-calc total line if quantity or price changes
+            if (field === 'quantity' || field === 'unit_price') {
+                newItems[index].total = newItems[index].quantity * newItems[index].unit_price
+            }
+
+            return { ...prev, items: newItems }
+        })
+    }
+
+    const handleRemoveItem = (index: number) => {
+        setFormData(prev => {
+            if (!prev) return null
+            const newItems = [...(prev.items || [])]
+            newItems.splice(index, 1)
+            return { ...prev, items: newItems }
+        })
+    }
+
+    const recalculateTotalFromItems = () => {
+        if (!formData || !formData.items) return
+
+        const totalExclTax = formData.items.reduce((acc, item) => acc + (item.total || 0), 0)
+        const totalTax = formData.items.reduce((acc, item) => {
+            const rate = item.tax_rate || 21
+            return acc + ((item.total || 0) * (rate / 100))
+        }, 0)
+
+        setFormData(prev => prev ? ({
+            ...prev,
+            total_amount: parseFloat((totalExclTax + totalTax).toFixed(2)),
+            tax_amount: parseFloat(totalTax.toFixed(2))
+        }) : null)
+    }
+    // -----------------------------
+
+    const applyVatRate = (rate: number) => {
+        if (!formData) return
+
+        let newTotal = 0
+        let newTax = 0
+        const baseAmount = formData.total_amount || 0
+
+        if (vatMode === 'TTC') {
+            newTotal = baseAmount
+            newTax = baseAmount - (baseAmount / (1 + rate / 100))
+        } else {
+            newTax = baseAmount * (rate / 100)
+            newTotal = baseAmount + newTax
+        }
+
+        setFormData(prev => prev ? ({
+            ...prev,
+            total_amount: parseFloat(newTotal.toFixed(2)),
+            tax_amount: parseFloat(newTax.toFixed(2))
+        }) : null)
     }
 
     const handleSave = async () => {
-        if (!result) return
-        setSaving(true)
+        if (!formData) return
+
+        if (!formData.total_amount || formData.total_amount <= 0) {
+            alert("Le montant total est obligatoire.")
+            return
+        }
+
+        setIsSaving(true)
         try {
-            await saveInvoice(result)
-            // Redirect happens in action
-        } catch (err) {
-            console.error(err)
-            setError('Erreur lors de l\'enregistrement.')
-            setSaving(false)
+            await saveInvoice(formData)
+            setStep('preview')
+        } catch (e) {
+            console.error(e)
+            alert("Erreur lors de la sauvegarde.")
+        } finally {
+            setIsSaving(false)
         }
     }
 
+    const handleSendEmail = async () => {
+        if (!emailTo || !formData) return
+
+        setIsSending(true)
+        try {
+            await sendInvoiceEmail(emailTo, formData)
+            alert("Email envoyé avec succès !")
+            setShowEmailModal(false)
+        } catch (e) {
+            alert("Erreur lors de l'envoi.")
+        } finally {
+            setIsSending(false)
+        }
+    }
+
+    const downloadXml = () => {
+        alert("Le fichier XML est disponible dans votre Tableau de Bord.")
+    }
+
     return (
-        <div className="p-4 h-full flex flex-col">
-            <h1 className="text-2xl font-bold text-slate-900 mb-6">Scanner</h1>
+        <div className="p-4 space-y-6 pb-24">
+            <header className="flex items-center gap-3">
+                <Link href="/" className="p-2 hover:bg-slate-100 rounded-full transition-colors">
+                    <ArrowLeft className="w-5 h-5 text-slate-600" />
+                </Link>
+                <h1 className="text-2xl font-bold text-slate-900">
+                    {step === 'scan' ? 'Scanner' : step === 'edit' ? 'Vérification' : 'Aperçu'}
+                </h1>
+            </header>
 
-            {!result && !loading && (
-                <div className="flex-1 flex flex-col gap-4">
-                    <div className="flex-1 bg-slate-900 rounded-2xl flex flex-col items-center justify-center relative overflow-hidden group cursor-pointer"
-                        onClick={() => fileInputRef.current?.click()}>
-                        <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors" />
-                        <Camera className="w-16 h-16 text-white mb-4 relative z-10 opacity-80" />
-                        <p className="text-white font-medium relative z-10">Prendre une photo</p>
-                    </div>
-
-                    <button
-                        onClick={() => fileInputRef.current?.click()}
-                        className="bg-white border-2 border-dashed border-slate-300 rounded-xl p-6 flex flex-col items-center justify-center hover:bg-slate-50 hover:border-blue-400 transition-colors"
-                    >
-                        <Upload className="w-8 h-8 text-slate-400 mb-2" />
-                        <span className="text-slate-600 font-medium">Importer un fichier</span>
-                        <span className="text-slate-400 text-xs mt-1">PDF, JPG, PNG (Max 5MB)</span>
-                    </button>
-
-                    <input
-                        type="file"
-                        ref={fileInputRef}
-                        className="hidden"
-                        accept="image/*,.pdf"
-                        onChange={handleFileSelect}
-                    />
-                </div>
-            )}
-
-            {loading && (
-                <div className="flex-1 flex flex-col items-center justify-center text-center">
-                    <Loader2 className="w-12 h-12 text-blue-600 animate-spin mb-4" />
-                    <h3 className="text-lg font-semibold text-slate-900">Analyse en cours...</h3>
-                    <p className="text-slate-500 max-w-xs mt-2">Notre IA extrait les données de votre facture. Cela peut prendre quelques secondes.</p>
-                </div>
-            )}
-
-            {error && (
-                <div className="flex-1 flex flex-col items-center justify-center text-center">
-                    <div className="bg-red-50 p-4 rounded-full mb-4">
-                        <AlertCircle className="w-12 h-12 text-red-500" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-slate-900">Erreur</h3>
-                    <p className="text-slate-500 max-w-xs mt-2 mb-6">{error}</p>
-                    <button
-                        onClick={() => { setError(null); setResult(null); }}
-                        className="bg-slate-900 text-white px-6 py-3 rounded-xl font-medium"
-                    >
-                        Réessayer
-                    </button>
-                </div>
-            )}
-
-            {result && (
-                <div className="flex-1 overflow-y-auto">
-                    <div className="bg-green-50 border border-green-100 p-4 rounded-xl mb-6 flex items-center gap-3">
-                        <CheckCircle className="w-6 h-6 text-green-600" />
+            {/* STEP 1: SCAN */}
+            {step === 'scan' && (
+                <div className="space-y-6">
+                    <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 flex items-start gap-3">
+                        <AlertCircle className="w-5 h-5 text-blue-600 mt-0.5" />
                         <div>
-                            <p className="font-semibold text-green-900">Analyse terminée</p>
-                            <p className="text-sm text-green-700">Vérifiez les données ci-dessous</p>
+                            <p className="text-sm text-blue-800 font-medium">Coût du scan : 1 crédit</p>
                         </div>
                     </div>
 
-                    <div className="space-y-4">
-                        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                            <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Fournisseur</label>
-                            <p className="text-lg font-medium text-slate-900">{result.supplier_name || 'Non détecté'}</p>
+                    <div className="grid grid-cols-1 gap-4">
+                        <button
+                            onClick={() => fileInputRef.current?.click()}
+                            className="bg-blue-600 text-white p-6 rounded-2xl shadow-lg shadow-blue-200 flex flex-col items-center gap-3 hover:bg-blue-700 transition-transform active:scale-95"
+                            disabled={isScanning}
+                        >
+                            <Camera className="w-8 h-8" />
+                            <span className="font-semibold">Prendre une photo</span>
+                        </button>
+                        <input
+                            type="file"
+                            ref={fileInputRef}
+                            className="hidden"
+                            accept="image/*"
+                            capture="environment"
+                            onChange={handleFileUpload}
+                        />
+                    </div>
+                </div>
+            )}
+
+            {/* STEP 2: EDIT */}
+            {step === 'edit' && formData && (
+                <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <div className="flex items-center gap-2 text-green-600 bg-green-50 px-4 py-2 rounded-full w-fit">
+                        <CheckCircle2 className="w-5 h-5" />
+                        <span className="font-medium text-sm">Analyse terminée</span>
+                    </div>
+
+                    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div className="bg-slate-50 border-b border-slate-100 px-4 py-3 flex justify-between items-center">
+                            <h2 className="font-semibold text-slate-700 text-sm uppercase tracking-wide">Détails</h2>
+                            <button
+                                onClick={() => setIsB2B(!isB2B)}
+                                className={cn(
+                                    "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold transition-all",
+                                    isB2B ? "bg-blue-100 text-blue-700 ring-2 ring-blue-500 ring-offset-1" : "bg-slate-200 text-slate-500"
+                                )}
+                            >
+                                <Building2 className="w-3 h-3" />
+                                Mode B2B {isB2B ? 'ON' : 'OFF'}
+                            </button>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4">
-                            <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                                <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Date</label>
-                                <p className="font-medium text-slate-900">{result.invoice_date || '-'}</p>
+                        <div className="p-4 space-y-4">
+                            <div className="space-y-1">
+                                <label className="text-xs font-semibold text-slate-500 uppercase">Fournisseur</label>
+                                <input
+                                    type="text"
+                                    name="supplier_name"
+                                    value={formData.supplier_name || ''}
+                                    onChange={handleInputChange}
+                                    className="w-full p-2 rounded-lg border border-slate-200 focus:border-blue-500 outline-none font-medium text-slate-900"
+                                    placeholder="Nom du fournisseur"
+                                />
                             </div>
-                            <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                                <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Monnaie</label>
-                                <p className="font-medium text-slate-900">{result.currency || 'EUR'}</p>
+
+                            {isB2B && (
+                                <div className="space-y-4 pl-3 border-l-2 border-blue-100 animate-in fade-in slide-in-from-left-2">
+                                    <div className="space-y-1">
+                                        <label className="text-xs font-semibold text-slate-500 uppercase">Adresse</label>
+                                        <input
+                                            type="text"
+                                            name="supplier_address"
+                                            value={formData.supplier_address || ''}
+                                            onChange={handleInputChange}
+                                            className="w-full p-2 rounded-lg border border-slate-200 focus:border-blue-500 outline-none text-sm"
+                                            placeholder="Rue, Ville, CP"
+                                        />
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div className="space-y-1">
+                                            <label className="text-xs font-semibold text-slate-500 uppercase">TVA</label>
+                                            <input
+                                                type="text"
+                                                name="supplier_vat"
+                                                value={formData.supplier_vat || ''}
+                                                onChange={handleInputChange}
+                                                className="w-full p-2 rounded-lg border border-slate-200 focus:border-blue-500 outline-none text-sm"
+                                                placeholder="BE0..."
+                                            />
+                                        </div>
+                                        <div className="space-y-1">
+                                            <label className="text-xs font-semibold text-slate-500 uppercase">Tél</label>
+                                            <input
+                                                type="text"
+                                                name="supplier_phone"
+                                                value={formData.supplier_phone || ''}
+                                                onChange={handleInputChange}
+                                                className="w-full p-2 rounded-lg border border-slate-200 focus:border-blue-500 outline-none text-sm"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="space-y-1">
+                                    <label className="text-xs font-semibold text-slate-500 uppercase">Date</label>
+                                    <input
+                                        type="date"
+                                        name="invoice_date"
+                                        value={formData.invoice_date || ''}
+                                        onChange={handleInputChange}
+                                        className="w-full p-2 rounded-lg border border-slate-200 focus:border-blue-500 outline-none text-slate-900"
+                                    />
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="text-xs font-semibold text-slate-500 uppercase">N° Facture</label>
+                                    <input
+                                        type="text"
+                                        name="invoice_number"
+                                        value={formData.invoice_number || ''}
+                                        onChange={handleInputChange}
+                                        className="w-full p-2 rounded-lg border border-slate-200 focus:border-blue-500 outline-none text-slate-900"
+                                    />
+                                </div>
                             </div>
-                        </div>
 
-                        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                            <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Total TTC</label>
-                            <p className="text-3xl font-bold text-blue-600">{result.total_amount?.toFixed(2) || '0.00'}</p>
-                        </div>
+                            {/* ITEMS EDITOR */}
+                            <div className="space-y-3">
+                                <div className="flex justify-between items-center">
+                                    <label className="text-xs font-semibold text-slate-500 uppercase">Articles / Services</label>
+                                    <button
+                                        onClick={handleAddItem}
+                                        className="text-blue-600 p-1 rounded hover:bg-blue-50 transition-colors"
+                                    >
+                                        <Plus className="w-5 h-5" />
+                                    </button>
+                                </div>
+                                <div className="space-y-3">
+                                    {formData.items?.map((item, idx) => (
+                                        <div key={idx} className="bg-slate-50 p-3 rounded-xl space-y-2 border border-slate-100">
+                                            <div className="flex gap-2">
+                                                <input
+                                                    placeholder="Description"
+                                                    value={item.description}
+                                                    onChange={(e) => handleItemChange(idx, 'description', e.target.value)}
+                                                    className="flex-1 p-2 bg-white border border-slate-200 rounded-lg text-sm"
+                                                />
+                                                <button
+                                                    onClick={() => handleRemoveItem(idx)}
+                                                    className="text-red-500 p-2 hover:bg-red-50 rounded-lg"
+                                                >
+                                                    <Trash2 className="w-4 h-4" />
+                                                </button>
+                                            </div>
+                                            <div className="grid grid-cols-3 gap-2">
+                                                <div className="space-y-1">
+                                                    <span className="text-[10px] uppercase text-slate-400">Qté</span>
+                                                    <input
+                                                        type="number"
+                                                        value={item.quantity}
+                                                        onChange={(e) => handleItemChange(idx, 'quantity', parseFloat(e.target.value))}
+                                                        className="w-full p-1.5 bg-white border border-slate-200 rounded-lg text-sm text-center"
+                                                    />
+                                                </div>
+                                                <div className="space-y-1">
+                                                    <span className="text-[10px] uppercase text-slate-400">P.U. HT</span>
+                                                    <input
+                                                        type="number"
+                                                        step="0.01"
+                                                        value={item.unit_price}
+                                                        onChange={(e) => handleItemChange(idx, 'unit_price', parseFloat(e.target.value))}
+                                                        className="w-full p-1.5 bg-white border border-slate-200 rounded-lg text-sm text-center"
+                                                    />
+                                                </div>
+                                                <div className="space-y-1">
+                                                    <span className="text-[10px] uppercase text-slate-400">Total HT</span>
+                                                    <input
+                                                        type="number"
+                                                        disabled
+                                                        value={(item.total || 0).toFixed(2)}
+                                                        className="w-full p-1.5 bg-slate-100 border border-slate-200 rounded-lg text-sm text-center font-bold text-slate-500"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                    {(!formData.items || formData.items.length === 0) && (
+                                        <p className="text-center text-sm text-slate-400 py-2 italic">Aucun article détecté.</p>
+                                    )}
+                                </div>
+                                <button
+                                    onClick={recalculateTotalFromItems}
+                                    className="w-full py-2 bg-slate-100 text-slate-600 rounded-lg text-xs font-bold hover:bg-slate-200 transition-colors"
+                                >
+                                    Recalculer Total Facture depuis Lignes
+                                </button>
+                            </div>
 
-                        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                            <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">TVA</label>
-                            <p className="text-xl font-medium text-slate-900">{result.tax_amount?.toFixed(2) || '0.00'}</p>
+                            {/* VAT Calculator */}
+                            <div className="bg-slate-50 rounded-xl p-3 space-y-3">
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-2 text-slate-500">
+                                        <Calculator className="w-4 h-4" />
+                                        <span className="text-xs font-bold uppercase">Assistant TVA</span>
+                                    </div>
+                                    <div className="flex bg-white rounded-lg p-1 border border-slate-200">
+                                        <button
+                                            onClick={() => setVatMode('HT')}
+                                            className={cn("px-2 py-1 text-[10px] font-bold rounded transition-colors", vatMode === 'HT' ? "bg-slate-900 text-white" : "text-slate-500 hover:bg-slate-100")}
+                                        >
+                                            HT
+                                        </button>
+                                        <button
+                                            onClick={() => setVatMode('TTC')}
+                                            className={cn("px-2 py-1 text-[10px] font-bold rounded transition-colors", vatMode === 'TTC' ? "bg-slate-900 text-white" : "text-slate-500 hover:bg-slate-100")}
+                                        >
+                                            TTC
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div className="space-y-1">
+                                        <label className="text-xs font-semibold text-slate-500 uppercase">Total {vatMode === 'TTC' ? '(TTC)' : '(HT Calculé)'}</label>
+                                        <div className="relative">
+                                            <input
+                                                type="number"
+                                                step="0.01"
+                                                name="total_amount"
+                                                value={formData.total_amount || ''}
+                                                onChange={handleAmountChange}
+                                                className="w-full p-2 pl-8 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none font-bold text-slate-900 bg-white"
+                                            />
+                                            <span className="absolute left-3 top-2 text-slate-400">€</span>
+                                        </div>
+                                    </div>
+                                    <div className="space-y-1">
+                                        <label className="text-xs font-semibold text-slate-500 uppercase">TVA</label>
+                                        <div className="relative">
+                                            <input
+                                                type="number"
+                                                step="0.01"
+                                                name="tax_amount"
+                                                value={formData.tax_amount || ''}
+                                                onChange={handleAmountChange}
+                                                className="w-full p-2 pl-8 rounded-lg border border-slate-200 focus:border-blue-500 outline-none text-slate-900 bg-white"
+                                            />
+                                            <span className="absolute left-3 top-2 text-slate-400">€</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="flex gap-2 justify-end">
+                                    {[6, 12, 21].map((rate) => (
+                                        <button
+                                            key={rate}
+                                            onClick={() => applyVatRate(rate)}
+                                            className="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-600 hover:border-blue-400 hover:text-blue-600 transition-colors"
+                                        >
+                                            {rate}%
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <button
                         onClick={handleSave}
-                        disabled={saving}
-                        className="w-full mt-6 bg-blue-600 text-white py-4 rounded-xl font-bold text-lg shadow-lg shadow-blue-200 hover:bg-blue-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                        disabled={isSaving}
+                        className="w-full bg-blue-600 text-white p-4 rounded-xl font-semibold shadow-lg shadow-blue-200 flex items-center justify-center gap-2 hover:bg-blue-700 transition-colors disabled:opacity-70"
                     >
-                        {saving && <Loader2 className="w-5 h-5 animate-spin" />}
-                        {saving ? 'Enregistrement...' : 'Valider & Enregistrer'}
+                        {isSaving ? (
+                            <>
+                                <Loader2 className="w-5 h-5 animate-spin" />
+                                Enregistrement...
+                            </>
+                        ) : (
+                            <>
+                                <Save className="w-5 h-5" />
+                                Valider & Enregistrer
+                            </>
+                        )}
                     </button>
-                    <button
-                        onClick={() => { setResult(null); }}
-                        className="w-full mt-2 text-slate-500 py-3 font-medium hover:text-slate-900"
-                    >
-                        Annuler
-                    </button>
+                </div>
+            )}
+
+            {/* STEP 3: PREVIEW */}
+            {step === 'preview' && formData && (
+                <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
+                    <div className="bg-white p-8 shadow-xl border border-slate-200 text-slate-800 text-sm font-mono relative">
+                        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-purple-500" />
+
+                        {/* Invoice Header */}
+                        <div className="flex justify-between items-start mb-8">
+                            <div>
+                                <h2 className="text-2xl font-bold text-slate-900 uppercase tracking-widest">Facture</h2>
+                                <p className="text-slate-500 mt-1">#{formData.invoice_number}</p>
+                            </div>
+                            <div className="text-right">
+                                <p className="font-bold">{formData.supplier_name}</p>
+                                {formData.supplier_address && <p className="text-xs text-slate-500 max-w-[150px] ml-auto">{formData.supplier_address}</p>}
+                                {formData.supplier_vat && <p className="text-xs text-slate-500">{formData.supplier_vat}</p>}
+                                {formData.supplier_phone && <p className="text-xs text-slate-500">{formData.supplier_phone}</p>}
+                            </div>
+                        </div>
+
+                        {/* Date */}
+                        <div className="mb-4 p-4 bg-slate-50 rounded-lg flex justify-between">
+                            <span className="text-slate-500 uppercase text-xs font-bold">Date d'émission</span>
+                            <span className="font-bold">{formData.invoice_date}</span>
+                        </div>
+
+                        {/* Items Table */}
+                        <div className="mb-8 overflow-x-auto">
+                            <table className="w-full text-left collapse">
+                                <thead>
+                                    <tr className="border-b border-slate-200 text-xs text-slate-500 uppercase">
+                                        <th className="py-2">Description</th>
+                                        <th className="py-2 text-right">Qté</th>
+                                        <th className="py-2 text-right">P.U.</th>
+                                        <th className="py-2 text-right">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {(formData.items || []).map((item, idx) => (
+                                        <tr key={idx} className="border-b border-slate-100 last:border-0">
+                                            <td className="py-2 pr-2">{item.description}</td>
+                                            <td className="py-2 text-right">{item.quantity}</td>
+                                            <td className="py-2 text-right">{(item.unit_price || 0).toFixed(2)}</td>
+                                            <td className="py-2 text-right font-medium">{(item.total || 0).toFixed(2)}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {/* Totals */}
+                        <div className="border-t-2 border-slate-100 pt-4 space-y-2">
+                            <div className="flex justify-between">
+                                <span>Montant HT</span>
+                                <span>{((formData.total_amount || 0) - (formData.tax_amount || 0)).toFixed(2)} €</span>
+                            </div>
+                            <div className="flex justify-between text-slate-500">
+                                <span>TVA</span>
+                                <span>{(formData.tax_amount || 0).toFixed(2)} €</span>
+                            </div>
+                            <div className="flex justify-between text-lg font-bold text-blue-600 border-t border-slate-100 pt-2 mt-2">
+                                <span>Total TTC</span>
+                                <span>{(formData.total_amount || 0).toFixed(2)} €</span>
+                            </div>
+                        </div>
+
+                        {/* Customer Details Placeholder (Can be enhanced with actual profile data if passed) */}
+                        <div className="mt-8 pt-4 border-t border-dashed border-slate-300">
+                            <p className="text-xs text-slate-400 uppercase font-bold mb-1">Adressé à :</p>
+                            <p className="font-bold text-slate-700">Mon Entreprise (Client)</p>
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                        <button
+                            onClick={() => setShowEmailModal(true)}
+                            className="col-span-2 bg-slate-900 text-white p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-800 transition-colors"
+                        >
+                            <Mail className="w-5 h-5" />
+                            Envoyer par Email
+                        </button>
+                        <Link href="/" className="bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors">
+                            <CheckCircle2 className="w-5 h-5" />
+                            Terminer
+                        </Link>
+                        <button
+                            onClick={downloadXml}
+                            className="bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
+                        >
+                            <FileText className="w-5 h-5" />
+                            XML UBL
+                        </button>
+                    </div>
+                </div>
+            )}
+
+            {/* Email Modal */}
+            {showEmailModal && (
+                <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                    <div className="bg-white w-full max-w-sm rounded-2xl p-6 space-y-4 animate-in zoom-in-95 duration-200">
+                        <h3 className="text-lg font-bold text-slate-900">Envoyer la facture</h3>
+                        <div className="space-y-2">
+                            <label className="text-sm font-medium text-slate-700">Email du destinataire</label>
+                            <input
+                                type="email"
+                                value={emailTo}
+                                onChange={(e) => setEmailTo(e.target.value)}
+                                placeholder="client@exemple.com"
+                                className="w-full p-3 rounded-xl border border-slate-200 focus:border-blue-500 outline-none"
+                                autoFocus
+                            />
+                        </div>
+                        <div className="flex gap-3 pt-2">
+                            <button
+                                onClick={() => setShowEmailModal(false)}
+                                className="flex-1 p-3 rounded-xl font-medium text-slate-500 hover:bg-slate-50"
+                            >
+                                Annuler
+                            </button>
+                            <button
+                                onClick={handleSendEmail}
+                                disabled={isSending || !emailTo}
+                                className="flex-1 bg-blue-600 text-white p-3 rounded-xl font-bold hover:bg-blue-700 disabled:opacity-50"
+                            >
+                                {isSending ? 'Envoi...' : 'Envoyer'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {isScanning && (
+                <div className="fixed inset-0 bg-white/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center space-y-4">
+                    <Loader2 className="w-10 h-10 text-blue-600 animate-spin" />
+                    <p className="font-medium text-slate-600 animate-pulse">Analyse intelligente en cours...</p>
+                </div>
+            )}
+
+            {error && (
+                <div className="bg-red-50 border border-red-100 text-red-600 p-4 rounded-xl flex items-center gap-3">
+                    <AlertCircle className="w-5 h-5 flex-shrink-0" />
+                    <p className="text-sm font-medium">{error}</p>
                 </div>
             )}
         </div>

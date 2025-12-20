@@ -57,13 +57,20 @@ export default async function Dashboard() {
                       </p>
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="flex flex-col items-end gap-1">
                     <p className="font-bold text-slate-900">
                       {data.total_amount ? `€${Number(data.total_amount).toFixed(2)}` : '-'}
                     </p>
-                    <span className="inline-block px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-full">
-                      {invoice.status || 'TRAITÉ'}
-                    </span>
+                    <div className="flex gap-1">
+                      <span className="inline-block px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-full">
+                        {invoice.status || 'TRAITÉ'}
+                      </span>
+                      {invoice.ubl_xml && (
+                        <a href={`data:text/xml;charset=utf-8,${encodeURIComponent(invoice.ubl_xml)}`} download={`invoice-${invoice.invoice_number || 'export'}.xml`} className="flex items-center justify-center px-2 py-0.5 bg-slate-100 text-slate-600 text-[10px] font-bold rounded hover:bg-slate-200 transition-colors">
+                          XML
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               )

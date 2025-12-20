@@ -1,52 +1,71 @@
-import { Coins, LogOut } from 'lucide-react'
 import { createClient } from '@/utils/supabase/server'
+import { Coins, LogOut, CreditCard } from 'lucide-react'
 import { redirect } from 'next/navigation'
 
 export default async function CreditsPage() {
     const supabase = await createClient()
 
-    const signOut = async () => {
-        'use server'
-        const supabase = await createClient()
-        await supabase.auth.signOut()
-        return redirect('/login')
+    const { data: { user } } = await supabase.auth.getUser()
+
+    if (!user) {
+        redirect('/login')
     }
+
+    const { data: profile } = await supabase
+        .from('profiles')
+        .select('credits')
+        .eq('id', user.id)
+        .single()
+
+    const credits = profile?.credits ?? 0
 
     return (
         <div className="p-4 space-y-6">
-            <header className="flex items-center justify-between">
-                <h1 className="text-2xl font-bold text-slate-900">Crédits</h1>
-            </header>
+            <h1 className="text-2xl font-bold text-slate-900">Mes Crédits</h1>
 
-            <section className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-6 text-white shadow-xl shadow-blue-200">
-                <div className="flex items-center gap-3 opacity-90 mb-2">
-                    <Coins className="w-5 h-5" />
-                    <span className="font-medium text-sm tracking-wide">Solde actuel</span>
+            <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-6 text-white text-center shadow-lg">
+                <div className="bg-white/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-sm">
+                    <Coins className="w-8 h-8 text-yellow-300" />
                 </div>
-                <p className="text-4xl font-bold">3 <span className="text-lg opacity-80 font-normal">crédits</span></p>
-            </section>
+                <p className="text-blue-100 text-sm font-medium mb-1">Solde actuel</p>
+                <p className="text-5xl font-bold mb-2">{credits}</p>
+                <p className="text-blue-200 text-xs">crédits disponibles</p>
+            </div>
 
-            <section className="space-y-4">
-                <h2 className="text-sm font-semibold text-slate-500 mb-3 uppercase tracking-wider">
+            <div className="space-y-3">
+                <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wider">
                     Recharger
                 </h2>
 
-                <div className="grid grid-cols-2 gap-4">
-                    <button className="bg-white hover:bg-slate-50 border border-slate-200 p-4 rounded-xl flex flex-col items-center justify-center transition-colors">
-                        <span className="text-2xl font-bold text-slate-900 mb-1">10</span>
-                        <span className="text-xs text-slate-500 font-medium">crédits</span>
-                        <span className="mt-2 bg-slate-100 text-slate-900 text-xs font-bold px-2 py-1 rounded-md">9.99€</span>
-                    </button>
-                    <button className="bg-white hover:bg-slate-50 border border-slate-200 p-4 rounded-xl flex flex-col items-center justify-center transition-colors">
-                        <span className="text-2xl font-bold text-slate-900 mb-1">50</span>
-                        <span className="text-xs text-slate-500 font-medium">crédits</span>
-                        <span className="mt-2 bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded-md">39.99€</span>
-                    </button>
-                </div>
-            </section>
+                <button className="w-full bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center gap-4 hover:border-blue-200 transition-colors group text-left">
+                    <div className="bg-blue-50 p-3 rounded-lg group-hover:bg-blue-100 transition-colors">
+                        <Coins className="w-6 h-6 text-blue-600" />
+                    </div>
+                    <div className="flex-1">
+                        <p className="font-semibold text-slate-900">Pack Découverte</p>
+                        <p className="text-sm text-slate-500">10 crédits pour 5€</p>
+                    </div>
+                    <div className="bg-slate-50 px-3 py-1 rounded-full text-sm font-bold text-slate-600 group-hover:bg-slate-100">
+                        5€
+                    </div>
+                </button>
 
-            <form action={signOut}>
-                <button className="w-full mt-4 flex items-center justify-center gap-2 text-red-600 font-medium p-4 hover:bg-red-50 rounded-xl transition-colors">
+                <button className="w-full bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center gap-4 hover:border-blue-200 transition-colors group text-left">
+                    <div className="bg-blue-50 p-3 rounded-lg group-hover:bg-blue-100 transition-colors">
+                        <CreditCard className="w-6 h-6 text-blue-600" />
+                    </div>
+                    <div className="flex-1">
+                        <p className="font-semibold text-slate-900">Pack Pro</p>
+                        <p className="text-sm text-slate-500">50 crédits pour 20€</p>
+                    </div>
+                    <div className="bg-slate-50 px-3 py-1 rounded-full text-sm font-bold text-slate-600 group-hover:bg-slate-100">
+                        20€
+                    </div>
+                </button>
+            </div>
+
+            <form action="/auth/signout" method="post" className="pt-8">
+                <button className="w-full flex items-center justify-center gap-2 text-red-600 bg-red-50 py-3 rounded-xl font-medium hover:bg-red-100 transition-colors">
                     <LogOut className="w-5 h-5" />
                     Se déconnecter
                 </button>

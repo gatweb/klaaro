@@ -13,6 +13,18 @@ export interface InvoiceData {
     total_amount: number;
     currency: string;
     tax_amount: number;
+    // B2B Fields
+    supplier_address?: string;
+    supplier_vat?: string;
+    supplier_phone?: string;
+    // Line Items
+    items?: Array<{
+        description: string;
+        quantity: number;
+        unit_price: number;
+        total: number;
+        tax_rate?: number; // 6, 12, 21
+    }>;
 }
 
 export async function extractInvoiceData(base64Image: string): Promise<InvoiceData> {
@@ -39,19 +51,34 @@ export async function extractInvoiceData(base64Image: string): Promise<InvoiceDa
         
         Voici le contenu OCR (Markdown) de la facture :
         """
-        ${ocrMarkdown}
+        \${ocrMarkdown}
         """
         
         Extrais les informations suivantes au format JSON strict (sans markdown autour).
         Si une valeur est introuvable, mets null.
+        
+        IMPORTANT: Extrais la liste détaillée des articles/services (lignes de facture).
+        
         Format attendu:
         {
           "supplier_name": "Nom du fournisseur",
+          "supplier_address": "Adresse complète du fournisseur (Rue, CP, Ville)",
+          "supplier_vat": "Numéro de TVA du fournisseur (ex: BE0...)",
+          "supplier_phone": "Numéro de téléphone du fournisseur",
           "invoice_date": "YYYY-MM-DD",
           "invoice_number": "Numéro de facture",
           "total_amount": 0.00 (nombre),
           "currency": "EUR",
-          "tax_amount": 0.00 (nombre)
+          "tax_amount": 0.00 (nombre),
+          "items": [
+            {
+                "description": "Nom de l'article ou service",
+                "quantity": 1.0,
+                "unit_price": 0.00 (Prix unitaire HT),
+                "total": 0.00 (Total ligne HT),
+                "tax_rate": 21 (Taux TVA: 6, 12, ou 21)
+            }
+          ]
         }`
             }
         ],

@@ -3,7 +3,8 @@
 import { createClient } from '@/utils/supabase/server'
 import { InvoiceData } from '@/lib/mistral'
 import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
+
+import { generateUBL } from '@/lib/ubl'
 
 export async function saveInvoice(data: InvoiceData) {
     const supabase = await createClient()
@@ -15,12 +16,22 @@ export async function saveInvoice(data: InvoiceData) {
         throw new Error('Vous devez être connecté pour sauvegarder une facture.')
     }
 
-    const { error } = await supabase.from('invoices').insert({
+    // Try to fetch profile for UBL, but don't block if missing
+    const { data: profile } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .single()
+
+    const ublXml = generateUBL(data, profile || { company_name: user.email })
+
+    const { data: insertedInvoice, error } = await supabase.from('invoices').insert({
         user_id: user.id,
         extracted_data: data, // JSONB column
+        ubl_xml: ublXml, // Save the generated XML
         status: 'validated', // lowercase enum match
         created_at: new Date().toISOString(),
-    })
+    }).select().single()
 
     if (error) {
         console.error('Error saving invoice:', error)
@@ -28,5 +39,5 @@ export async function saveInvoice(data: InvoiceData) {
     }
 
     revalidatePath('/')
-    redirect('/')
+    return { success: true, invoice: insertedInvoice }
 }
