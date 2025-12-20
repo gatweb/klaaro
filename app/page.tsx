@@ -1,65 +1,70 @@
-import Image from "next/image";
+import { createClient } from '@/utils/supabase/server'
+import { FileText, Plus } from 'lucide-react'
+import Link from 'next/link'
 
-export default function Home() {
+export default async function Dashboard() {
+  const supabase = await createClient()
+  const { data: invoices } = await supabase
+    .from('invoices')
+    .select('*')
+    .order('created_at', { ascending: false })
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="p-4 space-y-6">
+      <header className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-slate-900">Tableau de bord</h1>
+        <Link
+          href="/scan"
+          className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors"
+        >
+          <Plus className="w-4 h-4" />
+          Nouveau
+        </Link>
+      </header>
+
+      <section>
+        <h2 className="text-sm font-semibold text-slate-500 mb-3 uppercase tracking-wider">
+          Factures récentes
+        </h2>
+
+        {!invoices || invoices.length === 0 ? (
+          <div className="bg-white rounded-xl p-8 text-center border border-slate-100 shadow-sm">
+            <div className="bg-slate-50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+              <FileText className="w-6 h-6 text-slate-400" />
+            </div>
+            <p className="text-slate-600 font-medium">Aucune facture</p>
+            <p className="text-slate-400 text-sm mt-1">Commencez par scanner une facture</p>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {invoices.map((invoice: any) => (
+              <div key={invoice.id} className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="bg-blue-50 p-2 rounded-lg">
+                    <FileText className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-slate-900">
+                      Facture #{invoice.invoice_number || invoice.id.slice(0, 8)}
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      {new Date(invoice.created_at).toLocaleDateString()}
+                    </p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <p className="font-bold text-slate-900">
+                    {invoice.total ? `€${Number(invoice.total).toFixed(2)}` : '-'}
+                  </p>
+                  <span className="inline-block px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-full">
+                    {invoice.status || 'TRAITÉ'}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
-  );
+  )
 }
