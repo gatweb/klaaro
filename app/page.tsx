@@ -37,31 +37,37 @@ export default async function Dashboard() {
           </div>
         ) : (
           <div className="space-y-3">
-            {invoices.map((invoice: any) => (
-              <div key={invoice.id} className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="bg-blue-50 p-2 rounded-lg">
-                    <FileText className="w-5 h-5 text-blue-600" />
+            {invoices.map((invoice: any) => {
+              const data = invoice.extracted_data || {}
+              return (
+                <div key={invoice.id} className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="bg-blue-50 p-2 rounded-lg">
+                      <FileText className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-slate-900">
+                        {data.supplier_name || 'Inconnu'}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        #{data.invoice_number || invoice.id.slice(0, 8)}
+                      </p>
+                      <p className="text-xs text-slate-400">
+                        {new Date(invoice.created_at).toLocaleDateString()}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="font-semibold text-slate-900">
-                      Facture #{invoice.invoice_number || invoice.id.slice(0, 8)}
+                  <div className="text-right">
+                    <p className="font-bold text-slate-900">
+                      {data.total_amount ? `€${Number(data.total_amount).toFixed(2)}` : '-'}
                     </p>
-                    <p className="text-xs text-slate-500">
-                      {new Date(invoice.created_at).toLocaleDateString()}
-                    </p>
+                    <span className="inline-block px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-full">
+                      {invoice.status || 'TRAITÉ'}
+                    </span>
                   </div>
                 </div>
-                <div className="text-right">
-                  <p className="font-bold text-slate-900">
-                    {invoice.total ? `€${Number(invoice.total).toFixed(2)}` : '-'}
-                  </p>
-                  <span className="inline-block px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-full">
-                    {invoice.status || 'TRAITÉ'}
-                  </span>
-                </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         )}
       </section>
