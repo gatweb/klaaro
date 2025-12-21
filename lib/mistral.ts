@@ -1,10 +1,7 @@
 import { Mistral } from '@mistralai/mistralai';
 
-const apiKey = process.env.MISTRAL_API_KEY;
-
-const client = new Mistral({
-    apiKey: apiKey,
-});
+// Client is initialized inside the function to avoid build-time errors if env var is missing
+// and to catch errors gracefully at runtime.
 
 export interface InvoiceData {
     supplier_name: string;
@@ -28,6 +25,13 @@ export interface InvoiceData {
 }
 
 export async function extractInvoiceData(base64Image: string): Promise<InvoiceData> {
+    const apiKey = process.env.MISTRAL_API_KEY;
+    if (!apiKey) {
+        throw new Error("MISTRAL_API_KEY is missing in environment variables.");
+    }
+
+    const client = new Mistral({ apiKey });
+
     // Step 1: OCR Processing
     const ocrResponse = await client.ocr.process({
         model: 'mistral-ocr-latest',

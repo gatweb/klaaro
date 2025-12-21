@@ -1,5 +1,5 @@
 {
-    "version": "1.0.2",
-    "updated": "DEPLOY_TRIGGER_STANDALONE",
-    "note": "Switched to Standalone Build"
+    "version": "1.0.3",
+    "updated": "DEPLOY_TRIGGER_LAZY_INIT",
+    "note": "Mistral Client Lazy Init Fix"
 }
