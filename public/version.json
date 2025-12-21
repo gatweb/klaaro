@@ -1,5 +1,5 @@
 {
-    "version": "1.3.2",
-    "updated": "DEPLOY_TRIGGER_ENV_PROBE",
-    "note": "Added Environment Probe"
+    "version": "1.3.3",
+    "updated": "CLEANUP_POST_DEBUG",
+    "note": "Production Stable"
 }
