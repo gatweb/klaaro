@@ -1,5 +1,5 @@
 {
-    "version": "1.2.4",
-    "updated": "DEPLOY_TRIGGER_COMPILATION_FIX",
-    "note": "Fixed Import Error"
+    "version": "1.2.5",
+    "updated": "DEPLOY_TRIGGER_VISUAL_VERSION",
+    "note": "Added Visual Version to Pages"
 }

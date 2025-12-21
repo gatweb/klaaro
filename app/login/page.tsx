@@ -13,7 +13,8 @@ export default function LoginPage() {
                         Connexion
                     </h2>
                     <p className="mt-2 text-slate-500 text-sm">
-                        Accédez à votre espace de facturation
+                        Accédez à votre espace de facturation <br />
+                        <span className="text-xs text-slate-300">v1.2.5</span>
                     </p>
                 </div>
 
