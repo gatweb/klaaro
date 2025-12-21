@@ -1,5 +1,5 @@
 {
-    "version": "1.0.1",
-    "updated": "DEPLOY_TRIGGER_TIMESTAMP",
-    "note": "Production Fixes Applied"
+    "version": "1.0.2",
+    "updated": "DEPLOY_TRIGGER_STANDALONE",
+    "note": "Switched to Standalone Build"
 }
