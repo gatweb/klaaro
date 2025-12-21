@@ -7,6 +7,8 @@ import { sendInvoiceEmail } from '@/app/actions/email'
 import { InvoiceData } from '@/lib/mistral'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
+import { createClient } from '@/utils/supabase/client'
+import { useEffect } from 'react'
 
 export default function ScanPage() {
     const [step, setStep] = useState<'scan' | 'edit' | 'preview'>('scan')
@@ -20,13 +22,27 @@ export default function ScanPage() {
 
     // UI Features State
     const [isB2B, setIsB2B] = useState(false)
-    const [vatMode, setVatMode] = useState<'TTC' | 'HT'>('TTC')
+    const [vatMode, setVatMode] = useState<'TTC' | 'HT'>('TTC') // Global invoice total mode
+    const [itemsPriceMode, setItemsPriceMode] = useState<'HT' | 'TTC'>('HT') // Line items unit price mode
     const [isSaving, setIsSaving] = useState(false)
 
     // Email State
     const [showEmailModal, setShowEmailModal] = useState(false)
     const [emailTo, setEmailTo] = useState('')
     const [isSending, setIsSending] = useState(false)
+    const [userProfile, setUserProfile] = useState<{ company_name?: string, address?: string, vat_number?: string } | null>(null)
+
+    useEffect(() => {
+        const loadProfile = async () => {
+            const supabase = createClient()
+            const { data: { user } } = await supabase.auth.getUser()
+            if (user) {
+                const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single()
+                if (data) setUserProfile(data)
+            }
+        }
+        loadProfile()
+    }, [])
 
     const handleFileUpload = async (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0]
@@ -118,11 +134,30 @@ export default function ScanPage() {
     const recalculateTotalFromItems = () => {
         if (!formData || !formData.items) return
 
-        const totalExclTax = formData.items.reduce((acc, item) => acc + (item.total || 0), 0)
-        const totalTax = formData.items.reduce((acc, item) => {
+        let totalExclTax = 0
+        let totalTax = 0
+
+        formData.items.forEach(item => {
+            const qty = item.quantity || 0
+            const price = item.unit_price || 0
             const rate = item.tax_rate || 21
-            return acc + ((item.total || 0) * (rate / 100))
-        }, 0)
+
+            let lineTotalHT = 0
+            let lineTax = 0
+
+            if (itemsPriceMode === 'HT') {
+                lineTotalHT = qty * price
+                lineTax = lineTotalHT * (rate / 100)
+            } else {
+                // Price is TTC
+                const lineTotalTTC = qty * price
+                lineTotalHT = lineTotalTTC / (1 + rate / 100)
+                lineTax = lineTotalTTC - lineTotalHT
+            }
+
+            totalExclTax += lineTotalHT
+            totalTax += lineTax
+        })
 
         setFormData(prev => prev ? ({
             ...prev,
@@ -179,7 +214,11 @@ export default function ScanPage() {
 
         setIsSending(true)
         try {
-            await sendInvoiceEmail(emailTo, formData)
+            await sendInvoiceEmail(emailTo, formData, userProfile ? {
+                name: userProfile.company_name || 'Client',
+                address: userProfile.address,
+                vat: userProfile.vat_number
+            } : undefined)
             alert("Email envoyé avec succès !")
             setShowEmailModal(false)
         } catch (e) {
@@ -216,8 +255,11 @@ export default function ScanPage() {
 
                     <div className="grid grid-cols-1 gap-4">
                         <button
-                            onClick={() => fileInputRef.current?.click()}
-                            className="bg-blue-600 text-white p-6 rounded-2xl shadow-lg shadow-blue-200 flex flex-col items-center gap-3 hover:bg-blue-700 transition-transform active:scale-95"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                fileInputRef.current?.click();
+                            }}
+                            className="bg-blue-600 text-white p-6 rounded-2xl shadow-lg shadow-blue-200 flex flex-col items-center gap-3 hover:bg-blue-700 transition-transform active:scale-95 touch-manipulation"
                             disabled={isScanning}
                         >
                             <Camera className="w-8 h-8" />
@@ -337,6 +379,20 @@ export default function ScanPage() {
                             <div className="space-y-3">
                                 <div className="flex justify-between items-center">
                                     <label className="text-xs font-semibold text-slate-500 uppercase">Articles / Services</label>
+                                    <div className="flex bg-slate-100 rounded-lg p-0.5 border border-slate-200">
+                                        <button
+                                            onClick={() => setItemsPriceMode('HT')}
+                                            className={cn("px-2 py-0.5 text-[10px] font-bold rounded transition-colors", itemsPriceMode === 'HT' ? "bg-white text-blue-600 shadow-sm" : "text-slate-400")}
+                                        >
+                                            Prix HT
+                                        </button>
+                                        <button
+                                            onClick={() => setItemsPriceMode('TTC')}
+                                            className={cn("px-2 py-0.5 text-[10px] font-bold rounded transition-colors", itemsPriceMode === 'TTC' ? "bg-white text-blue-600 shadow-sm" : "text-slate-400")}
+                                        >
+                                            Prix TTC
+                                        </button>
+                                    </div>
                                     <button
                                         onClick={handleAddItem}
                                         className="text-blue-600 p-1 rounded hover:bg-blue-50 transition-colors"
@@ -361,12 +417,12 @@ export default function ScanPage() {
                                                     <Trash2 className="w-4 h-4" />
                                                 </button>
                                             </div>
-                                            <div className="grid grid-cols-3 gap-2">
+                                            <div className="grid grid-cols-4 gap-2">
                                                 <div className="space-y-1">
                                                     <span className="text-[10px] uppercase text-slate-400">Qté</span>
                                                     <input
                                                         type="number"
-                                                        value={item.quantity}
+                                                        value={Number.isNaN(item.quantity) ? '' : item.quantity}
                                                         onChange={(e) => handleItemChange(idx, 'quantity', parseFloat(e.target.value))}
                                                         className="w-full p-1.5 bg-white border border-slate-200 rounded-lg text-sm text-center"
                                                     />
@@ -376,10 +432,23 @@ export default function ScanPage() {
                                                     <input
                                                         type="number"
                                                         step="0.01"
-                                                        value={item.unit_price}
+                                                        value={Number.isNaN(item.unit_price) ? '' : item.unit_price}
                                                         onChange={(e) => handleItemChange(idx, 'unit_price', parseFloat(e.target.value))}
                                                         className="w-full p-1.5 bg-white border border-slate-200 rounded-lg text-sm text-center"
                                                     />
+                                                </div>
+                                                <div className="space-y-1">
+                                                    <span className="text-[10px] uppercase text-slate-400">TVA %</span>
+                                                    <select
+                                                        value={item.tax_rate || 21}
+                                                        onChange={(e) => handleItemChange(idx, 'tax_rate', parseFloat(e.target.value))}
+                                                        className="w-full p-1.5 bg-white border border-slate-200 rounded-lg text-sm text-center appearance-none"
+                                                    >
+                                                        <option value="0">0%</option>
+                                                        <option value="6">6%</option>
+                                                        <option value="12">12%</option>
+                                                        <option value="21">21%</option>
+                                                    </select>
                                                 </div>
                                                 <div className="space-y-1">
                                                     <span className="text-[10px] uppercase text-slate-400">Total HT</span>
@@ -401,7 +470,7 @@ export default function ScanPage() {
                                     onClick={recalculateTotalFromItems}
                                     className="w-full py-2 bg-slate-100 text-slate-600 rounded-lg text-xs font-bold hover:bg-slate-200 transition-colors"
                                 >
-                                    Recalculer Total Facture depuis Lignes
+                                    Recalculer Total Facture depuis les Lignes
                                 </button>
                             </div>
 
@@ -522,7 +591,7 @@ export default function ScanPage() {
 
                         {/* Items Table */}
                         <div className="mb-8 overflow-x-auto">
-                            <table className="w-full text-left collapse">
+                            <table className="w-full text-left border-collapse">
                                 <thead>
                                     <tr className="border-b border-slate-200 text-xs text-slate-500 uppercase">
                                         <th className="py-2">Description</th>
@@ -544,6 +613,46 @@ export default function ScanPage() {
                             </table>
                         </div>
 
+                        {/* VAT Breakdown */}
+                        <div className="border-t border-slate-100 pt-4 mb-4">
+                            <table className="w-full text-xs text-right text-slate-500">
+                                <thead>
+                                    <tr>
+                                        <th className="pb-1">Taux</th>
+                                        <th className="pb-1">Base HT</th>
+                                        <th className="pb-1">TVA</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {[6, 12, 21].map(rate => {
+                                        const itemsAtRate = (formData.items || []).filter(item => (item.tax_rate || 21) === rate)
+                                        if (itemsAtRate.length === 0) return null
+
+                                        // Calculate per rate
+                                        let baseHT = 0
+                                        let tax = 0
+                                        itemsAtRate.forEach(item => {
+                                            const totalLine = item.total || 0 // This is HT as per our previous logic logic? 
+                                            // Wait, item.total is HT if calc logic is correct. 
+                                            // logic says: totalExclTax += lineTotalHT.
+                                            // So item.total is HT.
+
+                                            baseHT += totalLine
+                                            tax += totalLine * (rate / 100)
+                                        })
+
+                                        return (
+                                            <tr key={rate}>
+                                                <td>{rate}%</td>
+                                                <td>{baseHT.toFixed(2)} €</td>
+                                                <td>{tax.toFixed(2)} €</td>
+                                            </tr>
+                                        )
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
+
                         {/* Totals */}
                         <div className="border-t-2 border-slate-100 pt-4 space-y-2">
                             <div className="flex justify-between">
@@ -551,7 +660,7 @@ export default function ScanPage() {
                                 <span>{((formData.total_amount || 0) - (formData.tax_amount || 0)).toFixed(2)} €</span>
                             </div>
                             <div className="flex justify-between text-slate-500">
-                                <span>TVA</span>
+                                <span>Total TVA</span>
                                 <span>{(formData.tax_amount || 0).toFixed(2)} €</span>
                             </div>
                             <div className="flex justify-between text-lg font-bold text-blue-600 border-t border-slate-100 pt-2 mt-2">
@@ -560,10 +669,18 @@ export default function ScanPage() {
                             </div>
                         </div>
 
-                        {/* Customer Details Placeholder (Can be enhanced with actual profile data if passed) */}
+                        {/* Customer Details */}
                         <div className="mt-8 pt-4 border-t border-dashed border-slate-300">
                             <p className="text-xs text-slate-400 uppercase font-bold mb-1">Adressé à :</p>
-                            <p className="font-bold text-slate-700">Mon Entreprise (Client)</p>
+                            {userProfile ? (
+                                <div>
+                                    <p className="font-bold text-slate-700">{userProfile.company_name || userProfile.email || 'Client'}</p>
+                                    {userProfile.address && <p className="text-xs text-slate-500">{userProfile.address}</p>}
+                                    {userProfile.vat_number && <p className="text-xs text-slate-500">{userProfile.vat_number}</p>}
+                                </div>
+                            ) : (
+                                <p className="font-bold text-slate-700">Mon Entreprise (Chargement...)</p>
+                            )}
                         </div>
                     </div>
 

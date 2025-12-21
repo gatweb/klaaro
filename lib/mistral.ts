@@ -40,6 +40,9 @@ export async function extractInvoiceData(base64Image: string): Promise<InvoiceDa
 
     // Extract markdown from all pages
     const ocrMarkdown = ocrResponse.pages.map(page => page.markdown).join('\n\n');
+    console.log("--- OCR MARKDOWN PREVIEW ---")
+    console.log(ocrMarkdown.substring(0, 500) + "...")
+    console.log("----------------------------")
 
     // Step 2: Extract structured data from Markdown using LLM
     const result = await client.chat.complete({
@@ -51,7 +54,7 @@ export async function extractInvoiceData(base64Image: string): Promise<InvoiceDa
         
         Voici le contenu OCR (Markdown) de la facture :
         """
-        \${ocrMarkdown}
+        ${ocrMarkdown}
         """
         
         Extrais les informations suivantes au format JSON strict (sans markdown autour).
@@ -88,7 +91,18 @@ export async function extractInvoiceData(base64Image: string): Promise<InvoiceDa
     if (result?.choices?.[0]?.message?.content) {
         try {
             const content = result.choices[0].message.content;
-            return JSON.parse(typeof content === 'string' ? content : JSON.stringify(content));
+            console.log("--- LLM RAW RESPONSE ---")
+            console.log(content)
+            console.log("------------------------")
+
+            const parsed = JSON.parse(typeof content === 'string' ? content : JSON.stringify(content));
+
+            // Basic validation
+            if (!parsed.invoice_number && !parsed.total_amount && (!parsed.items || parsed.items.length === 0)) {
+                console.warn("⚠️ Extracted data seems empty or mostly null:", parsed);
+            }
+
+            return parsed;
 
         } catch (e) {
             console.error("Failed to parse Mistral response", e);
