@@ -1,4 +1,4 @@
-import { type NextRequest } from 'next/server'
+import { type NextRequest, NextResponse } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
 import { routing } from './i18n/routing'
 import { updateSession } from '@/utils/supabase/middleware'
@@ -6,7 +6,12 @@ import { updateSession } from '@/utils/supabase/middleware'
 const intlMiddleware = createMiddleware(routing)
 
 export async function middleware(request: NextRequest) {
-    const response = intlMiddleware(request)
+    const isApi = request.nextUrl.pathname.startsWith('/api/');
+
+    // Do not run intl middleware for API routes
+    const response = isApi
+        ? NextResponse.next()
+        : intlMiddleware(request)
 
     // Check if there is a redirect (e.g. / -> /fr)
     if (response.headers.get('Location')) {
