@@ -1,0 +1,21 @@
+{
+    "Landing": {
+        "hero": {
+            "badge": "Nouveau en Belgique",
+            "title": "La facture électronique 2026,",
+            "subtitle": "sans changer vos habitudes.",
+            "description": "Vous prenez une photo de votre facture manuscrite. Notre IA la transforme en fichier numérique légal (Peppol/UBL) et l'envoie à votre comptable. C'est aussi simple que ça.",
+            "cta_start": "Commencer",
+            "cta_login": "Se connecter"
+        },
+        "features": {
+            "title": "Pourquoi choisir Klaaro ?",
+            "items": {
+                "manual_entry": "✅ Fini la saisie manuelle. Prenez une photo, l'IA lit tout : date, montant, TVA belge.",
+                "peppol_ready": "✅ 100% prêt pour la loi 2026. Vos factures sont automatiquement au format légal obligatoire.",
+                "storage": "✅ Vos factures ne se perdent plus. Tout est stocké et trié dans votre poche.",
+                "accountant_love": "✅ Votre comptable va vous adorer. Il reçoit des fichiers propres, sans courir après vos papiers."
+            }
+        }
+    }
+}

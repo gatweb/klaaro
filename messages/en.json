@@ -1,0 +1,21 @@
+{
+    "Landing": {
+        "hero": {
+            "badge": "New in Belgium",
+            "title": "The 2026 e-invoice,",
+            "subtitle": "without changing your habits.",
+            "description": "Take a photo of your handwritten invoice. Our AI transforms it into a legal digital file (Peppol/UBL) and sends it to your accountant. It's that simple.",
+            "cta_start": "Get Started",
+            "cta_login": "Login"
+        },
+        "features": {
+            "title": "Why choose Klaaro?",
+            "items": {
+                "manual_entry": "✅ No more manual entry. Take a snapshot, AI reads everything: date, amount, Belgian VAT.",
+                "peppol_ready": "✅ 100% ready for the 2026 mandate. Your invoices are automatically converted to the mandatory legal format.",
+                "storage": "✅ No more lost invoices. Everything is stored and sorted in your pocket.",
+                "accountant_love": "✅ Your accountant will love you. They receive clean files without chasing after your papers."
+            }
+        }
+    }
+}

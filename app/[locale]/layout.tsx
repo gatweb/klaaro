@@ -1,0 +1,51 @@
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { routing } from '@/i18n/routing';
+import { Inter, Outfit } from "next/font/google";
+import "../globals.css";
+import type { Metadata, Viewport } from "next";
+
+const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
+const outfit = Outfit({ subsets: ["latin"], variable: '--font-outfit' });
+
+export const metadata: Metadata = {
+    title: "Klaaro - Facturation Intelligente",
+    description: "Scanner, gérer et envoyer vos factures en un clic.",
+    manifest: "/manifest.json",
+};
+
+export const viewport: Viewport = {
+    themeColor: "#2563EB",
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 1,
+};
+
+export default async function LocaleLayout({
+    children,
+    params,
+}: {
+    children: React.ReactNode;
+    params: Promise<{ locale: string }>;
+}) {
+    const { locale } = await params;
+
+    // Ensure that the incoming `locale` is valid
+    if (!routing.locales.includes(locale as any)) {
+        notFound();
+    }
+
+    // Providing all messages to the client
+    const messages = await getMessages();
+
+    return (
+        <html lang={locale} className={`${inter.variable} ${outfit.variable} antialiased bg-slate-50`}>
+            <body className="min-h-screen pb-safe">
+                <NextIntlClientProvider messages={messages}>
+                    {children}
+                </NextIntlClientProvider>
+            </body>
+        </html>
+    );
+}

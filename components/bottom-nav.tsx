@@ -1,8 +1,7 @@
 'use client'
 
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { LayoutDashboard, ScanLine, Coins } from 'lucide-react'
+import { Link, usePathname } from '@/i18n/routing'
+import { LayoutDashboard, ScanLine, Wallet } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export function BottomNav() {
@@ -11,7 +10,7 @@ export function BottomNav() {
     const tabs = [
         { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
         { name: 'Scan', href: '/scan', icon: ScanLine },
-        { name: 'Crédits', href: '/credits', icon: Coins },
+        { name: 'Crédits', href: '/credits', icon: Wallet },
     ]
 
     return (

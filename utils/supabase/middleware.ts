@@ -1,8 +1,8 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
-export async function updateSession(request: NextRequest) {
-    let supabaseResponse = NextResponse.next({
+export async function updateSession(request: NextRequest, response?: NextResponse) {
+    let supabaseResponse = response ?? NextResponse.next({
         request,
     })
 
@@ -35,13 +35,19 @@ export async function updateSession(request: NextRequest) {
         data: { user },
     } = await supabase.auth.getUser()
 
-    if (!user && request.nextUrl.pathname.startsWith('/dashboard')) {
+    // Check for protected routes (dashboard, scan, credits, app)
+    // We look for the path segment regardless of locale prefix
+    const path = request.nextUrl.pathname;
+    const isProtectedRoute = path.includes('/dashboard') || path.includes('/scan') || path.includes('/credits') || path.includes('/(app)');
+    const isLoginRoute = path.includes('/login');
+
+    if (!user && isProtectedRoute) {
         const url = request.nextUrl.clone()
-        url.pathname = '/login'
+        url.pathname = '/login' // next-intl middleware will likely handle the locale redirect
         return NextResponse.redirect(url)
     }
 
-    if (user && request.nextUrl.pathname.startsWith('/login')) {
+    if (user && isLoginRoute) {
         const url = request.nextUrl.clone()
         url.pathname = '/dashboard'
         return NextResponse.redirect(url)

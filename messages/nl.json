@@ -1,0 +1,21 @@
+{
+    "Landing": {
+        "hero": {
+            "badge": "Nieuw in België",
+            "title": "De elektronische factuur 2026,",
+            "subtitle": "zonder uw gewoonten te veranderen.",
+            "description": "Neem een foto van uw handgeschreven factuur. Onze AI zet deze om in een wettelijk digitaal bestand (Peppol/UBL) en stuurt het naar uw boekhouder. Zo simpel is het.",
+            "cta_start": "Beginnen",
+            "cta_login": "Inloggen"
+        },
+        "features": {
+            "title": "Waarom Klaaro kiezen?",
+            "items": {
+                "manual_entry": "✅ Geen manuele invoer meer. Neem een foto, AI leest alles: datum, bedrag, Belgische BTW.",
+                "peppol_ready": "✅ 100% klaar voor de wet van 2026. Uw facturen worden automatisch in het verplichte wettelijke formaat gezet.",
+                "storage": "✅ Uw facturen gaan niet meer verloren. Alles wordt veilig bewaard en gesorteerd in uw broekzak.",
+                "accountant_love": "✅ Uw boekhouder zal van u houden. Hij ontvangt propere bestanden zonder achter uw papieren aan te hoeven lopen."
+            }
+        }
+    }
+}
