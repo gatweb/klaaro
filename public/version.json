@@ -1,5 +1,5 @@
 {
-    "version": "1.0.4",
-    "updated": "DEPLOY_TRIGGER_ID_FIX",
-    "note": "Fixed Missing IDs"
+    "version": "1.1.0",
+    "updated": "DEPLOY_TRIGGER_FORCE_PROD",
+    "note": "Forced Production Mode via Script Swap"
 }
