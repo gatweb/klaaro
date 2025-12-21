@@ -1,7 +1,11 @@
 import { Mistral } from '@mistralai/mistralai';
+import dotenv from 'dotenv';
+import path from 'path';
 
-// Client is initialized inside the function to avoid build-time errors if env var is missing
-// and to catch errors gracefully at runtime.
+// Force load .env.local for production compatibility
+if (!process.env.MISTRAL_API_KEY) {
+    dotenv.config({ path: path.resolve(process.cwd(), '.env.local') });
+}
 
 export interface InvoiceData {
     supplier_name: string;
