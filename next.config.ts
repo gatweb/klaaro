@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from 'next-intl/plugin';
+
+const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
   output: 'standalone',
@@ -6,4 +9,4 @@ const nextConfig: NextConfig = {
 
 console.log("--- KLAARO BUILD: CONFIG LOADED v1.2.2 ---");
 
-export default nextConfig;
+export default withNextIntl(nextConfig);
