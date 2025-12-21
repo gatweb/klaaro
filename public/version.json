@@ -1,5 +1,5 @@
 {
-    "version": "1.2.5",
-    "updated": "DEPLOY_TRIGGER_VISUAL_VERSION",
-    "note": "Added Visual Version to Pages"
+    "version": "1.3.0",
+    "updated": "DEPLOY_TRIGGER_AUTOBUILD",
+    "note": "Enabled Build-on-Start"
 }
