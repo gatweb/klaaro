@@ -1,9 +1,16 @@
 import { NextResponse } from 'next/server';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
     return NextResponse.json({
-        version: "1.3.3",
+        version: "2.0.0",
         message: "Production Stable (Passenger Mode)",
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
+        env_check: {
+            url_len: process.env.NEXT_PUBLIC_SUPABASE_URL?.length ?? 0,
+            key_len: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.length ?? 0,
+            node_env: process.env.NODE_ENV
+        }
     });
 }
