@@ -2,8 +2,6 @@ import { Link } from '@/i18n/routing'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
-export const dynamic = 'force-static'
-
 export default function LandingPage() {
     const t = useTranslations('Landing')
 
