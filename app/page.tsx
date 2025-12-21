@@ -1,83 +1,65 @@
-import { createClient } from '@/utils/supabase/server'
-import { FileText, Plus } from 'lucide-react'
+
 import Link from 'next/link'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
-export default async function Dashboard() {
-  const supabase = await createClient()
-  const { data: invoices } = await supabase
-    .from('invoices')
-    .select('*')
-    .order('created_at', { ascending: false })
+export const dynamic = 'force-static'
 
-  return (
-    <div className="p-4 space-y-6">
-      <header className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900">Tableau de bord</h1>
-        <Link
-          href="/scan"
-          className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors"
-        >
-          <Plus className="w-4 h-4" />
-          Nouveau
-        </Link>
-      </header>
-
-      <section>
-        <h2 className="text-sm font-semibold text-slate-500 mb-3 uppercase tracking-wider">
-          Factures récentes
-        </h2>
-
-        {!invoices || invoices.length === 0 ? (
-          <div className="bg-white rounded-xl p-8 text-center border border-slate-100 shadow-sm">
-            <div className="bg-slate-50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
-              <FileText className="w-6 h-6 text-slate-400" />
-            </div>
-            <p className="text-slate-600 font-medium">Aucune facture</p>
-            <p className="text-slate-400 text-sm mt-1">Commencez par scanner une facture</p>
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {invoices.map((invoice: any) => {
-              const data = invoice.extracted_data || {}
-              return (
-                <div key={invoice.id} className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="bg-blue-50 p-2 rounded-lg">
-                      <FileText className="w-5 h-5 text-blue-600" />
+export default function LandingPage() {
+    return (
+        <div className="flex flex-col min-h-screen">
+            {/* Hero Section */}
+            <section className="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-8 pt-20 pb-12">
+                <div className="space-y-4 max-w-lg mx-auto">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wide border border-blue-100">
+                        <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+                        Nouveau en Belgique
                     </div>
-                    <div>
-                      <p className="font-semibold text-slate-900">
-                        {data.supplier_name || 'Inconnu'}
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        #{data.invoice_number || invoice.id.slice(0, 8)}
-                      </p>
-                      <p className="text-xs text-slate-400">
-                        {new Date(invoice.created_at).toLocaleDateString()}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex flex-col items-end gap-1">
-                    <p className="font-bold text-slate-900">
-                      {data.total_amount ? `€${Number(data.total_amount).toFixed(2)}` : '-'}
+                    <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        La comptabilité <br />
+                        <span className="text-blue-600">tient dans votre poche.</span>
+                    </h1>
+                    <p className="text-lg text-slate-600 leading-relaxed max-w-md mx-auto">
+                        Scannez vos factures, générez des fichiers UBL/Peppol et envoyez-les à votre comptable en 1 clic.
+                        Spécialement conçu pour les indépendants belges.
                     </p>
-                    <div className="flex gap-1">
-                      <span className="inline-block px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-full">
-                        {invoice.status || 'TRAITÉ'}
-                      </span>
-                      {invoice.ubl_xml && (
-                        <a href={`data:text/xml;charset=utf-8,${encodeURIComponent(invoice.ubl_xml)}`} download={`invoice-${invoice.invoice_number || 'export'}.xml`} className="flex items-center justify-center px-2 py-0.5 bg-slate-100 text-slate-600 text-[10px] font-bold rounded hover:bg-slate-200 transition-colors">
-                          XML
-                        </a>
-                      )}
-                    </div>
-                  </div>
                 </div>
-              )
-            })}
-          </div>
-        )}
-      </section>
-    </div>
-  )
+
+                <div className="flex flex-col sm:flex-row gap-4 w-full max-w-xs sm:max-w-md justify-center">
+                    <Link
+                        href="/login"
+                        className="flex items-center justify-center gap-2 bg-blue-600 text-white px-6 py-3.5 rounded-full font-bold text-lg hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+                    >
+                        Commencer
+                        <ArrowRight className="w-5 h-5" />
+                    </Link>
+                    <Link
+                        href="/login"
+                        className="flex items-center justify-center gap-2 bg-white text-slate-700 border border-slate-200 px-6 py-3.5 rounded-full font-bold text-lg hover:bg-slate-50 transition-all"
+                    >
+                        Se connecter
+                    </Link>
+                </div>
+            </section>
+
+            {/* Features Preview */}
+            <section className="bg-slate-50 py-16 px-6">
+                <div className="max-w-md mx-auto space-y-8">
+                    <h3 className="text-center font-bold text-slate-900 text-xl">Pourquoi choisir Klaaro ?</h3>
+                    <div className="space-y-4">
+                        {[
+                            "Scan IA instantané (Mistral AI)",
+                            "Compatible Peppol & UBL 2.1",
+                            "Gestion facile des dépenses",
+                            "Export comptable automatisé",
+                        ].map((feature, i) => (
+                            <div key={i} className="flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                                <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0" />
+                                <span className="font-medium text-slate-700">{feature}</span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        </div>
+    )
 }

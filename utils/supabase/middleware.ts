@@ -35,11 +35,10 @@ export async function updateSession(request: NextRequest) {
         data: { user },
     } = await supabase.auth.getUser()
 
-    if (!user && !request.nextUrl.pathname.startsWith('/login') && !request.nextUrl.pathname.startsWith('/auth')) {
-        // no user, potentially redirect to login
-        // For now we allow browsing scan page but saving requires auth
-        // But for better UX we might redirect or just let RLS handle it
-        // return NextResponse.redirect(new URL('/login', request.url))
+    if (!user && request.nextUrl.pathname.startsWith('/dashboard')) {
+        const url = request.nextUrl.clone()
+        url.pathname = '/login'
+        return NextResponse.redirect(url)
     }
 
     return supabaseResponse
