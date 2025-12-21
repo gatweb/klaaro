@@ -1,5 +1,5 @@
 {
-    "version": "1.0.3",
-    "updated": "DEPLOY_TRIGGER_LAZY_INIT",
-    "note": "Mistral Client Lazy Init Fix"
+    "version": "1.0.4",
+    "updated": "DEPLOY_TRIGGER_ID_FIX",
+    "note": "Fixed Missing IDs"
 }

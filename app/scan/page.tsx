@@ -303,9 +303,10 @@ export default function ScanPage() {
 
                         <div className="p-4 space-y-4">
                             <div className="space-y-1">
-                                <label className="text-xs font-semibold text-slate-500 uppercase">Fournisseur</label>
+                                <label htmlFor="supplier_name" className="text-xs font-semibold text-slate-500 uppercase">Fournisseur</label>
                                 <input
                                     type="text"
+                                    id="supplier_name"
                                     name="supplier_name"
                                     value={formData.supplier_name || ''}
                                     onChange={handleInputChange}
@@ -317,9 +318,10 @@ export default function ScanPage() {
                             {isB2B && (
                                 <div className="space-y-4 pl-3 border-l-2 border-blue-100 animate-in fade-in slide-in-from-left-2">
                                     <div className="space-y-1">
-                                        <label className="text-xs font-semibold text-slate-500 uppercase">Adresse</label>
+                                        <label htmlFor="supplier_address" className="text-xs font-semibold text-slate-500 uppercase">Adresse</label>
                                         <input
                                             type="text"
+                                            id="supplier_address"
                                             name="supplier_address"
                                             value={formData.supplier_address || ''}
                                             onChange={handleInputChange}
@@ -329,9 +331,10 @@ export default function ScanPage() {
                                     </div>
                                     <div className="grid grid-cols-2 gap-4">
                                         <div className="space-y-1">
-                                            <label className="text-xs font-semibold text-slate-500 uppercase">TVA</label>
+                                            <label htmlFor="supplier_vat" className="text-xs font-semibold text-slate-500 uppercase">TVA</label>
                                             <input
                                                 type="text"
+                                                id="supplier_vat"
                                                 name="supplier_vat"
                                                 value={formData.supplier_vat || ''}
                                                 onChange={handleInputChange}
@@ -340,9 +343,10 @@ export default function ScanPage() {
                                             />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-xs font-semibold text-slate-500 uppercase">Tél</label>
+                                            <label htmlFor="supplier_phone" className="text-xs font-semibold text-slate-500 uppercase">Tél</label>
                                             <input
                                                 type="text"
+                                                id="supplier_phone"
                                                 name="supplier_phone"
                                                 value={formData.supplier_phone || ''}
                                                 onChange={handleInputChange}
@@ -355,9 +359,10 @@ export default function ScanPage() {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-1">
-                                    <label className="text-xs font-semibold text-slate-500 uppercase">Date</label>
+                                    <label htmlFor="invoice_date" className="text-xs font-semibold text-slate-500 uppercase">Date</label>
                                     <input
                                         type="date"
+                                        id="invoice_date"
                                         name="invoice_date"
                                         value={formData.invoice_date || ''}
                                         onChange={handleInputChange}
@@ -365,9 +370,10 @@ export default function ScanPage() {
                                     />
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-xs font-semibold text-slate-500 uppercase">N° Facture</label>
+                                    <label htmlFor="invoice_number" className="text-xs font-semibold text-slate-500 uppercase">N° Facture</label>
                                     <input
                                         type="text"
+                                        id="invoice_number"
                                         name="invoice_number"
                                         value={formData.invoice_number || ''}
                                         onChange={handleInputChange}
