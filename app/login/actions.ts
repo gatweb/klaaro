@@ -4,7 +4,6 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import { createClient } from '@/utils/supabase/server'
-import { LoginSchema } from './page'
 
 export async function login(formData: FormData) {
     console.log("INVOKING LOGIN ACTION v1.2.3");

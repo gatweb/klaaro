@@ -1,5 +1,5 @@
 {
-    "version": "1.2.3",
-    "updated": "DEPLOY_TRIGGER_ACTION_REFRESH",
-    "note": "Refreshed Server Action IDs"
+    "version": "1.2.4",
+    "updated": "DEPLOY_TRIGGER_COMPILATION_FIX",
+    "note": "Fixed Import Error"
 }
