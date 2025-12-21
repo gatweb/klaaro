@@ -1,5 +1,5 @@
 {
-    "version": "1.2.2",
-    "updated": "DEPLOY_TRIGGER_FIX_CONFIG",
-    "note": "Fixed next.config.ts syntax"
+    "version": "1.2.3",
+    "updated": "DEPLOY_TRIGGER_ACTION_REFRESH",
+    "note": "Refreshed Server Action IDs"
 }
