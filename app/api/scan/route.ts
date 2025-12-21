@@ -55,8 +55,12 @@ export async function POST(request: NextRequest) {
         }
 
         return NextResponse.json(data);
-    } catch (error) {
+    } catch (error: any) {
         console.error('Scan error:', error);
-        return NextResponse.json({ error: 'Failed to process invoice' }, { status: 500 });
+        // Expose error details for debugging (Production 500s are often Env Vars or Timeouts)
+        return NextResponse.json({
+            error: 'Failed to process invoice',
+            details: error?.message || String(error)
+        }, { status: 500 });
     }
 }
