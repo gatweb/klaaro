@@ -15,12 +15,11 @@ export default function LandingPage() {
                         Nouveau en Belgique
                     </div>
                     <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                        La comptabilité <br />
-                        <span className="text-blue-600">tient dans votre poche.</span>
+                        La facture électronique 2026, <br />
+                        <span className="text-blue-600">sans changer vos habitudes.</span>
                     </h1>
                     <p className="text-lg text-slate-600 leading-relaxed max-w-md mx-auto">
-                        Scannez vos factures, générez des fichiers UBL/Peppol et envoyez-les à votre comptable en 1 clic.
-                        Spécialement conçu pour les indépendants belges.
+                        Vous prenez une photo de votre facture manuscrite. Notre IA la transforme en fichier numérique légal (Peppol/UBL) et l'envoie à votre comptable. C'est aussi simple que ça.
                     </p>
                 </div>
 
@@ -47,14 +46,14 @@ export default function LandingPage() {
                     <h3 className="text-center font-bold text-slate-900 text-xl">Pourquoi choisir Klaaro ?</h3>
                     <div className="space-y-4">
                         {[
-                            "Scan IA instantané (Mistral AI)",
-                            "Compatible Peppol & UBL 2.1",
-                            "Gestion facile des dépenses",
-                            "Export comptable automatisé",
+                            "✅ Fini la saisie manuelle. Prenez une photo, l'IA lit tout : date, montant, TVA belge.",
+                            "✅ 100% prêt pour la loi 2026. Vos factures sont automatiquement au format légal obligatoire.",
+                            "✅ Vos factures ne se perdent plus. Tout est stocké et trié dans votre poche.",
+                            "✅ Votre comptable va vous adorer. Il reçoit des fichiers propres, sans courir après vos papiers.",
                         ].map((feature, i) => (
-                            <div key={i} className="flex items-center gap-3 bg-white p-4 rounded-xl shadow-sm border border-slate-100">
-                                <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0" />
-                                <span className="font-medium text-slate-700">{feature}</span>
+                            <div key={i} className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                                <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                <span className="font-medium text-slate-700 text-left">{feature.replace('✅ ', '')}</span>
                             </div>
                         ))}
                     </div>
