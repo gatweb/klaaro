@@ -27,12 +27,9 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
-        <main className="mx-auto min-h-screen max-w-md bg-white shadow-xl pb-20">
-          {children}
-        </main>
-        <BottomNav />
+        {children}
       </body>
     </html>
   );

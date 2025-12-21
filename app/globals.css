@@ -1,8 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc; /* Slate 50 */
-  --foreground: #0f172a; /* Slate 900 */
+  /* Modern Fintech Palette */
+  --background: #f8fafc;
+  /* Slate 50 */
+  --foreground: #0f172a;
+  /* Slate 900 */
+
+  --brand-primary: #2563eb;
+  /* Blue 600 */
+  --brand-dark: #1e293b;
+  /* Slate 800 */
+  --brand-light: #eff6ff;
+  /* Blue 50 */
+
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-bg: rgba(255, 255, 255, 0.7);
 }
 
 @theme inline {
@@ -10,6 +23,9 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-dark: var(--brand-dark);
 }
 
 body {
@@ -17,6 +33,24 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  @apply glass rounded-2xl shadow-sm transition-all duration-300;
+}
+
+.glass-card:hover {
+  border-color: rgba(37, 99, 235, 0.2);
+  /* brand-primary with opacity */
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
 }
 
 /* Safe area padding for mobile */

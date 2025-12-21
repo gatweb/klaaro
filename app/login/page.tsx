@@ -5,26 +5,25 @@ export const dynamic = 'force-dynamic'
 
 export default function LoginPage() {
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen p-4">
-            <div className="w-full max-w-sm space-y-8">
+        <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-slate-50/50">
+            <div className="w-full max-w-sm space-y-8 glass-card p-8">
                 <div className="text-center">
-                    <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-200">
-                        <span className="text-white text-2xl font-bold">K</span>
+                    <div className="w-20 h-20 bg-brand-primary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-blue-200/50 transform rotate-3 hover:rotate-6 transition-transform">
+                        <span className="text-white text-3xl font-extrabold tracking-tighter">Kl.</span>
                     </div>
-                    <h2 className="text-3xl font-bold text-slate-900 tracking-tight">
+                    <h2 className="text-3xl font-extrabold text-brand-dark tracking-tight">
                         Connexion
                     </h2>
-                    <p className="mt-2 text-slate-500 text-sm">
-                        Accédez à votre espace de facturation <br />
-                        <span className="text-xs text-slate-300">v1.2.5</span>
+                    <p className="mt-2 text-slate-500 text-sm font-medium">
+                        Klaaro - Comptabilité Intelligente
                     </p>
                 </div>
 
-                <form className="mt-8 space-y-4">
-                    <div className="space-y-4 rounded-md shadow-sm">
-                        <div className="relative">
+                <form className="mt-8 space-y-5">
+                    <div className="space-y-4">
+                        <div className="relative group">
                             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <User className="h-5 w-5 text-slate-400" />
+                                <User className="h-5 w-5 text-slate-400 group-focus-within:text-brand-primary transition-colors" />
                             </div>
                             <input
                                 id="email-address"
@@ -32,13 +31,13 @@ export default function LoginPage() {
                                 type="email"
                                 autoComplete="email"
                                 required
-                                className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent sm:text-sm"
-                                placeholder="Email"
+                                className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-brand-primary transition-all bg-slate-50 focus:bg-white"
+                                placeholder="Email professionnel"
                             />
                         </div>
-                        <div className="relative">
+                        <div className="relative group">
                             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <Lock className="h-5 w-5 text-slate-400" />
+                                <Lock className="h-5 w-5 text-slate-400 group-focus-within:text-brand-primary transition-colors" />
                             </div>
                             <input
                                 id="password"
@@ -46,24 +45,24 @@ export default function LoginPage() {
                                 type="password"
                                 autoComplete="current-password"
                                 required
-                                className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent sm:text-sm"
+                                className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-brand-primary transition-all bg-slate-50 focus:bg-white"
                                 placeholder="Mot de passe"
                             />
                         </div>
                     </div>
 
-                    <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-3 pt-2">
                         <button
                             formAction={login}
-                            className="w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors shadow-lg shadow-blue-200"
+                            className="w-full flex justify-center py-3.5 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-brand-primary hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all shadow-lg shadow-blue-200/50 hover:scale-[1.02] active:scale-[0.98]"
                         >
                             Se connecter
                         </button>
                         <button
                             formAction={signup}
-                            className="w-full flex justify-center py-3 px-4 border border-slate-200 text-sm font-bold rounded-xl text-slate-600 bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 transition-colors"
+                            className="w-full flex justify-center py-3.5 px-4 border border-slate-200 text-sm font-bold rounded-xl text-slate-600 bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 transition-all hover:border-slate-300"
                         >
-                            S'inscrire
+                            Créer un compte
                         </button>
                     </div>
                 </form>

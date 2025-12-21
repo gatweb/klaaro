@@ -247,8 +247,8 @@ export default function ScanPage() {
             {/* STEP 1: SCAN */}
             {step === 'scan' && (
                 <div className="space-y-6">
-                    <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 flex items-start gap-3">
-                        <AlertCircle className="w-5 h-5 text-blue-600 mt-0.5" />
+                    <div className="bg-brand-light border border-blue-100 rounded-xl p-4 flex items-start gap-3">
+                        <AlertCircle className="w-5 h-5 text-brand-primary mt-0.5" />
                         <div>
                             <p className="text-sm text-blue-800 font-medium">Coût du scan : 1 crédit</p>
                         </div>
@@ -260,11 +260,13 @@ export default function ScanPage() {
                                 e.preventDefault();
                                 fileInputRef.current?.click();
                             }}
-                            className="bg-blue-600 text-white p-6 rounded-2xl shadow-lg shadow-blue-200 flex flex-col items-center gap-3 hover:bg-blue-700 transition-transform active:scale-95 touch-manipulation"
+                            className="bg-brand-primary text-white p-8 rounded-2xl shadow-xl shadow-blue-200/50 flex flex-col items-center gap-4 hover:bg-blue-700 transition-all active:scale-95 touch-manipulation group"
                             disabled={isScanning}
                         >
-                            <Camera className="w-8 h-8" />
-                            <span className="font-semibold">Prendre une photo</span>
+                            <div className="bg-white/20 p-4 rounded-full group-hover:bg-white/30 transition-colors">
+                                <Camera className="w-10 h-10" />
+                            </div>
+                            <span className="font-bold text-lg">Prendre une photo</span>
                         </button>
                         <input
                             type="file"
@@ -281,13 +283,13 @@ export default function ScanPage() {
             {/* STEP 2: EDIT */}
             {step === 'edit' && formData && (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                    <div className="flex items-center gap-2 text-green-600 bg-green-50 px-4 py-2 rounded-full w-fit">
+                    <div className="flex items-center gap-2 text-green-600 bg-green-50 px-4 py-2 rounded-full w-fit border border-green-100">
                         <CheckCircle2 className="w-5 h-5" />
-                        <span className="font-medium text-sm">Analyse terminée</span>
+                        <span className="font-bold text-sm">Analyse terminée</span>
                     </div>
 
-                    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                        <div className="bg-slate-50 border-b border-slate-100 px-4 py-3 flex justify-between items-center">
+                    <div className="glass-card overflow-hidden">
+                        <div className="bg-slate-50/50 border-b border-slate-100 px-4 py-3 flex justify-between items-center">
                             <h2 className="font-semibold text-slate-700 text-sm uppercase tracking-wide">Détails</h2>
                             <button
                                 onClick={() => setIsB2B(!isB2B)}
@@ -553,7 +555,7 @@ export default function ScanPage() {
                     <button
                         onClick={handleSave}
                         disabled={isSaving}
-                        className="w-full bg-blue-600 text-white p-4 rounded-xl font-semibold shadow-lg shadow-blue-200 flex items-center justify-center gap-2 hover:bg-blue-700 transition-colors disabled:opacity-70"
+                        className="w-full bg-brand-primary text-white p-4 rounded-xl font-bold shadow-lg shadow-blue-200/50 flex items-center justify-center gap-2 hover:bg-blue-700 transition-all disabled:opacity-70 active:scale-95"
                     >
                         {isSaving ? (
                             <>

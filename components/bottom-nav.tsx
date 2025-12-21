@@ -9,7 +9,7 @@ export function BottomNav() {
     const pathname = usePathname()
 
     const tabs = [
-        { name: 'Dashboard', href: '/', icon: LayoutDashboard },
+        { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
         { name: 'Scan', href: '/scan', icon: ScanLine },
         { name: 'Crédits', href: '/credits', icon: Coins },
     ]
