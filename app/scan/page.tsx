@@ -30,7 +30,7 @@ export default function ScanPage() {
     const [showEmailModal, setShowEmailModal] = useState(false)
     const [emailTo, setEmailTo] = useState('')
     const [isSending, setIsSending] = useState(false)
-    const [userProfile, setUserProfile] = useState<{ company_name?: string, address?: string, vat_number?: string } | null>(null)
+    const [userProfile, setUserProfile] = useState<{ company_name?: string, address?: string, vat_number?: string, email?: string } | null>(null)
 
     useEffect(() => {
         const loadProfile = async () => {
@@ -38,7 +38,8 @@ export default function ScanPage() {
             const { data: { user } } = await supabase.auth.getUser()
             if (user) {
                 const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single()
-                if (data) setUserProfile(data)
+                // Merge email from auth user if profile data exists or create object
+                setUserProfile(data ? { ...data, email: user.email } : { email: user.email })
             }
         }
         loadProfile()
