@@ -1,6 +1,8 @@
 import { login, signup } from './actions'
 import { User, Lock } from 'lucide-react'
 
+export const dynamic = 'force-dynamic'
+
 export default function LoginPage() {
     return (
         <div className="flex flex-col items-center justify-center min-h-screen p-4">
