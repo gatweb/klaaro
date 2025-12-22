@@ -37,6 +37,7 @@ export async function getSystemStatus() {
         files: {
             env: fs.existsSync(path.resolve(cwd, '.env')),
             envLocal: fs.existsSync(path.resolve(cwd, '.env.local')),
+            prodEnv: fs.existsSync(path.resolve(cwd, 'production.env')),
             restartTxt: fs.existsSync(path.resolve(cwd, 'tmp/restart.txt')),
         }
     };

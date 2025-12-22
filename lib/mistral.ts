@@ -29,19 +29,27 @@ export interface InvoiceData {
 }
 
 export async function extractInvoiceData(base64Image: string): Promise<InvoiceData> {
-    const apiKey = process.env.MISTRAL_API_KEY;
+    let apiKey = process.env.MISTRAL_API_KEY;
+
     if (!apiKey) {
         const cwd = process.cwd();
-        const envLocalPath = path.resolve(cwd, '.env.local');
-        const envPath = path.resolve(cwd, '.env');
+        // Fallback: Try to load 'production.env' which is not ignored by git
+        const prodEnvPath = path.resolve(cwd, 'production.env');
         const fs = require('fs');
-        const debugInfo = {
-            cwd,
-            envLocalExists: fs.existsSync(envLocalPath),
-            envExists: fs.existsSync(envPath),
-            nodeEnv: process.env.NODE_ENV,
-        };
-        throw new Error(`MISTRAL_API_KEY missing. Debug: ${JSON.stringify(debugInfo)}`);
+
+        if (fs.existsSync(prodEnvPath)) {
+            dotenv.config({ path: prodEnvPath });
+            apiKey = process.env.MISTRAL_API_KEY;
+        }
+
+        if (!apiKey) {
+            const debugInfo = {
+                cwd,
+                prodEnvExists: fs.existsSync(prodEnvPath),
+                nodeEnv: process.env.NODE_ENV,
+            };
+            throw new Error(`MISTRAL_API_KEY missing even after fallback. Debug: ${JSON.stringify(debugInfo)}`);
+        }
     }
 
     const client = new Mistral({ apiKey });

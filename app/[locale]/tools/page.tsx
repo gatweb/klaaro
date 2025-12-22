@@ -99,6 +99,7 @@ export default function ToolsPage() {
                                 <div className="grid grid-cols-2 gap-2 text-xs">
                                     <div className={status.files.env ? "text-green-600" : "text-red-400"}>.env</div>
                                     <div className={status.files.envLocal ? "text-green-600" : "text-red-400"}>.env.local</div>
+                                    <div className={status.files.prodEnv ? "text-green-600" : "text-red-400"}>production.env</div>
                                     <div className={status.files.restartTxt ? "text-green-600" : "text-slate-400"}>tmp/restart.txt</div>
                                 </div>
                             </div>
