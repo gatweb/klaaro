@@ -31,7 +31,17 @@ export interface InvoiceData {
 export async function extractInvoiceData(base64Image: string): Promise<InvoiceData> {
     const apiKey = process.env.MISTRAL_API_KEY;
     if (!apiKey) {
-        throw new Error("MISTRAL_API_KEY is missing in environment variables.");
+        const cwd = process.cwd();
+        const envLocalPath = path.resolve(cwd, '.env.local');
+        const envPath = path.resolve(cwd, '.env');
+        const fs = require('fs');
+        const debugInfo = {
+            cwd,
+            envLocalExists: fs.existsSync(envLocalPath),
+            envExists: fs.existsSync(envPath),
+            nodeEnv: process.env.NODE_ENV,
+        };
+        throw new Error(`MISTRAL_API_KEY missing. Debug: ${JSON.stringify(debugInfo)}`);
     }
 
     const client = new Mistral({ apiKey });
