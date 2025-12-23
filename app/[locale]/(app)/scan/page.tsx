@@ -1,3 +1,5 @@
+'use client'
+
 import { useState, useRef, ChangeEvent } from 'react'
 import { Camera, Upload, Loader2, CheckCircle2, AlertCircle, Save, ArrowLeft, Building2, Calculator, Mail, Download, FileText, Plus, Trash2 } from 'lucide-react'
 import { saveInvoice } from '@/app/actions/invoices'
