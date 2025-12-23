@@ -1,4 +1,3 @@
-
 {
     "Landing": {
         "hero": {
@@ -24,5 +23,17 @@
     },
     "Credits": {
         "myCredits": "Mes Crédits"
+    },
+    "Dashboard": {
+        "title": "Tableau de bord",
+        "subtitle": "Gérez vos factures et exports",
+        "scanButton": "Scanner",
+        "recentInvoices": "Factures récentes",
+        "empty": {
+            "title": "C'est calme ici !",
+            "desc": "Scannez votre première facture pour commencer.",
+            "offer": "🎁 Offre de lancement : Vos 10 premiers crédits sont offerts !",
+            "cta": "Scanner ma première facture"
+        }
     }
 }

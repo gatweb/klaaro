@@ -1,22 +1,39 @@
-
 {
     "Landing": {
         "hero": {
-            "badge": "New in Belgium",
-            "title": "The 2026 e-invoice,",
-            "subtitle": "without changing your habits.",
-            "description": "Take a photo of your handwritten invoice. Our AI transforms it into a legal digital file (Peppol/UBL) and sends it to your accountant. It's that simple.",
-            "cta_start": "Get Started",
-            "cta_login": "Login"
+            "title": "Simplifiez votre comptabilité avec Klaaro.",
+            "subtitle": "Moins de paperasse, plus de temps pour votre business. Scanner, extraire et gérer vos factures n'a jamais été aussi simple.",
+            "cta_start": "Commencer maintenant",
+            "cta_demo": "Voir la démo"
         },
         "features": {
-            "title": "Why choose Klaaro?",
-            "items": {
-                "manual_entry": "✅ No more manual entry. Take a snapshot, AI reads everything: date, amount, Belgian VAT.",
-                "peppol_ready": "✅ 100% ready for the 2026 mandate. Your invoices are automatically converted to the mandatory legal format.",
-                "storage": "✅ No more lost invoices. Everything is stored and sorted in your pocket.",
-                "accountant_love": "✅ Your accountant will love you. They receive clean files without chasing after your papers."
+            "scan": {
+                "title": "📸 Scan Intelligent",
+                "desc": "Prenez une photo, notre IA extrait tout (TVA, date, montant). Fini la saisie manuelle."
+            },
+            "organize": {
+                "title": "📂 Classement Auto",
+                "desc": "Vos factures sont triées et sécurisées. Retrouvez n'importe quel document en 2 secondes."
+            },
+            "export": {
+                "title": "📤 Export Comptable",
+                "accountant_love": "✅ Votre comptable va vous adorer. Il reçoit des fichiers propres, sans courir après vos papiers."
             }
+        }
+    },
+    "Credits": {
+        "myCredits": "My Credits"
+    },
+    "Dashboard": {
+        "title": "Dashboard",
+        "subtitle": "Manage your invoices and exports",
+        "scanButton": "Scan",
+        "recentInvoices": "Recent Invoices",
+        "empty": {
+            "title": "It's quiet here!",
+            "desc": "Scan your first invoice to get started.",
+            "offer": "🎁 Launch offer: Your first 10 credits are free!",
+            "cta": "Scan my first invoice"
         }
     }
 }

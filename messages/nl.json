@@ -1,25 +1,39 @@
-
 {
     "Landing": {
-        "header": "Welkom bij Klaaro",
-        "subheader": "Scan, organiseer en exporteer uw facturen in seconden.",
-        "start": "Beginnen",
         "hero": {
-            "badge": "Nieuw in België",
-            "title": "De elektronische factuur 2026,",
-            "subtitle": "zonder uw gewoonten te veranderen.",
-            "description": "Neem een foto van uw handgeschreven factuur. Onze AI zet deze om in een wettelijk digitaal bestand (Peppol/UBL) en stuurt het naar uw boekhouder. Zo simpel is het.",
-            "cta_start": "Beginnen",
-            "cta_login": "Inloggen"
+            "title": "Simplifiez votre comptabilité avec Klaaro.",
+            "subtitle": "Moins de paperasse, plus de temps pour votre business. Scanner, extraire et gérer vos factures n'a jamais été aussi simple.",
+            "cta_start": "Commencer maintenant",
+            "cta_demo": "Voir la démo"
         },
         "features": {
-            "title": "Waarom Klaaro kiezen?",
-            "items": {
-                "manual_entry": "✅ Geen manuele invoer meer. Neem een foto, AI leest alles: datum, bedrag, Belgische BTW.",
-                "peppol_ready": "✅ 100% klaar voor de wet van 2026. Uw facturen worden automatisch in het verplichte wettelijke formaat gezet.",
-                "storage": "✅ Uw facturen gaan niet meer verloren. Alles wordt veilig bewaard en gesorteerd in uw broekzak.",
-                "accountant_love": "✅ Uw boekhouder zal van u houden. Hij ontvangt propere bestanden zonder achter uw papieren aan te hoeven lopen."
+            "scan": {
+                "title": "📸 Scan Intelligent",
+                "desc": "Prenez une photo, notre IA extrait tout (TVA, date, montant). Fini la saisie manuelle."
+            },
+            "organize": {
+                "title": "📂 Classement Auto",
+                "desc": "Vos factures sont triées et sécurisées. Retrouvez n'importe quel document en 2 secondes."
+            },
+            "export": {
+                "title": "📤 Export Comptable",
+                "accountant_love": "✅ Votre comptable va vous adorer. Il reçoit des fichiers propres, sans courir après vos papiers."
             }
+        }
+    },
+    "Credits": {
+        "myCredits": "Mijn Credits"
+    },
+    "Dashboard": {
+        "title": "Dashboard",
+        "subtitle": "Beheer uw facturen en exports",
+        "scanButton": "Scannen",
+        "recentInvoices": "Recente facturen",
+        "empty": {
+            "title": "Het is hier stil!",
+            "desc": "Scan uw eerste factuur om te beginnen.",
+            "offer": "🎁 Lanceringaanbieding: Uw eerste 10 credits zijn gratis!",
+            "cta": "Scan mijn eerste factuur"
         }
     }
 }
