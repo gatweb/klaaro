@@ -13,6 +13,16 @@ export const metadata: Metadata = {
     title: "Klaaro - Facturation Intelligente",
     description: "Scanner, gérer et envoyer vos factures en un clic.",
     manifest: "/manifest.json",
+    appleWebApp: {
+        capable: true,
+        statusBarStyle: "black-translucent",
+        title: "Klaaro",
+    },
+    icons: {
+        icon: "/favicon.ico",
+        shortcut: "/favicon-16x16.png",
+        apple: "/apple-touch-icon.png",
+    }
 };
 
 export const viewport: Viewport = {
