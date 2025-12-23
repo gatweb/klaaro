@@ -1,79 +1,176 @@
-import { createClient } from '@/utils/supabase/server'
-import { Coins, LogOut, CreditCard } from 'lucide-react'
-import { redirect } from 'next/navigation'
+'use client';
 
-export default async function CreditsPage() {
-    const supabase = await createClient()
+import { createClient } from '@/utils/supabase/client';
+import { useEffect, useState } from 'react';
+import { BottomNav } from '@/components/bottom-nav';
+import { useTranslations } from 'next-intl';
+import { Wallet, Sparkles, CheckCircle, AlertCircle, Loader2, LogOut } from 'lucide-react';
+import { CREDITS_PRICING } from '@/lib/stripe';
+import { useRouter, useSearchParams } from 'next/navigation';
 
-    const { data: { user } } = await supabase.auth.getUser()
+export default function CreditsPage() {
+    const t = useTranslations('Credits');
+    const [credits, setCredits] = useState<number | null>(null);
+    const [loading, setLoading] = useState(false);
+    const supabase = createClient();
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const isSuccess = searchParams.get('success') === 'true';
+    const isCanceled = searchParams.get('canceled') === 'true';
 
-    if (!user) {
-        redirect('/login')
-    }
+    useEffect(() => {
+        async function fetchCredits() {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (user) {
+                const { data } = await supabase
+                    .from('profiles')
+                    .select('credits')
+                    .eq('id', user.id)
+                    .single();
+                setCredits(data?.credits ?? 0);
+            }
+        }
+        fetchCredits();
+    }, []);
 
-    const { data: profile } = await supabase
-        .from('profiles')
-        .select('credits')
-        .eq('id', user.id)
-        .single()
+    const handleBuy = async (packId: string) => {
+        setLoading(true);
+        try {
+            const response = await fetch('/api/checkout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ packId }),
+            });
 
-    const credits = profile?.credits ?? 0
+            const data = await response.json();
+
+            if (data.url) {
+                window.location.href = data.url;
+            } else {
+                alert('Erreur: ' + (data.error || 'Impossible de lancer le paiement'));
+            }
+        } catch (error) {
+            console.error(error);
+            alert('Erreur de connexion');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleLogout = async () => {
+        await supabase.auth.signOut();
+        router.refresh();
+        router.push('/login');
+    };
 
     return (
-        <div className="p-4 space-y-6">
-            <h1 className="text-2xl font-extrabold text-brand-dark tracking-tight">Mes Crédits</h1>
-
-            <div className="bg-gradient-to-br from-brand-primary to-brand-dark rounded-3xl p-8 text-white text-center shadow-xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
-
-                <div className="bg-white/10 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 backdrop-blur-md shadow-inner border border-white/10">
-                    <Coins className="w-10 h-10 text-yellow-300 drop-shadow-md" />
-                </div>
-                <p className="text-blue-100 text-sm font-medium mb-2 uppercase tracking-wide">Solde actuel</p>
-                <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-6xl font-black tracking-tighter">{credits}</span>
-                    <span className="text-xl font-medium text-blue-200">crédits</span>
-                </div>
+        <div className="min-h-screen bg-slate-50 pb-24">
+            {/* Header with Glassmorphism */}
+            <div className="relative pt-12 pb-6 px-4 overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-blue-600/10 to-transparent pointer-events-none" />
+                <header className="relative z-10 flex flex-col items-center text-center space-y-2">
+                    <div className="p-3 bg-white/50 backdrop-blur-md rounded-2xl shadow-sm border border-white/50 inline-flex ring-1 ring-blue-100">
+                        <Wallet className="h-8 w-8 text-blue-600" />
+                    </div>
+                    <h1 className="text-2xl font-bold bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent">
+                        {t('myCredits') || "Mes Crédits"}
+                    </h1>
+                    <div className="flex items-baseline gap-1">
+                        <span className="text-4xl font-bold text-slate-900">
+                            {credits !== null ? credits : '...'}
+                        </span>
+                        <span className="text-sm font-medium text-slate-500">disponibles</span>
+                    </div>
+                </header>
             </div>
 
-            <div className="space-y-3">
-                <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest pl-1">
-                    Recharger
-                </h2>
+            {/* Content */}
+            <main className="px-4 space-y-6 max-w-lg mx-auto">
 
-                <button className="glass-card w-full p-4 flex items-center gap-4 hover:border-brand-primary/30 transition-all group text-left active:scale-[0.99]">
-                    <div className="bg-brand-light p-3 rounded-xl group-hover:bg-blue-100 transition-colors">
-                        <Coins className="w-6 h-6 text-brand-primary" />
+                {isSuccess && (
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-xl flex items-start gap-3 animate-in slide-in-from-top-2">
+                        <CheckCircle className="h-5 w-5 text-green-600 mt-0.5 shrink-0" />
+                        <div>
+                            <h3 className="font-semibold text-green-900">Paiement réussi !</h3>
+                            <p className="text-sm text-green-700">Vos crédits ont été ajoutés à votre compte.</p>
+                        </div>
                     </div>
-                    <div className="flex-1">
-                        <p className="font-bold text-slate-900 group-hover:text-brand-primary transition-colors">Pack Découverte</p>
-                        <p className="text-sm text-slate-500">10 crédits pour 5€</p>
-                    </div>
-                    <div className="bg-slate-50 px-4 py-1.5 rounded-full text-sm font-bold text-slate-700 group-hover:bg-brand-primary group-hover:text-white transition-all shadow-sm">
-                        5 €
-                    </div>
-                </button>
+                )}
 
-                <button className="glass-card w-full p-4 flex items-center gap-4 hover:border-brand-primary/30 transition-all group text-left active:scale-[0.99]">
-                    <div className="bg-brand-light p-3 rounded-xl group-hover:bg-blue-100 transition-colors">
-                        <CreditCard className="w-6 h-6 text-brand-primary" />
+                {isCanceled && (
+                    <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-xl flex items-start gap-3 animate-in slide-in-from-top-2">
+                        <AlertCircle className="h-5 w-5 text-yellow-600 mt-0.5 shrink-0" />
+                        <div>
+                            <h3 className="font-semibold text-yellow-900">Paiement annulé</h3>
+                            <p className="text-sm text-yellow-700">Aucun montant n'a été débité.</p>
+                        </div>
                     </div>
-                    <div className="flex-1">
-                        <p className="font-bold text-slate-900 group-hover:text-brand-primary transition-colors">Pack Pro</p>
-                        <p className="text-sm text-slate-500">50 crédits pour 20€</p>
-                    </div>
-                    <div className="bg-slate-50 px-4 py-1.5 rounded-full text-sm font-bold text-slate-700 group-hover:bg-brand-primary group-hover:text-white transition-all shadow-sm">
-                        20 €
-                    </div>
-                </button>
-            </div>
+                )}
 
-            <form action="/auth/signout" method="post" className="pt-8">
-                <button className="w-full flex items-center justify-center gap-2 text-red-600 bg-red-50 py-3 rounded-xl font-medium hover:bg-red-100 transition-colors">
-                    <LogOut className="w-5 h-5" />
-                    Se déconnecter
-                </button>
-            </form>
+                <div className="grid gap-4">
+                    {CREDITS_PRICING.map((pack) => (
+                        <button
+                            key={pack.id}
+                            onClick={() => handleBuy(pack.id)}
+                            disabled={loading}
+                            className="group relative flex items-center justify-between p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl shadow-sm hover:shadow-md hover:border-blue-200 transition-all text-left w-full"
+                        >
+                            {/* Popular Badge for middle pack */}
+                            {pack.id === 'pack_50' && (
+                                <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-[10px] uppercase font-bold px-3 py-0.5 rounded-full shadow-sm">
+                                    Populaire
+                                </div>
+                            )}
+
+                            <div className="flex items-center gap-4">
+                                <div className={`p-3 rounded-xl ${pack.id === 'pack_100' ? 'bg-indigo-50 text-indigo-600' :
+                                        pack.id === 'pack_50' ? 'bg-blue-50 text-blue-600' : 'bg-slate-100 text-slate-600'
+                                    }`}>
+                                    <Sparkles className="h-6 w-6" />
+                                </div>
+                                <div>
+                                    <h3 className="font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
+                                        {pack.name}
+                                    </h3>
+                                    <p className="text-sm text-slate-500">
+                                        +{pack.credits} crédits
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-col items-end">
+                                <span className="font-bold text-lg text-slate-900">
+                                    {(pack.price / 100).toLocaleString('fr-BE', { style: 'currency', currency: 'EUR' })}
+                                </span>
+                                {loading ? (
+                                    <Loader2 className="h-4 w-4 animate-spin text-slate-400" />
+                                ) : (
+                                    <span className="text-xs font-medium text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        Acheter &rarr;
+                                    </span>
+                                )}
+                            </div>
+                        </button>
+                    ))}
+                </div>
+
+                <div className="pt-4 flex justify-center">
+                    <button
+                        onClick={handleLogout}
+                        className="flex items-center gap-2 text-slate-400 hover:text-red-500 transition-colors text-sm font-medium"
+                    >
+                        <LogOut className="h-4 w-4" />
+                        Se déconnecter
+                    </button>
+                </div>
+
+                <div className="text-center text-xs text-slate-400 px-8">
+                    <p>Paiement sécurisé par Stripe.</p>
+                    <p>Les crédits sont ajoutés instantanément après validation.</p>
+                </div>
+            </main>
+
+            <BottomNav />
         </div>
-    )
+    );
 }
