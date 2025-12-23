@@ -42,3 +42,28 @@ export async function saveInvoice(data: InvoiceData) {
     revalidatePath('/')
     return { success: true, invoice: insertedInvoice }
 }
+
+export async function updateInvoice(id: string, data: InvoiceData) {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+
+    if (!user) throw new Error('Unauthorized')
+
+    // Regenerate UBL
+    const { data: profile } = await supabase.from('profiles').select('*').eq('id', user.id).single()
+    const ublXml = generateUBL(data, profile || { company_name: user.email })
+
+    const { error } = await supabase
+        .from('invoices')
+        .update({
+            extracted_data: data,
+            ubl_xml: ublXml
+        })
+        .eq('id', id)
+        .eq('user_id', user.id)
+
+    if (error) throw error
+    revalidatePath('/dashboard')
+    revalidatePath(`/invoices/${id}`)
+    return { success: true }
+}

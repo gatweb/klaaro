@@ -64,7 +64,7 @@ export default async function Dashboard() {
             {invoices.map((invoice: any) => {
               const data = invoice.extracted_data || {}
               return (
-                <div key={invoice.id} className="glass-card p-4 flex items-center justify-between group">
+                <Link href={`/invoices/${invoice.id}`} key={invoice.id} className="glass-card p-4 flex items-center justify-between group hover:shadow-md transition-all cursor-pointer">
                   <div className="flex items-center gap-4">
                     <div className="bg-brand-light p-3 rounded-xl group-hover:bg-blue-100 transition-colors">
                       <FileText className="w-5 h-5 text-brand-primary" />
@@ -91,14 +91,9 @@ export default async function Dashboard() {
                       <span className="inline-flex items-center px-2 py-0.5 bg-green-50 text-green-700 text-[10px] font-bold rounded-full border border-green-100">
                         {invoice.status || 'OK'}
                       </span>
-                      {invoice.ubl_xml && (
-                        <a href={`data:text/xml;charset=utf-8,${encodeURIComponent(invoice.ubl_xml)}`} download={`invoice-${invoice.invoice_number || 'export'}.xml`} className="flex items-center justify-center px-2 py-0.5 bg-brand-primary text-white text-[10px] font-bold rounded-full hover:bg-blue-700 transition-colors shadow-sm">
-                          XML
-                        </a>
-                      )}
                     </div>
                   </div>
-                </div>
+                </Link>
               )
             })}
           </div>
