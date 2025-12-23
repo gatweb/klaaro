@@ -1,5 +1,9 @@
+
 {
     "Landing": {
+        "header": "Welkom bij Klaaro",
+        "subheader": "Scan, organiseer en exporteer uw facturen in seconden.",
+        "start": "Beginnen",
         "hero": {
             "badge": "Nieuw in België",
             "title": "De elektronische factuur 2026,",
