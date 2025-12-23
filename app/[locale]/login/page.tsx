@@ -1,12 +1,22 @@
 import { login, signup } from './actions'
 import { User, Lock } from 'lucide-react'
+import LanguageSwitcher from '@/components/language-switcher'
 
 export const dynamic = 'force-dynamic'
 
 export default function LoginPage() {
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-slate-50/50">
-            <div className="w-full max-w-sm space-y-8 glass-card p-8">
+        <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-slate-50 relative overflow-hidden">
+            {/* Background Gradients */}
+            <div className="absolute top-0 inset-x-0 h-96 bg-gradient-to-b from-blue-600/10 to-transparent pointer-events-none" />
+            <div className="absolute -top-20 -right-20 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-40 -left-20 w-72 h-72 bg-indigo-400/20 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="absolute top-6 right-6 z-50">
+                <LanguageSwitcher />
+            </div>
+
+            <div className="w-full max-w-sm space-y-8 glass-card p-8 relative z-10">
                 <div className="text-center">
                     <div className="w-20 h-20 bg-brand-primary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-blue-200/50 transform rotate-3 hover:rotate-6 transition-transform">
                         <span className="text-white text-3xl font-extrabold tracking-tighter">Kl.</span>
