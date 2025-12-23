@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { stripe, getPack } from '@/lib/stripe';
+import { stripe } from '@/lib/stripe';
+import { getPack } from '@/lib/constants';
 import { createClient } from '@/utils/supabase/server';
 
 export async function POST(request: NextRequest) {

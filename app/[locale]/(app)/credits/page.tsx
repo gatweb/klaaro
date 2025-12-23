@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { BottomNav } from '@/components/bottom-nav';
 import { useTranslations } from 'next-intl';
 import { Wallet, Sparkles, CheckCircle, AlertCircle, Loader2, LogOut } from 'lucide-react';
-import { CREDITS_PRICING } from '@/lib/stripe';
+import { CREDITS_PRICING, getPack } from '@/lib/constants';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 export default function CreditsPage() {
@@ -124,7 +124,7 @@ export default function CreditsPage() {
 
                             <div className="flex items-center gap-4">
                                 <div className={`p-3 rounded-xl ${pack.id === 'pack_100' ? 'bg-indigo-50 text-indigo-600' :
-                                        pack.id === 'pack_50' ? 'bg-blue-50 text-blue-600' : 'bg-slate-100 text-slate-600'
+                                    pack.id === 'pack_50' ? 'bg-blue-50 text-blue-600' : 'bg-slate-100 text-slate-600'
                                     }`}>
                                     <Sparkles className="h-6 w-6" />
                                 </div>
