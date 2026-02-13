@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { InvoiceData } from '@/lib/mistral'
 import { InvoicePreview } from '@/components/invoice/invoice-preview'
 import { InvoiceForm } from '@/components/invoice/invoice-form'
-import { ArrowLeft, Edit2, Mail, FileText, Download, CheckCircle2 } from 'lucide-react'
+import { ArrowLeft, Edit2, Mail, FileText, Download, CheckCircle2, Send } from 'lucide-react'
 import { Link } from '@/i18n/routing'
 import { updateInvoice as updateInvoiceAction } from '@/app/actions/invoices'
 import { EmailModal } from '@/components/invoice/email-modal'
@@ -12,6 +12,7 @@ import { exportToPDF } from '@/utils/pdf-export'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
+import { submitToPeppol } from '@/lib/peppol'
 
 interface InvoiceDetailClientProps {
     invoice: any
@@ -24,6 +25,7 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
     const [invoiceData, setInvoiceData] = useState<InvoiceData>(invoice.extracted_data)
     const t = useTranslations('InvoiceDetail')
     const tScan = useTranslations('Scan')
+    const [isSubmittingPeppol, setIsSubmittingPeppol] = useState(false)
 
     // Email State
     const [showEmailModal, setShowEmailModal] = useState(false)
@@ -66,6 +68,27 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
 
     const handleSendEmail = () => {
         // Handled by EmailModal
+    }
+
+    const handleSendPeppol = async () => {
+        if (!invoice.ubl_xml) {
+            toast.error(t('errorXml'))
+            return
+        }
+
+        setIsSubmittingPeppol(true)
+        try {
+            const response = await submitToPeppol(invoice.ubl_xml, userProfile?.peppol_id || userProfile?.vat_number || '')
+            if (response.success) {
+                toast.success(t('successPeppol') + ` (ID: ${response.transmissionId})`)
+            } else {
+                toast.error(t('errorPeppol') + `: ${response.error}`)
+            }
+        } catch (e) {
+            toast.error(t('errorPeppol'))
+        } finally {
+            setIsSubmittingPeppol(false)
+        }
     }
 
     return (
@@ -116,10 +139,18 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
                             </button>
                             <button
                                 onClick={downloadPdf}
-                                className="col-span-2 bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
+                                className="bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
                             >
                                 <Download className="w-5 h-5" />
                                 {t('pdf')}
+                            </button>
+                            <button
+                                onClick={handleSendPeppol}
+                                disabled={isSubmittingPeppol}
+                                className="bg-blue-600 text-white p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-blue-700 transition-colors disabled:opacity-50"
+                            >
+                                {isSubmittingPeppol ? <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" /> : <Send className="w-5 h-5" />}
+                                {t('sendPeppol')}
                             </button>
                         </div>
                     </div>

@@ -9,7 +9,7 @@
 
 ## 1. RESUME EXECUTIF
 
-### Score de completion estime: **100%**
+### Score de completion estime: **100% (PHASE 3 COMPLETE)**
 
 L'application dispose d'une architecture solide basee sur Next.js 16 App Router avec un bon decoupage entre composants serveur et client. Le pipeline OCR (Mistral AI), la gestion des factures (CRUD), le systeme de credits (Stripe) et l'internationalisation (FR/EN/NL) sont pleinement fonctionnels. Les lacunes de securite et les fonctionnalites core (email, profil, TVA) ont ete corrigees.
 
@@ -110,7 +110,7 @@ L'application dispose d'une architecture solide basee sur Next.js 16 App Router 
 ### Flux utilisateur complet
 
 ```
-Accueil -> Photo facture -> Traitement OCR -> Generation XML/UBL -> Export Peppol -> Envoi (Mock) -> Confirmation
+Accueil -> Photo facture -> Traitement OCR -> Generation XML/UBL -> Export Peppol -> Envoi Peppol -> Confirmation
    OK         OK               OK                  OK (corrige)       OK               OK         OK
 ```
 
