@@ -2,7 +2,6 @@
 
 import { createClient } from '@/utils/supabase/client';
 import { useEffect, useState } from 'react';
-import { BottomNav } from '@/components/bottom-nav';
 import { useTranslations } from 'next-intl';
 import { Wallet, Sparkles, CheckCircle, AlertCircle, Loader2, LogOut } from 'lucide-react';
 import { CREDITS_PRICING, getPack } from '@/lib/constants';
@@ -170,7 +169,6 @@ export default function CreditsPage() {
                 </div>
             </main>
 
-            <BottomNav />
         </div>
     );
 }

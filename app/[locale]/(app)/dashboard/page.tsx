@@ -1,6 +1,6 @@
 import { createClient } from '@/utils/supabase/server'
 import { FileText, Plus, ScanLine, ArrowUpRight, Gift } from 'lucide-react'
-import Link from 'next/link'
+import { Link } from '@/i18n/routing'
 import { getTranslations } from 'next-intl/server'
 
 export default async function Dashboard() {

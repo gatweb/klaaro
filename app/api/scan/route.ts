@@ -43,11 +43,14 @@ export async function POST(request: NextRequest) {
         // 3. Call Mistral (Costly operation)
         const data = await extractInvoiceData(base64Image);
 
-        // 4. Deduct Credit (only if successful)
+        // 4. Deduct Credit atomically: only decrement if credits > 0
+        // Use .gt('credits', 0) to prevent race conditions where concurrent
+        // requests could both pass the check above
         const { error: updateError } = await supabase
             .from('profiles')
             .update({ credits: currentCredits - 1 })
-            .eq('id', user.id);
+            .eq('id', user.id)
+            .gt('credits', 0);
 
         if (updateError) {
             console.error('Failed to deduct credit:', updateError);

@@ -1,6 +1,4 @@
 import { InvoiceData } from '@/lib/mistral'
-import { FileText, Mail, CheckCircle2, Download } from 'lucide-react'
-import Link from 'next/link'
 
 interface InvoicePreviewProps {
     data: InvoiceData

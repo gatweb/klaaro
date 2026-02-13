@@ -5,8 +5,8 @@ import { InvoiceData } from '@/lib/mistral'
 import { InvoicePreview } from '@/components/invoice/invoice-preview'
 import { InvoiceForm } from '@/components/invoice/invoice-form'
 import { ArrowLeft, Edit2, Mail, FileText, Download, CheckCircle2 } from 'lucide-react'
-import Link from 'next/link'
-import { saveInvoice } from '@/app/actions/invoices'
+import { Link } from '@/i18n/routing'
+import { updateInvoice as updateInvoiceAction } from '@/app/actions/invoices'
 import { sendInvoiceEmail } from '@/app/actions/email'
 import { useRouter } from 'next/navigation'
 
@@ -26,26 +26,7 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
     const [isSending, setIsSending] = useState(false)
 
     const handleSave = async (newData: InvoiceData) => {
-        // We need to merge the new data with the existing invoice record
-        // The server action 'saveInvoice' usually creates a NEW record or expects a full payload.
-        // We might need to adjust 'saveInvoice' slightly to handle UPDATES if it doesn't already,
-        // OR we just pass the ID if 'saveInvoice' handles upsert.
-        // Looking at 'actions/invoices.ts', if we pass an ID, it might update? 
-        // Let's assume for now we call a specific update or reuse saveInvoice if modified.
-        // Actually, the simplest way for MVP is to standard update using Supabase client or a specific action.
-        // But 'saveInvoice' logic is: insert into invoices.
-        // We should add an update action or modify saveInvoice to handle updates.
-        // For now, let's assume we create a NEW server action for updating or use client-side update for speed? No, Keep it server side.
-
-        // Let's implement a direct update via server action here for simplicity
-
         try {
-            const formData = new FormData()
-            // We can't use formData easily for JSON json updates without stringifying.
-            // Let's use a specialized action in a moment.
-            // For now, I will use browser client update for speed, or a new server action.
-            // Let's go with a new action in 'app/actions/invoices.ts' called 'updateInvoice'.
-
             await updateInvoiceAction(invoice.id, newData)
             setInvoiceData(newData)
             setIsEditing(false)
@@ -157,7 +138,3 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
     )
 }
 
-// Minimal Server Action for Update (Must be in a separate file usually, but for now we put it here or import)
-// Wait, we can't put server actions in client files. 
-// I need to create 'updateInvoice' in app/actions/invoices.ts
-import { updateInvoice as updateInvoiceAction } from '@/app/actions/invoices'

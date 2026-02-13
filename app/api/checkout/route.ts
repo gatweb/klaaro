@@ -24,9 +24,12 @@ export async function POST(request: NextRequest) {
         const host = request.headers.get('host');
         const protocol = host?.includes('localhost') ? 'http' : 'https';
         const baseUrl = `${protocol}://${host}`;
-        // Note: For multi-language, we might want to respect the current locale, defaulting to /fr
-        const successUrl = `${baseUrl}/fr/credits?success=true`;
-        const cancelUrl = `${baseUrl}/fr/credits?canceled=true`;
+        // Extract locale from referer header, default to 'fr'
+        const referer = request.headers.get('referer') || '';
+        const localeMatch = referer.match(/\/(fr|en|nl)\//);
+        const locale = localeMatch ? localeMatch[1] : 'fr';
+        const successUrl = `${baseUrl}/${locale}/credits?success=true`;
+        const cancelUrl = `${baseUrl}/${locale}/credits?canceled=true`;
 
         const session = await stripe.checkout.sessions.create({
             payment_method_types: ['card'],

@@ -1,12 +1,12 @@
 'use client'
 
 import { useState, useRef, ChangeEvent } from 'react'
-import { Camera, Upload, Loader2, CheckCircle2, AlertCircle, Save, ArrowLeft, Building2, Calculator, Mail, Download, FileText, Plus, Trash2 } from 'lucide-react'
+import { Camera, Loader2, CheckCircle2, AlertCircle, Mail, FileText } from 'lucide-react'
 import { saveInvoice } from '@/app/actions/invoices'
 import { sendInvoiceEmail } from '@/app/actions/email'
 import { InvoiceData } from '@/lib/mistral'
-import Link from 'next/link'
-import { cn } from '@/lib/utils'
+import { Link } from '@/i18n/routing'
+import { ArrowLeft } from 'lucide-react'
 import { createClient } from '@/utils/supabase/client'
 import { useEffect } from 'react'
 import { InvoiceForm } from '@/components/invoice/invoice-form'
@@ -22,12 +22,6 @@ export default function ScanPage() {
     // Form State
     const [formData, setFormData] = useState<InvoiceData | null>(null)
 
-    // UI Features State
-    const [isB2B, setIsB2B] = useState(false)
-    const [vatMode, setVatMode] = useState<'TTC' | 'HT'>('TTC') // Global invoice total mode
-    const [itemsPriceMode, setItemsPriceMode] = useState<'HT' | 'TTC'>('HT') // Line items unit price mode
-    const [isSaving, setIsSaving] = useState(false)
-
     // Email State
     const [showEmailModal, setShowEmailModal] = useState(false)
     const [emailTo, setEmailTo] = useState('')
@@ -40,7 +34,6 @@ export default function ScanPage() {
             const { data: { user } } = await supabase.auth.getUser()
             if (user) {
                 const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single()
-                // Merge email from auth user if profile data exists or create object
                 setUserProfile(data ? { ...data, email: user.email } : { email: user.email })
             }
         }
@@ -56,13 +49,13 @@ export default function ScanPage() {
         setResult(null)
         setFormData(null)
 
-        const formData = new FormData()
-        formData.append('file', file)
+        const uploadFormData = new FormData()
+        uploadFormData.append('file', file)
 
         try {
             const response = await fetch('/api/scan', {
                 method: 'POST',
-                body: formData,
+                body: uploadFormData,
             })
 
             const data = await response.json()
@@ -72,7 +65,6 @@ export default function ScanPage() {
             }
 
             setResult(data)
-            // Ensure items array exists
             setFormData({ ...data, items: data.items || [] })
             setStep('edit')
         } catch (err) {
@@ -82,134 +74,10 @@ export default function ScanPage() {
         }
     }
 
-    const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-        if (!formData) return
-        const { name, value } = e.target
-        setFormData(prev => prev ? ({ ...prev, [name]: value }) : null)
-    }
-
-    const handleAmountChange = (e: ChangeEvent<HTMLInputElement>) => {
-        if (!formData) return
-        const { name, value } = e.target
-        const numValue = parseFloat(value)
-        setFormData(prev => prev ? ({ ...prev, [name]: isNaN(numValue) ? 0 : numValue }) : null)
-    }
-
-    // --- LINE ITEMS MANAGEMENT ---
-    const handleAddItem = () => {
-        setFormData(prev => {
-            if (!prev) return null
-            const newItems = [...(prev.items || []), {
-                description: '',
-                quantity: 1,
-                unit_price: 0,
-                total: 0,
-                tax_rate: 21
-            }]
-            return { ...prev, items: newItems }
-        })
-    }
-
-    const handleItemChange = (index: number, field: keyof NonNullable<InvoiceData['items']>[0], value: any) => {
-        setFormData(prev => {
-            if (!prev) return null
-            const newItems = [...(prev.items || [])]
-            newItems[index] = { ...newItems[index], [field]: value }
-
-            // Auto-calc total line if quantity or price changes
-            if (field === 'quantity' || field === 'unit_price') {
-                newItems[index].total = newItems[index].quantity * newItems[index].unit_price
-            }
-
-            return { ...prev, items: newItems }
-        })
-    }
-
-    const handleRemoveItem = (index: number) => {
-        setFormData(prev => {
-            if (!prev) return null
-            const newItems = [...(prev.items || [])]
-            newItems.splice(index, 1)
-            return { ...prev, items: newItems }
-        })
-    }
-
-    const recalculateTotalFromItems = () => {
-        if (!formData || !formData.items) return
-
-        let totalExclTax = 0
-        let totalTax = 0
-
-        formData.items.forEach(item => {
-            const qty = item.quantity || 0
-            const price = item.unit_price || 0
-            const rate = item.tax_rate || 21
-
-            let lineTotalHT = 0
-            let lineTax = 0
-
-            if (itemsPriceMode === 'HT') {
-                lineTotalHT = qty * price
-                lineTax = lineTotalHT * (rate / 100)
-            } else {
-                // Price is TTC
-                const lineTotalTTC = qty * price
-                lineTotalHT = lineTotalTTC / (1 + rate / 100)
-                lineTax = lineTotalTTC - lineTotalHT
-            }
-
-            totalExclTax += lineTotalHT
-            totalTax += lineTax
-        })
-
-        setFormData(prev => prev ? ({
-            ...prev,
-            total_amount: parseFloat((totalExclTax + totalTax).toFixed(2)),
-            tax_amount: parseFloat(totalTax.toFixed(2))
-        }) : null)
-    }
-    // -----------------------------
-
-    const applyVatRate = (rate: number) => {
-        if (!formData) return
-
-        let newTotal = 0
-        let newTax = 0
-        const baseAmount = formData.total_amount || 0
-
-        if (vatMode === 'TTC') {
-            newTotal = baseAmount
-            newTax = baseAmount - (baseAmount / (1 + rate / 100))
-        } else {
-            newTax = baseAmount * (rate / 100)
-            newTotal = baseAmount + newTax
-        }
-
-        setFormData(prev => prev ? ({
-            ...prev,
-            total_amount: parseFloat(newTotal.toFixed(2)),
-            tax_amount: parseFloat(newTax.toFixed(2))
-        }) : null)
-    }
-
-    const handleSave = async () => {
-        if (!formData) return
-
-        if (!formData.total_amount || formData.total_amount <= 0) {
-            alert("Le montant total est obligatoire.")
-            return
-        }
-
-        setIsSaving(true)
-        try {
-            await saveInvoice(formData)
-            setStep('preview')
-        } catch (e) {
-            console.error(e)
-            alert("Erreur lors de la sauvegarde.")
-        } finally {
-            setIsSaving(false)
-        }
+    const handleSave = async (data: InvoiceData) => {
+        await saveInvoice(data)
+        setFormData(data)
+        setStep('preview')
     }
 
     const handleSendEmail = async () => {
@@ -231,11 +99,6 @@ export default function ScanPage() {
         }
     }
 
-    const downloadXml = () => {
-        alert("Le fichier XML est disponible dans votre Tableau de Bord.")
-    }
-
-    // --- RENDER ---
     return (
         <div className="min-h-screen bg-slate-50 relative overflow-hidden pb-24">
             {/* Background Gradients */}
@@ -245,7 +108,7 @@ export default function ScanPage() {
 
             <div className="relative z-10 p-4 space-y-6">
                 <header className="flex items-center gap-3">
-                    <Link href="/" className="p-2 hover:bg-slate-100 rounded-full transition-colors">
+                    <Link href="/dashboard" className="p-2 hover:bg-slate-100 rounded-full transition-colors">
                         <ArrowLeft className="w-5 h-5 text-slate-600" />
                     </Link>
                     <h1 className="text-2xl font-bold text-slate-900">
@@ -312,12 +175,12 @@ export default function ScanPage() {
                                 <Mail className="w-5 h-5" />
                                 Envoyer par Email
                             </button>
-                            <Link href="/" className="bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors">
+                            <Link href="/dashboard" className="bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors">
                                 <CheckCircle2 className="w-5 h-5" />
                                 Terminer
                             </Link>
                             <button
-                                onClick={downloadXml}
+                                onClick={() => alert("Le fichier XML est disponible dans votre Tableau de Bord.")}
                                 className="bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
                             >
                                 <FileText className="w-5 h-5" />

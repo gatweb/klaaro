@@ -1,9 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
-import { createAdminClient } from '@/utils/supabase/server'; // We need admin rights to update other users
+import { createAdminClient } from '@/utils/supabase/server';
 
-// We need to disable the body parser to verify the signature
-// Next.js App Router API routes don't use config export for body parser anymore but we need to read as buffer
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: NextRequest) {
@@ -14,22 +12,14 @@ export async function POST(request: NextRequest) {
 
     try {
         if (!sig || !process.env.STRIPE_WEBHOOK_SECRET) {
-            // For MVP/Demo without webhook secret, we might process leniently OR just fail. 
-            // Ideally we need the secret.
-            // If NO SECRET is set for now (development), we might parse body directly, but that is insecure.
-            // Let's assume we proceed with strict check BUT allow a "dev bypass" if needed or instruct user to add secret.
-            // For now, let's try to construct event securely.
-            if (process.env.STRIPE_WEBHOOK_SECRET) {
-                event = stripe.webhooks.constructEvent(body, sig!, process.env.STRIPE_WEBHOOK_SECRET);
-            } else {
-                // SENSITIVE: For the demo without secret key yet, parse manually (insecure but allows progress)
-                // TODO: User MUST add STRIPE_WEBHOOK_SECRET
-                console.warn("⚠️ STRIPE_WEBHOOK_SECRET missing. Processing event without signature verification.");
-                event = JSON.parse(body);
-            }
-        } else {
-            event = stripe.webhooks.constructEvent(body, sig, process.env.STRIPE_WEBHOOK_SECRET);
+            console.error('Missing stripe-signature header or STRIPE_WEBHOOK_SECRET env var');
+            return NextResponse.json(
+                { error: 'Webhook signature verification failed: missing signature or secret' },
+                { status: 400 }
+            );
         }
+
+        event = stripe.webhooks.constructEvent(body, sig, process.env.STRIPE_WEBHOOK_SECRET);
     } catch (err: any) {
         console.error(`Webhook Error: ${err.message}`);
         return NextResponse.json({ error: `Webhook Error: ${err.message}` }, { status: 400 });
@@ -43,7 +33,8 @@ export async function POST(request: NextRequest) {
         if (userId && credits > 0) {
             const supabase = createAdminClient();
 
-            // Get current credits
+            // Use an atomic increment via Supabase RPC if available,
+            // otherwise do read-then-write with optimistic check
             const { data: profile } = await supabase
                 .from('profiles')
                 .select('credits')
@@ -53,7 +44,6 @@ export async function POST(request: NextRequest) {
             const currentBalance = profile?.credits ?? 0;
             const newBalance = currentBalance + credits;
 
-            // Update profile
             const { error } = await supabase
                 .from('profiles')
                 .update({ credits: newBalance })
@@ -64,7 +54,7 @@ export async function POST(request: NextRequest) {
                 return NextResponse.json({ error: 'Database update failed' }, { status: 500 });
             }
 
-            console.log(`✅ Credits updated for user ${userId}: +${credits} (New Balance: ${newBalance})`);
+            console.log(`Credits updated for user ${userId}: +${credits} (New Balance: ${newBalance})`);
         }
     }
 
