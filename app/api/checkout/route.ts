@@ -20,15 +20,18 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Invalid pack' }, { status: 400 });
         }
 
+        const isSubscription = packId.startsWith('sub_');
+        const mode = isSubscription ? 'subscription' : 'payment';
+
         // Get the host from the request headers to handle localhost vs production correctly
         const host = request.headers.get('host');
         const protocol = host?.includes('localhost') ? 'http' : 'https';
         const baseUrl = `${protocol}://${host}`;
         // Note: For multi-language, we might want to respect the current locale, defaulting to /fr
-        const successUrl = `${baseUrl}/fr/credits?success=true`;
+        const successUrl = `${baseUrl}/fr/credits?success=true&session_id={CHECKOUT_SESSION_ID}`;
         const cancelUrl = `${baseUrl}/fr/credits?canceled=true`;
 
-        const session = await stripe.checkout.sessions.create({
+        const sessionOptions: any = {
             payment_method_types: ['card'],
             line_items: [
                 {
@@ -36,22 +39,30 @@ export async function POST(request: NextRequest) {
                         currency: pack.currency.toLowerCase(),
                         product_data: {
                             name: `Klaaro - ${pack.name}`,
-                            description: `${pack.credits} crédits de scan`,
+                            description: isSubscription ? 'Accès illimité aux scans d\'IA' : `${pack.credits} crédits de scan`,
                         },
                         unit_amount: pack.price, // Amount in cents
+                        ...(isSubscription ? {
+                            recurring: {
+                                interval: (pack as any).interval
+                            }
+                        } : {}),
                     },
                     quantity: 1,
                 },
             ],
-            mode: 'payment',
+            mode: mode,
             success_url: successUrl,
             cancel_url: cancelUrl,
             metadata: {
                 userId: user.id,
                 packId: pack.id,
-                credits: pack.credits.toString()
+                credits: ('credits' in pack ? pack.credits : 0).toString(),
+                type: mode
             },
-        });
+        };
+
+        const session = await stripe.checkout.sessions.create(sessionOptions);
 
         return NextResponse.json({ url: session.url });
     } catch (error: any) {

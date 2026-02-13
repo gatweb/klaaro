@@ -32,7 +32,7 @@ export default function ScanPage() {
     const [showEmailModal, setShowEmailModal] = useState(false)
     const [emailTo, setEmailTo] = useState('')
     const [isSending, setIsSending] = useState(false)
-    const [userProfile, setUserProfile] = useState<{ company_name?: string, address?: string, vat_number?: string, email?: string } | null>(null)
+    const [userProfile, setUserProfile] = useState<{ company_name?: string, address?: string, vat_number?: string, email?: string, is_pro?: boolean } | null>(null)
 
     useEffect(() => {
         const loadProfile = async () => {
@@ -68,6 +68,10 @@ export default function ScanPage() {
             const data = await response.json()
 
             if (!response.ok) {
+                if (data.error === 'limit_reached') {
+                    setError(data.message);
+                    return;
+                }
                 throw new Error(data.error || 'Failed to scan invoice')
             }
 
@@ -259,7 +263,9 @@ export default function ScanPage() {
                         <div className="bg-brand-light border border-blue-100 rounded-xl p-4 flex items-start gap-3">
                             <AlertCircle className="w-5 h-5 text-brand-primary mt-0.5" />
                             <div>
-                                <p className="text-sm text-blue-800 font-medium">Coût du scan : 1 crédit</p>
+                                <p className="text-sm text-blue-800 font-medium">
+                                    {userProfile?.is_pro ? 'Scan illimité (PRO)' : 'Coût du scan : 1 crédit'}
+                                </p>
                             </div>
                         </div>
 

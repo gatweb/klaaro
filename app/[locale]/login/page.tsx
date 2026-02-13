@@ -4,7 +4,13 @@ import LanguageSwitcher from '@/components/language-switcher'
 
 export const dynamic = 'force-dynamic'
 
-export default function LoginPage() {
+export default async function LoginPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ error?: string }>
+}) {
+    const { error } = await searchParams;
+
     return (
         <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-slate-50 relative overflow-hidden">
             {/* Background Gradients */}
@@ -28,6 +34,14 @@ export default function LoginPage() {
                         Klaaro - Comptabilité Intelligente
                     </p>
                 </div>
+
+                {error && (
+                    <div className="p-4 bg-red-50 border border-red-100 rounded-xl">
+                        <p className="text-sm text-red-600 text-center font-medium">
+                            {error}
+                        </p>
+                    </div>
+                )}
 
                 <form className="mt-8 space-y-5">
                     <div className="space-y-4">

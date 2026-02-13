@@ -35,36 +35,73 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: `Webhook Error: ${err.message}` }, { status: 400 });
     }
 
+    const supabase = createAdminClient();
+
     if (event.type === 'checkout.session.completed') {
         const session = event.data.object as any;
         const userId = session.metadata?.userId;
         const credits = parseInt(session.metadata?.credits || '0');
+        const type = session.metadata?.type; // 'subscription' or 'payment'
 
-        if (userId && credits > 0) {
-            const supabase = createAdminClient();
+        if (userId) {
+            if (type === 'subscription') {
+                // Update is_pro status and active plan
+                const packId = session.metadata?.packId;
+                const { error } = await supabase
+                    .from('profiles')
+                    .update({
+                        is_pro: true,
+                        active_plan: packId
+                    })
+                    .eq('id', userId);
 
-            // Get current credits
-            const { data: profile } = await supabase
-                .from('profiles')
-                .select('credits')
-                .eq('id', userId)
-                .single();
+                if (error) console.error('Failed to update is_pro status:', error);
+                else console.log(`✅ User ${userId} is now PRO on plan ${packId}`);
+            } else {
+                // Get current credits
+                const { data: profile } = await supabase
+                    .from('profiles')
+                    .select('credits')
+                    .eq('id', userId)
+                    .single();
 
-            const currentBalance = profile?.credits ?? 0;
-            const newBalance = currentBalance + credits;
+                const currentBalance = profile?.credits ?? 0;
+                const newBalance = currentBalance + credits;
 
-            // Update profile
+                // Update profile
+                const { error } = await supabase
+                    .from('profiles')
+                    .update({ credits: newBalance })
+                    .eq('id', userId);
+
+                if (error) {
+                    console.error('Failed to update credits:', error);
+                    return NextResponse.json({ error: 'Database update failed' }, { status: 500 });
+                }
+
+                console.log(`✅ Credits updated for user ${userId}: +${credits} (New Balance: ${newBalance})`);
+            }
+        }
+    }
+
+    if (event.type === 'customer.subscription.deleted') {
+        const subscription = event.data.object as any;
+        // Search for user by stripe customer ID if available, or use metadata if passed during creation
+        // Usually, we should store stripe_customer_id in profiles.
+        // For now, let's assume we can find the user via subscription metadata if it was passed.
+        const userId = subscription.metadata?.userId;
+
+        if (userId) {
             const { error } = await supabase
                 .from('profiles')
-                .update({ credits: newBalance })
+                .update({
+                    is_pro: false,
+                    active_plan: null
+                })
                 .eq('id', userId);
 
-            if (error) {
-                console.error('Failed to update credits:', error);
-                return NextResponse.json({ error: 'Database update failed' }, { status: 500 });
-            }
-
-            console.log(`✅ Credits updated for user ${userId}: +${credits} (New Balance: ${newBalance})`);
+            if (error) console.error('Failed to revert is_pro status:', error);
+            else console.log(`❌ User ${userId} is no longer PRO`);
         }
     }
 

@@ -12,16 +12,35 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    // 2. Check Credits
+    // 2. Check Credits & Subscription
     const { data: profile } = await supabase
         .from('profiles')
-        .select('credits')
+        .select('credits, is_pro')
         .eq('id', user.id)
         .single();
 
     const currentCredits = profile?.credits ?? 0;
+    const isPro = profile?.is_pro ?? false;
 
-    if (currentCredits < 1) {
+    // Check scan limit for free users on Android
+    const userAgent = request.headers.get('user-agent') || '';
+    const isAndroid = /Android/i.test(userAgent);
+
+    if (!isPro && isAndroid) {
+        const { count } = await supabase
+            .from('invoices')
+            .select('*', { count: 'exact', head: true })
+            .eq('user_id', user.id);
+
+        if ((count || 0) >= 9) {
+            return NextResponse.json({
+                error: 'limit_reached',
+                message: 'Vous avez atteint votre limite. Rendez-vous sur https://klaroo.be pour passer en illimité.'
+            }, { status: 403 });
+        }
+    }
+
+    if (!isPro && currentCredits < 1) {
         return NextResponse.json({
             error: 'Crédits insuffisants. Veuillez recharger votre compte.'
         }, { status: 402 });

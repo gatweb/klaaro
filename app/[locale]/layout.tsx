@@ -5,6 +5,7 @@ import { routing } from '@/i18n/routing';
 import { Inter, Outfit } from "next/font/google";
 import "../globals.css";
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics } from '@/components/google-analytics';
 
 const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
 const outfit = Outfit({ subsets: ["latin"], variable: '--font-outfit' });
@@ -51,6 +52,7 @@ export default async function LocaleLayout({
 
     return (
         <html lang={locale} className={`${inter.variable} ${outfit.variable} antialiased bg-slate-50`}>
+            <GoogleAnalytics GA_MEASUREMENT_ID="G-MR1Z24DCKW" />
             <body className="min-h-screen pb-safe">
                 <NextIntlClientProvider messages={messages}>
                     {children}
