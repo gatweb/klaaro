@@ -5,6 +5,7 @@ interface UserProfile {
     vat_number?: string;
     email?: string;
     address?: string;
+    peppol_id?: string;
 }
 
 // Helper to escape XML special characters
@@ -66,8 +67,12 @@ export function generateUBL(invoice: InvoiceData, userProfile: UserProfile): str
     const supplierVat = escapeXml(invoice.supplier_vat || '');
     const supplierAddress = escapeXml(invoice.supplier_address || '');
     const customerName = escapeXml(userProfile.company_name || 'Client Inconnu');
-    const customerVat = escapeXml(userProfile.vat_number || '');
     const customerAddress = escapeXml(userProfile.address || '');
+
+    // Buyer Party / Peppol Logic
+    const rawBuyerVAT = (userProfile.vat_number || '').replace(/\s/g, '').replace('BE', '');
+    const buyerPeppol = (userProfile.peppol_id || '').replace(/\D/g, '') || rawBuyerVAT;
+    const buyerVAT = escapeXml(userProfile.vat_number || '');
 
     // Compute amounts from line items when available
     const hasItems = invoice.items && invoice.items.length > 0;
@@ -101,7 +106,7 @@ export function generateUBL(invoice: InvoiceData, userProfile: UserProfile): str
     }
 
     // BT-10 BuyerReference is mandatory in Peppol BIS 3.0
-    const buyerReference = escapeXml(customerVat || invoiceId);
+    const buyerReference = escapeXml(buyerPeppol || invoiceId);
 
     return `<?xml version="1.0" encoding="UTF-8"?>
 <Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
@@ -142,7 +147,7 @@ export function generateUBL(invoice: InvoiceData, userProfile: UserProfile): str
 
     <cac:AccountingCustomerParty>
         <cac:Party>
-            <cbc:EndpointID schemeID="0208">${customerVat}</cbc:EndpointID>
+            <cbc:EndpointID schemeID="0208">${buyerPeppol}</cbc:EndpointID>
             <cac:PartyName>
                 <cbc:Name>${customerName}</cbc:Name>
             </cac:PartyName>
@@ -152,9 +157,9 @@ export function generateUBL(invoice: InvoiceData, userProfile: UserProfile): str
                     <cbc:IdentificationCode>BE</cbc:IdentificationCode>
                 </cac:Country>
             </cac:PostalAddress>
-            ${customerVat ? `
+            ${buyerVAT ? `
             <cac:PartyTaxScheme>
-                <cbc:CompanyID>${customerVat}</cbc:CompanyID>
+                <cbc:CompanyID>${buyerVAT}</cbc:CompanyID>
                 <cac:TaxScheme>
                     <cbc:ID>VAT</cbc:ID>
                 </cac:TaxScheme>

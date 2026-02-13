@@ -40,7 +40,10 @@ export default function LandingPage() {
                         <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                     </Link>
                     {t.has('hero.cta_demo') && (
-                        <button className="flex items-center justify-center gap-2 bg-white/80 backdrop-blur-sm text-slate-700 border border-slate-200 px-8 py-4 rounded-2xl font-bold text-lg hover:bg-white transition-all shadow-sm hover:shadow-md">
+                        <button
+                            onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
+                            className="flex items-center justify-center gap-2 bg-white/80 backdrop-blur-sm text-slate-700 border border-slate-200 px-8 py-4 rounded-2xl font-bold text-lg hover:bg-white transition-all shadow-sm hover:shadow-md active:scale-95"
+                        >
                             {t('hero.cta_demo')}
                         </button>
                     )}
@@ -48,7 +51,7 @@ export default function LandingPage() {
             </section>
 
             {/* Features Grid */}
-            <section className="px-6 pb-24 relative z-10">
+            <section id="features" className="px-6 pb-24 relative z-10">
                 <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-6">
                     {/* Scan Feature */}
                     <div className="bg-white/60 backdrop-blur-md p-6 rounded-3xl border border-white/50 shadow-sm hover:shadow-md transition-all">

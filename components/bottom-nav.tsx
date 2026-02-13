@@ -1,16 +1,38 @@
 'use client'
 
 import { Link, usePathname } from '@/i18n/routing'
-import { LayoutDashboard, ScanLine, Wallet } from 'lucide-react'
+import { LayoutDashboard, ScanLine, Wallet, User } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useEffect, useState } from 'react'
+import { createClient } from '@/utils/supabase/client'
+import { useTranslations } from 'next-intl'
 
 export function BottomNav() {
     const pathname = usePathname()
+    const [credits, setCredits] = useState<number | null>(null)
+    const supabase = createClient()
+    const t = useTranslations('Nav')
+
+    useEffect(() => {
+        async function fetchCredits() {
+            const { data: { user } } = await supabase.auth.getUser()
+            if (user) {
+                const { data } = await supabase
+                    .from('profiles')
+                    .select('credits')
+                    .eq('id', user.id)
+                    .single()
+                setCredits(data?.credits ?? 0)
+            }
+        }
+        fetchCredits()
+    }, [pathname])
 
     const tabs = [
-        { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-        { name: 'Scan', href: '/scan', icon: ScanLine },
-        { name: 'Crédits', href: '/credits', icon: Wallet },
+        { name: t('dashboard'), href: '/dashboard', icon: LayoutDashboard },
+        { name: t('scan'), href: '/scan', icon: ScanLine },
+        { name: t('credits'), href: '/credits', icon: Wallet, badge: credits },
+        { name: t('profile'), href: '/profile', icon: User },
     ]
 
     return (
@@ -23,15 +45,22 @@ export function BottomNav() {
                     return (
                         <Link
                             key={tab.name}
-                            href={tab.href}
+                            href={tab.href as any}
                             className={cn(
-                                "flex flex-col items-center justify-center gap-1 text-xs font-medium transition-colors",
+                                "relative flex flex-col items-center justify-center gap-1 text-xs font-medium transition-colors",
                                 isActive
                                     ? "text-blue-600"
                                     : "text-slate-500 hover:text-slate-900"
                             )}
                         >
-                            <Icon className={cn("h-6 w-6", isActive && "fill-current/20")} />
+                            <div className="relative">
+                                <Icon className={cn("h-6 w-6", isActive && "fill-current/20")} />
+                                {tab.badge !== undefined && tab.badge !== null && (
+                                    <span className="absolute -right-2 -top-2 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-blue-600 px-1 text-[8px] font-bold text-white ring-2 ring-white">
+                                        {tab.badge}
+                                    </span>
+                                )}
+                            </div>
                             {tab.name}
                         </Link>
                     )

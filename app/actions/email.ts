@@ -1,10 +1,19 @@
 'use server'
 
-import { InvoiceData } from '@/lib/mistral'
+import { Resend } from 'resend';
+import { InvoiceData } from '@/lib/mistral';
+
+const getResend = () => {
+    if (!process.env.RESEND_API_KEY) {
+        throw new Error('RESEND_API_KEY is not configured');
+    }
+    return new Resend(process.env.RESEND_API_KEY);
+};
 
 interface EmailResult {
     success: boolean;
     message?: string;
+    error?: string;
 }
 
 export async function sendInvoiceEmail(
@@ -12,21 +21,21 @@ export async function sendInvoiceEmail(
     invoice: InvoiceData,
     clientInfo?: { name: string, address?: string, vat?: string }
 ): Promise<EmailResult> {
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    if (!process.env.RESEND_API_KEY) {
+        console.error('RESEND_API_KEY is not configured');
+        return { success: false, error: 'Serveur non configuré pour l\'envoi d\'emails.' };
+    }
 
     const totalHT = (invoice.total_amount || 0) - (invoice.tax_amount || 0);
-
-    // Calculate VAT Breakdown
+    // ... (rest of breakdown/items logic remains same)
     const rates = [6, 12, 21];
     const breakdownRows = rates.map(rate => {
-        const items = (invoice.items || []).filter(i => (i.tax_rate || 21) === rate);
+        const items = (invoice.items || []).filter((i: any) => (i.tax_rate || 21) === rate);
         if (items.length === 0) return '';
 
         let base = 0;
         let tax = 0;
-        items.forEach(item => {
-            // Re-derive HT if needed, but item.total is HT
+        items.forEach((item: any) => {
             const lineHT = item.total || 0;
             base += lineHT;
             tax += lineHT * (rate / 100);
@@ -57,7 +66,7 @@ export async function sendInvoiceEmail(
         <div style="clear: both;"></div>
     ` : '';
 
-    const itemsTableRows = (invoice.items || []).map(item => `
+    const itemsTableRows = (invoice.items || []).map((item: any) => `
         <tr>
             <td style="padding: 8px; border-bottom: 1px solid #ddd;">${item.description}</td>
             <td style="padding: 8px; border-bottom: 1px solid #ddd; text-align: right;">${item.quantity}</td>
@@ -111,19 +120,23 @@ export async function sendInvoiceEmail(
     </div>
     `;
 
-    console.log(`
-    📧 MOCK EMAIL SENT 📧
-    -----------------------
-    To: ${toEmail}
-    Subject: Facture de ${invoice.supplier_name} (#${invoice.invoice_number})
-    -----------------------
-    HTML BODY PREVIEW:
-    ${htmlBody}
-    -----------------------
-    `);
+    try {
+        const resend = getResend();
+        const { error } = await resend.emails.send({
+            from: 'Klaaro <noreply@klaaro.be>',
+            to: [toEmail],
+            subject: `Facture de ${invoice.supplier_name} (#${invoice.invoice_number || 'SANS_NUMERO'})`,
+            html: htmlBody,
+        });
 
-    // In a real app, use Resend, SendGrid, or Nodemailer here
-    // Example: await resend.emails.send({ ... })
+        if (error) {
+            console.error('Resend error:', error);
+            return { success: false, error: error.message };
+        }
 
-    return { success: true, message: 'Email envoyé avec succès !' };
+        return { success: true, message: 'Email envoyé avec succès !' };
+    } catch (err: any) {
+        console.error('Failed to send email:', err);
+        return { success: false, error: err.message || 'Erreur inattendue lors de l\'envoi.' };
+    }
 }

@@ -4,6 +4,7 @@ import { createClient } from '@/utils/supabase/client';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Wallet, Sparkles, CheckCircle, AlertCircle, Loader2, LogOut } from 'lucide-react';
+import { toast } from 'sonner';
 import { CREDITS_PRICING, getPack } from '@/lib/constants';
 import { useRouter, useSearchParams } from 'next/navigation';
 
@@ -46,11 +47,11 @@ export default function CreditsPage() {
             if (data.url) {
                 window.location.href = data.url;
             } else {
-                alert('Erreur: ' + (data.error || 'Impossible de lancer le paiement'));
+                toast.error(data.error || 'Impossible de lancer le paiement');
             }
         } catch (error) {
             console.error(error);
-            alert('Erreur de connexion');
+            toast.error('Erreur de connexion');
         } finally {
             setLoading(false);
         }
@@ -72,13 +73,13 @@ export default function CreditsPage() {
                         <Wallet className="h-8 w-8 text-blue-600" />
                     </div>
                     <h1 className="text-2xl font-bold bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent">
-                        {t('myCredits') || "Mes Crédits"}
+                        {t('myCredits')}
                     </h1>
                     <div className="flex items-baseline gap-1">
                         <span className="text-4xl font-bold text-slate-900">
                             {credits !== null ? credits : '...'}
                         </span>
-                        <span className="text-sm font-medium text-slate-500">disponibles</span>
+                        <span className="text-sm font-medium text-slate-500">{t('available')}</span>
                     </div>
                 </header>
             </div>
@@ -90,8 +91,8 @@ export default function CreditsPage() {
                     <div className="p-4 bg-green-50 border border-green-200 rounded-xl flex items-start gap-3 animate-in slide-in-from-top-2">
                         <CheckCircle className="h-5 w-5 text-green-600 mt-0.5 shrink-0" />
                         <div>
-                            <h3 className="font-semibold text-green-900">Paiement réussi !</h3>
-                            <p className="text-sm text-green-700">Vos crédits ont été ajoutés à votre compte.</p>
+                            <h3 className="font-semibold text-green-900">{t('success')}</h3>
+                            <p className="text-sm text-green-700">{t('success_desc')}</p>
                         </div>
                     </div>
                 )}
@@ -100,8 +101,8 @@ export default function CreditsPage() {
                     <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-xl flex items-start gap-3 animate-in slide-in-from-top-2">
                         <AlertCircle className="h-5 w-5 text-yellow-600 mt-0.5 shrink-0" />
                         <div>
-                            <h3 className="font-semibold text-yellow-900">Paiement annulé</h3>
-                            <p className="text-sm text-yellow-700">Aucun montant n'a été débité.</p>
+                            <h3 className="font-semibold text-yellow-900">{t('canceled')}</h3>
+                            <p className="text-sm text-yellow-700">{t('canceled_desc')}</p>
                         </div>
                     </div>
                 )}
@@ -117,7 +118,7 @@ export default function CreditsPage() {
                             {/* Popular Badge for middle pack */}
                             {pack.id === 'pack_50' && (
                                 <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-[10px] uppercase font-bold px-3 py-0.5 rounded-full shadow-sm">
-                                    Populaire
+                                    {t('popular')}
                                 </div>
                             )}
 
@@ -132,7 +133,7 @@ export default function CreditsPage() {
                                         {pack.name}
                                     </h3>
                                     <p className="text-sm text-slate-500">
-                                        +{pack.credits} crédits
+                                        +{pack.credits} {t('Nav.credits').toLowerCase()}
                                     </p>
                                 </div>
                             </div>
@@ -145,7 +146,7 @@ export default function CreditsPage() {
                                     <Loader2 className="h-4 w-4 animate-spin text-slate-400" />
                                 ) : (
                                     <span className="text-xs font-medium text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
-                                        Acheter &rarr;
+                                        {t('buyPack')} &rarr;
                                     </span>
                                 )}
                             </div>
@@ -159,13 +160,13 @@ export default function CreditsPage() {
                         className="flex items-center gap-2 text-slate-400 hover:text-red-500 transition-colors text-sm font-medium"
                     >
                         <LogOut className="h-4 w-4" />
-                        Se déconnecter
+                        {t('logout')}
                     </button>
                 </div>
 
                 <div className="text-center text-xs text-slate-400 px-8">
-                    <p>Paiement sécurisé par Stripe.</p>
-                    <p>Les crédits sont ajoutés instantanément après validation.</p>
+                    <p>{t('stripe_secure')}</p>
+                    <p>{t('instant')}</p>
                 </div>
             </main>
 

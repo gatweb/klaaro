@@ -8,7 +8,7 @@ import { generateUBL } from '@/lib/ubl'
 
 export async function saveInvoice(data: InvoiceData) {
     const supabase = await createClient()
-    console.log("INVOKING SAVE INVOICE ACTION v1.2.3");
+    console.log("INVOKING SAVE INVOICE ACTION v1.3.3");
 
     // Get current user
     const { data: { user } } = await supabase.auth.getUser()

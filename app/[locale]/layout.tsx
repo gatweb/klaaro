@@ -2,6 +2,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
+import { Toaster } from 'sonner';
 import { Inter, Outfit } from "next/font/google";
 import "../globals.css";
 import type { Metadata, Viewport } from "next";
@@ -32,6 +33,7 @@ export const viewport: Viewport = {
     maximumScale: 1,
 };
 
+
 export default async function LocaleLayout({
     children,
     params,
@@ -54,6 +56,7 @@ export default async function LocaleLayout({
             <body className="min-h-screen pb-safe">
                 <NextIntlClientProvider messages={messages}>
                     {children}
+                    <Toaster position="top-center" richColors />
                 </NextIntlClientProvider>
             </body>
         </html>

@@ -21,8 +21,29 @@
             }
         }
     },
+    "Auth": {
+        "login": "Connexion",
+        "signup": "Créer un compte",
+        "email": "Email professionnel",
+        "password": "Mot de passe",
+        "error_incorrect": "Email ou mot de passe incorrect.",
+        "welcome": "Comptabilité Intelligente"
+    },
     "Credits": {
-        "myCredits": "Mes Crédits"
+        "myCredits": "Mes Crédits",
+        "available": "disponibles",
+        "buyPack": "Acheter des crédits",
+        "popular": "Populaire",
+        "success": "Paiement réussi !",
+        "success_desc": "Vos crédits ont été ajoutés à votre compte.",
+        "canceled": "Paiement annulé",
+        "canceled_desc": "Aucun montant n'a été débité.",
+        "logout": "Se déconnecter",
+        "stripe_secure": "Paiement sécurisé par Stripe.",
+        "instant": "Les crédits sont ajoutés instantanément après validation.",
+        "Nav": {
+            "credits": "Crédits"
+        }
     },
     "Dashboard": {
         "title": "Tableau de bord",
@@ -34,6 +55,106 @@
             "desc": "Scannez votre première facture pour commencer.",
             "offer": "🎁 Offre de lancement : Vos 10 premiers crédits sont offerts !",
             "cta": "Scanner ma première facture"
+        },
+        "supplierUnknown": "Inconnu",
+        "statusOK": "OK"
+    },
+    "Scan": {
+        "title": "Scanner",
+        "verification": "Vérification",
+        "previewTab": "Aperçu",
+        "cost": "Coût du scan : 1 crédit",
+        "takePhoto": "Prendre une photo",
+        "scanning": "Analyse intelligente en cours...",
+        "error": "Une erreur est survenue",
+        "save": "Enregistrer",
+        "sendEmail": "Envoyer par Email",
+        "finished": "Terminer",
+        "downloadXml": "XML UBL",
+        "emailModal": {
+            "title": "Envoyer la facture",
+            "placeholder": "client@exemple.com",
+            "cancel": "Annuler",
+            "send": "Envoyer",
+            "sending": "Envoi...",
+            "success": "Email envoyé avec succès !",
+            "error": "Erreur lors de l'envoi."
+        },
+        "form": {
+            "editMode": "Mode Édition",
+            "details": "Détails",
+            "b2bMode": "Mode B2B",
+            "supplier": "Fournisseur",
+            "supplierPlaceholder": "Nom du fournisseur",
+            "address": "Adresse",
+            "addressPlaceholder": "Rue, Ville, CP",
+            "vat": "TVA",
+            "phone": "Tél",
+            "date": "Date",
+            "invoiceNumber": "N° Facture",
+            "items": "Articles / Services",
+            "priceExcl": "Prix HT",
+            "priceIncl": "Prix TTC",
+            "description": "Description",
+            "qty": "Qté",
+            "unitPrice": "P.U.",
+            "totalExcl": "Total HT",
+            "recalculate": "Recalculer Total depuis les Lignes",
+            "vatAssistant": "Assistant TVA",
+            "totalIncl": "Total (TTC)",
+            "totalExclCalc": "Total (HT Calculé)",
+            "save": "Valider & Enregistrer",
+            "saving": "Enregistrement...",
+            "cancel": "Annuler",
+            "errorTotal": "Le montant total est obligatoire."
+        },
+        "preview": {
+            "title": "Facture",
+            "issueDate": "Date d'émission",
+            "description": "Description",
+            "qty": "Qté",
+            "unitPrice": "P.U.",
+            "total": "Total",
+            "rate": "Taux",
+            "base": "Base HT",
+            "vat": "TVA",
+            "amountExcl": "Montant HT",
+            "totalVat": "Total TVA",
+            "totalIncl": "Total TTC",
+            "billedTo": "Adressé à :",
+            "loading": "Mon Entreprise (Chargement...)"
         }
+    },
+    "Profile": {
+        "title": "Mon Profil",
+        "subtitle": "Informations de votre entreprise",
+        "companyName": "Nom de l'entreprise",
+        "vatNumber": "Numéro de TVA (BE)",
+        "address": "Adresse du siège",
+        "save": "Enregistrer les modifications",
+        "saving": "Enregistrement...",
+        "success": "Profil mis à jour avec succès !",
+        "vatError": "Numéro de TVA invalide. Format attendu: BE0XXXXXXXXX avec somme de contrôle valide.",
+        "peppolId": "Identifiant Peppol (KBO)"
+    },
+    "Nav": {
+        "dashboard": "Dashboard",
+        "scan": "Scanner",
+        "credits": "Crédits",
+        "profile": "Profil"
+    },
+    "InvoiceDetail": {
+        "editTitle": "Modifier la facture",
+        "invoiceLabel": "Facture",
+        "email": "Email",
+        "xml": "Export Peppol",
+        "errorXml": "XML non disponible.",
+        "errorEmail": "Erreur envoi email",
+        "successEmail": "Email envoyé !",
+        "errorSave": "Erreur : ",
+        "success": "Facture mise à jour !",
+        "pdf": "Télécharger PDF",
+        "successPdf": "PDF téléchargé avec succès",
+        "errorPdf": "Erreur lors du téléchargement du PDF"
     }
 }
