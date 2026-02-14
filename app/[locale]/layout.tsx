@@ -6,7 +6,7 @@ import { Toaster } from 'sonner';
 import { Inter, Outfit } from "next/font/google";
 import "../globals.css";
 import type { Metadata, Viewport } from "next";
-import { GoogleAnalytics } from '@/components/google-analytics';
+import GoogleAnalytics from '@/components/google-analytics';
 
 const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
 const outfit = Outfit({ subsets: ["latin"], variable: '--font-outfit' });
@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 };
 
 
-import GoogleAnalytics from '@/components/google-analytics';
+
 
 export default async function LocaleLayout({
     children,
