@@ -42,5 +42,5 @@ export const SUBSCRIPTION_PRICING = [
 ];
 
 export function getPack(id: string) {
-    return CREDITS_PRICING.find(p => p.id === id) || SUBSCRIPTION_PRICING.find(p => p.id === id);
+    return [...CREDITS_PRICING, ...SUBSCRIPTION_PRICING].find(p => p.id === id);
 }

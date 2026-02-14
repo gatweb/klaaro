@@ -2,7 +2,7 @@
 
 import Script from 'next/script';
 
-export const GoogleAnalytics = ({ GA_MEASUREMENT_ID }: { GA_MEASUREMENT_ID: string }) => {
+export default function GoogleAnalytics({ GA_MEASUREMENT_ID }: { GA_MEASUREMENT_ID: string }) {
     return (
         <>
             <Script
@@ -26,4 +26,4 @@ export const GoogleAnalytics = ({ GA_MEASUREMENT_ID }: { GA_MEASUREMENT_ID: stri
             />
         </>
     );
-};
+}

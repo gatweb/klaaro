@@ -19,11 +19,11 @@ export async function login(formData: FormData) {
 
     if (error) {
         console.error("Login error:", error.message);
-        redirect(`/login?error=${encodeURIComponent(error.message)}`)
+        return redirect(`/login?error=${encodeURIComponent(error.message)}`)
     }
 
     revalidatePath('/dashboard', 'layout')
-    redirect('/dashboard')
+    return redirect('/dashboard')
 }
 
 export async function signup(formData: FormData) {
@@ -45,13 +45,11 @@ export async function signup(formData: FormData) {
 
     if (error) {
         console.error("Signup error for", email, ":", error.message);
-        redirect(`/login?error=${encodeURIComponent(error.message)}`)
+        return redirect(`/login?error=${encodeURIComponent(error.message)}`)
     }
 
-    console.log("Signup result for", email, ":", data);
+    console.log("Signup success for", email);
 
-    // Note: If email confirmation is on, the user is not automatically logged in.
-    // They might need to check their emails.
     revalidatePath('/dashboard', 'layout')
-    redirect('/dashboard')
+    return redirect('/dashboard')
 }

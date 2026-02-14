@@ -10,6 +10,6 @@ export function isAndroid() {
     return /Android/i.test(navigator.userAgent);
 }
 
-export function isAndroidUserAgent(userAgent: string) {
-    return /Android/i.test(userAgent);
+export function isAndroidUserAgent(ua: string) {
+    return /Android/i.test(ua);
 }

@@ -1,28 +1,49 @@
 {
     "Landing": {
         "hero": {
-            "title": "Simplifiez votre comptabilité avec Klaaro.",
-            "subtitle": "Moins de paperasse, plus de temps pour votre business. Scanner, extraire et gérer vos factures n'a jamais été aussi simple.",
-            "cta_start": "Commencer maintenant",
-            "cta_demo": "Voir la démo"
+            "title": "Vereenvoudig uw boekhouding met Klaaro.",
+            "subtitle": "Minder papierwerk, meer tijd voor uw bedrijf. Facturen scannen, extraheren en beheren was nog nooit zo eenvoudig.",
+            "cta_start": "Nu beginnen",
+            "cta_demo": "Bekijk demo"
         },
         "features": {
             "scan": {
-                "title": "📸 Scan Intelligent",
-                "desc": "Prenez une photo, notre IA extrait tout (TVA, date, montant). Fini la saisie manuelle."
+                "title": "📸 Intelligent Scannen",
+                "desc": "Maak een foto, onze AI extraheert alles (BTW, datum, bedrag). Geen handmatige invoer meer."
             },
             "organize": {
-                "title": "📂 Classement Auto",
-                "desc": "Vos factures sont triées et sécurisées. Retrouvez n'importe quel document en 2 secondes."
+                "title": "📂 Automatisch Archiveren",
+                "desc": "Uw facturen zijn gesorteerd en veilig. Vind elk document in 2 seconden."
             },
             "export": {
-                "title": "📤 Export Comptable",
-                "accountant_love": "✅ Votre comptable va vous adorer. Il reçoit des fichiers propres, sans courir après vos papiers."
+                "title": "📤 Accountant Export",
+                "accountant_love": "✅ Uw accountant zal van u houden. Ze ontvangen schone bestanden, zonder achter uw papieren aan te jagen."
             }
         }
     },
+    "Auth": {
+        "login": "Inloggen",
+        "signup": "Account aanmaken",
+        "email": "Zakelijk e-mailadres",
+        "password": "Wachtwoord",
+        "error_incorrect": "Onjuist e-mailadres of wachtwoord.",
+        "welcome": "Intelligente Boekhouding"
+    },
     "Credits": {
-        "myCredits": "Mijn Credits"
+        "myCredits": "Mijn Credits",
+        "available": "beschikbaar",
+        "buyPack": "Koop credits",
+        "popular": "Populair",
+        "success": "Betaling geslaagd!",
+        "success_desc": "Uw credits zijn toegevoegd aan uw account.",
+        "canceled": "Betaling geannuleerd",
+        "canceled_desc": "Er is geen bedrag afgeschreven.",
+        "logout": "Uitloggen",
+        "stripe_secure": "Veilige betaling via Stripe.",
+        "instant": "Credits worden direct na validatie toegevoegd.",
+        "Nav": {
+            "credits": "Credits"
+        }
     },
     "Dashboard": {
         "title": "Dashboard",
@@ -34,6 +55,110 @@
             "desc": "Scan uw eerste factuur om te beginnen.",
             "offer": "🎁 Lanceringaanbieding: Uw eerste 10 credits zijn gratis!",
             "cta": "Scan mijn eerste factuur"
+        },
+        "supplierUnknown": "Onbekend",
+        "statusOK": "OK"
+    },
+    "Scan": {
+        "title": "Scannen",
+        "verification": "Verificatie",
+        "previewTab": "Voorbeeld",
+        "cost": "Scankosten: 1 credit",
+        "takePhoto": "Maak een foto",
+        "scanning": "Intelligent scannen in uitvoering...",
+        "error": "Er is een fout opgetreden",
+        "save": "Opslaan",
+        "sendEmail": "Verzenden via e-mail",
+        "finished": "Voltooien",
+        "downloadXml": "XML UBL",
+        "downloadPdf": "Download PDF",
+        "emailModal": {
+            "title": "Factuur verzenden",
+            "placeholder": "klant@voorbeeld.com",
+            "cancel": "Annuleren",
+            "send": "Verzenden",
+            "sending": "Verzenden...",
+            "success": "E-mail succesvol verzonden!",
+            "error": "Fout bij verzenden."
+        },
+        "form": {
+            "editMode": "Bewerkingsmodus",
+            "details": "Details",
+            "b2bMode": "B2B Mode",
+            "supplier": "Leverancier",
+            "supplierPlaceholder": "Naam leverancier",
+            "address": "Adres",
+            "addressPlaceholder": "Straat, Stad, Postcode",
+            "vat": "BTW",
+            "phone": "Tel",
+            "date": "Datum",
+            "invoiceNumber": "Factuurnummer",
+            "items": "Artikelen / Diensten",
+            "priceExcl": "Excl. BTW",
+            "priceIncl": "Incl. BTW",
+            "description": "Omschrijving",
+            "qty": "Aantal",
+            "unitPrice": "Stukprijs",
+            "totalExcl": "Totaal excl. BTW",
+            "recalculate": "Bereken totaal opnieuw op basis van items",
+            "vatAssistant": "BTW-assistent",
+            "totalIncl": "Totaal (incl. BTW)",
+            "totalExclCalc": "Totaal (berekend excl. BTW)",
+            "save": "Bevestigen & Opslaan",
+            "saving": "Opslaan...",
+            "cancel": "Annuleren",
+            "errorTotal": "Totaalbedrag is verplicht."
+        },
+        "preview": {
+            "title": "Factuur",
+            "issueDate": "Factuurdatum",
+            "description": "Omschrijving",
+            "qty": "Aantal",
+            "unitPrice": "Stukprijs",
+            "total": "Totaal",
+            "rate": "Tarief",
+            "base": "Basis",
+            "vat": "BTW",
+            "amountExcl": "Bedrag excl. BTW",
+            "totalVat": "Totaal BTW",
+            "totalIncl": "Totaal incl. BTW",
+            "billedTo": "Gefactureerd aan:",
+            "loading": "Mijn Bedrijf (Laden...)"
         }
+    },
+    "Profile": {
+        "title": "Mijn Profiel",
+        "subtitle": "Uw bedrijfsinformatie",
+        "companyName": "Bedrijfsnaam",
+        "vatNumber": "BTW-nummer (BE)",
+        "address": "Hoofdkantoor Adres",
+        "save": "Wijzigingen opslaan",
+        "saving": "Opslaan...",
+        "success": "Profiel succesvol bijgewerkt!",
+        "vatError": "Ongeldig BTW-nummer. Verwacht formaat: BE0XXXXXXXXX met geldige controle.",
+        "peppolId": "Peppol ID (KBO)"
+    },
+    "Nav": {
+        "dashboard": "Dashboard",
+        "scan": "Scannen",
+        "credits": "Credits",
+        "profile": "Profiel"
+    },
+    "InvoiceDetail": {
+        "editTitle": "Factuur bewerken",
+        "invoiceLabel": "Factuur",
+        "email": "E-mail",
+        "xml": "Peppol Export",
+        "errorXml": "XML niet beschikbaar.",
+        "errorEmail": "Fout bij verzenden e-mail",
+        "successEmail": "E-mail verzonden!",
+        "sendPeppol": "Verzenden naar Peppol",
+        "successPeppol": "Verzonden naar Peppol-netwerk",
+        "errorPeppol": "Peppol verzendfout",
+        "errorSave": "Fout: ",
+        "success": "Factuur succesvol bijgewerkt!",
+        "pdf": "Download PDF",
+        "successPdf": "PDF succesvol gedownload",
+        "errorPdf": "Fout bij het downloaden van de PDF"
     }
 }

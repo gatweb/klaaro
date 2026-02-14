@@ -4,11 +4,15 @@ import { useState } from 'react'
 import { InvoiceData } from '@/lib/mistral'
 import { InvoicePreview } from '@/components/invoice/invoice-preview'
 import { InvoiceForm } from '@/components/invoice/invoice-form'
-import { ArrowLeft, Edit2, Mail, FileText, Download, CheckCircle2 } from 'lucide-react'
-import Link from 'next/link'
-import { saveInvoice } from '@/app/actions/invoices'
-import { sendInvoiceEmail } from '@/app/actions/email'
+import { ArrowLeft, Edit2, Mail, FileText, Download, CheckCircle2, Send } from 'lucide-react'
+import { Link } from '@/i18n/routing'
+import { updateInvoice as updateInvoiceAction } from '@/app/actions/invoices'
+import { EmailModal } from '@/components/invoice/email-modal'
+import { exportToPDF } from '@/utils/pdf-export'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { toast } from 'sonner'
+import { submitToPeppol } from '@/lib/peppol'
 
 interface InvoiceDetailClientProps {
     invoice: any
@@ -19,39 +23,22 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
     const router = useRouter()
     const [isEditing, setIsEditing] = useState(false)
     const [invoiceData, setInvoiceData] = useState<InvoiceData>(invoice.extracted_data)
+    const t = useTranslations('InvoiceDetail')
+    const tScan = useTranslations('Scan')
+    const [isSubmittingPeppol, setIsSubmittingPeppol] = useState(false)
 
     // Email State
     const [showEmailModal, setShowEmailModal] = useState(false)
-    const [emailTo, setEmailTo] = useState('')
-    const [isSending, setIsSending] = useState(false)
 
     const handleSave = async (newData: InvoiceData) => {
-        // We need to merge the new data with the existing invoice record
-        // The server action 'saveInvoice' usually creates a NEW record or expects a full payload.
-        // We might need to adjust 'saveInvoice' slightly to handle UPDATES if it doesn't already,
-        // OR we just pass the ID if 'saveInvoice' handles upsert.
-        // Looking at 'actions/invoices.ts', if we pass an ID, it might update? 
-        // Let's assume for now we call a specific update or reuse saveInvoice if modified.
-        // Actually, the simplest way for MVP is to standard update using Supabase client or a specific action.
-        // But 'saveInvoice' logic is: insert into invoices.
-        // We should add an update action or modify saveInvoice to handle updates.
-        // For now, let's assume we create a NEW server action for updating or use client-side update for speed? No, Keep it server side.
-
-        // Let's implement a direct update via server action here for simplicity
-
         try {
-            const formData = new FormData()
-            // We can't use formData easily for JSON json updates without stringifying.
-            // Let's use a specialized action in a moment.
-            // For now, I will use browser client update for speed, or a new server action.
-            // Let's go with a new action in 'app/actions/invoices.ts' called 'updateInvoice'.
-
             await updateInvoiceAction(invoice.id, newData)
             setInvoiceData(newData)
             setIsEditing(false)
+            toast.success(t('success')) // Wait, need to add success key or reuse another
             router.refresh()
         } catch (e) {
-            alert('Erreur: ' + e)
+            toast.error(t('errorSave') + e)
         }
     }
 
@@ -66,20 +53,41 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
             a.download = `invoice-${invoiceData.invoice_number || 'export'}.xml`;
             a.click();
         } else {
-            alert('XML non disponible.')
+            toast.error(t('errorXml'))
         }
     }
 
-    const handleSendEmail = async () => {
-        setIsSending(true)
+    const downloadPdf = async () => {
         try {
-            await sendInvoiceEmail(emailTo, invoiceData, userProfile)
-            alert('Email envoyé !')
-            setShowEmailModal(false)
+            await exportToPDF('invoice-capture', `invoice-${invoiceData.invoice_number || 'export'}.pdf`)
+            toast.success(t('successPdf'))
         } catch (e) {
-            alert('Erreur envoi email')
+            toast.error(t('errorPdf'))
+        }
+    }
+
+    const handleSendEmail = () => {
+        // Handled by EmailModal
+    }
+
+    const handleSendPeppol = async () => {
+        if (!invoice.ubl_xml) {
+            toast.error(t('errorXml'))
+            return
+        }
+
+        setIsSubmittingPeppol(true)
+        try {
+            const response = await submitToPeppol(invoice.ubl_xml, userProfile?.peppol_id || userProfile?.vat_number || '')
+            if (response.success) {
+                toast.success(t('successPeppol') + ` (ID: ${response.transmissionId})`)
+            } else {
+                toast.error(t('errorPeppol') + `: ${response.error}`)
+            }
+        } catch (e) {
+            toast.error(t('errorPeppol'))
         } finally {
-            setIsSending(false)
+            setIsSubmittingPeppol(false)
         }
     }
 
@@ -95,7 +103,7 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
                         <ArrowLeft className="w-5 h-5 text-slate-700" />
                     </Link>
                     <h1 className="text-lg font-bold text-slate-900">
-                        {isEditing ? 'Modifier la facture' : `Facture #${invoiceData.invoice_number || '...'}`}
+                        {isEditing ? t('editTitle') : `${t('invoiceLabel')} #${invoiceData.invoice_number || '...'}`}
                     </h1>
                     {!isEditing && (
                         <button onClick={() => setIsEditing(true)} className="p-2 hover:bg-slate-100 rounded-full transition-colors bg-white/50 backdrop-blur-md text-blue-600">
@@ -120,44 +128,42 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
                                 className="bg-slate-900 text-white p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-800 transition-colors"
                             >
                                 <Mail className="w-5 h-5" />
-                                Email
+                                {t('email')}
                             </button>
                             <button
                                 onClick={downloadXml}
                                 className="bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
                             >
                                 <FileText className="w-5 h-5" />
-                                XML
+                                {t('xml')}
+                            </button>
+                            <button
+                                onClick={downloadPdf}
+                                className="bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
+                            >
+                                <Download className="w-5 h-5" />
+                                {t('pdf')}
+                            </button>
+                            <button
+                                onClick={handleSendPeppol}
+                                disabled={isSubmittingPeppol}
+                                className="bg-blue-600 text-white p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-blue-700 transition-colors disabled:opacity-50"
+                            >
+                                {isSubmittingPeppol ? <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" /> : <Send className="w-5 h-5" />}
+                                {t('sendPeppol')}
                             </button>
                         </div>
                     </div>
                 )}
             </div>
 
-            {/* Email Modal Reuse */}
-            {showEmailModal && (
-                <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                    <div className="bg-white w-full max-w-sm rounded-2xl p-6 space-y-4 animate-in zoom-in-95 duration-200">
-                        <h3 className="text-lg font-bold text-slate-900">Envoyer par Email</h3>
-                        <input
-                            type="email"
-                            value={emailTo}
-                            onChange={(e) => setEmailTo(e.target.value)}
-                            placeholder="client@exemple.com"
-                            className="w-full p-3 rounded-xl border border-slate-200 focus:border-blue-500 outline-none"
-                        />
-                        <div className="flex gap-3">
-                            <button onClick={() => setShowEmailModal(false)} className="flex-1 p-3 rounded-xl text-slate-500 hover:bg-slate-50">Annuler</button>
-                            <button onClick={handleSendEmail} disabled={isSending} className="flex-1 bg-blue-600 text-white p-3 rounded-xl font-bold">{isSending ? '...' : 'Envoyer'}</button>
-                        </div>
-                    </div>
-                </div>
-            )}
+            <EmailModal
+                isOpen={showEmailModal}
+                onClose={() => setShowEmailModal(false)}
+                invoiceData={invoiceData}
+                userProfile={userProfile}
+            />
         </div>
     )
 }
 
-// Minimal Server Action for Update (Must be in a separate file usually, but for now we put it here or import)
-// Wait, we can't put server actions in client files. 
-// I need to create 'updateInvoice' in app/actions/invoices.ts
-import { updateInvoice as updateInvoiceAction } from '@/app/actions/invoices'

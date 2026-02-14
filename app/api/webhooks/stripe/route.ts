@@ -1,9 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
-import { createAdminClient } from '@/utils/supabase/server'; // We need admin rights to update other users
+import { createAdminClient } from '@/utils/supabase/server';
 
-// We need to disable the body parser to verify the signature
-// Next.js App Router API routes don't use config export for body parser anymore but we need to read as buffer
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: NextRequest) {
@@ -14,22 +12,14 @@ export async function POST(request: NextRequest) {
 
     try {
         if (!sig || !process.env.STRIPE_WEBHOOK_SECRET) {
-            // For MVP/Demo without webhook secret, we might process leniently OR just fail. 
-            // Ideally we need the secret.
-            // If NO SECRET is set for now (development), we might parse body directly, but that is insecure.
-            // Let's assume we proceed with strict check BUT allow a "dev bypass" if needed or instruct user to add secret.
-            // For now, let's try to construct event securely.
-            if (process.env.STRIPE_WEBHOOK_SECRET) {
-                event = stripe.webhooks.constructEvent(body, sig!, process.env.STRIPE_WEBHOOK_SECRET);
-            } else {
-                // SENSITIVE: For the demo without secret key yet, parse manually (insecure but allows progress)
-                // TODO: User MUST add STRIPE_WEBHOOK_SECRET
-                console.warn("⚠️ STRIPE_WEBHOOK_SECRET missing. Processing event without signature verification.");
-                event = JSON.parse(body);
-            }
-        } else {
-            event = stripe.webhooks.constructEvent(body, sig, process.env.STRIPE_WEBHOOK_SECRET);
+            console.error('Missing stripe-signature header or STRIPE_WEBHOOK_SECRET env var');
+            return NextResponse.json(
+                { error: 'Webhook signature verification failed: missing signature or secret' },
+                { status: 400 }
+            );
         }
+
+        event = stripe.webhooks.constructEvent(body, sig, process.env.STRIPE_WEBHOOK_SECRET);
     } catch (err: any) {
         console.error(`Webhook Error: ${err.message}`);
         return NextResponse.json({ error: `Webhook Error: ${err.message}` }, { status: 400 });
@@ -86,9 +76,7 @@ export async function POST(request: NextRequest) {
 
     if (event.type === 'customer.subscription.deleted') {
         const subscription = event.data.object as any;
-        // Search for user by stripe customer ID if available, or use metadata if passed during creation
-        // Usually, we should store stripe_customer_id in profiles.
-        // For now, let's assume we can find the user via subscription metadata if it was passed.
+        // Search for user by subscription metadata if passed during creation
         const userId = subscription.metadata?.userId;
 
         if (userId) {

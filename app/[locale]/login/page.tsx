@@ -1,15 +1,15 @@
 import { login, signup } from './actions'
 import { User, Lock } from 'lucide-react'
 import LanguageSwitcher from '@/components/language-switcher'
+import { getTranslations } from 'next-intl/server'
 
 export const dynamic = 'force-dynamic'
 
-export default async function LoginPage({
-    searchParams,
-}: {
-    searchParams: Promise<{ error?: string }>
-}) {
-    const { error } = await searchParams;
+export default async function LoginPage(props: { params: Promise<{ locale: string }>, searchParams: Promise<{ error?: string }> }) {
+    const params = await props.params;
+    const searchParams = await props.searchParams;
+    const error = searchParams.error;
+    const t = await getTranslations('Auth');
 
     return (
         <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-slate-50 relative overflow-hidden">
@@ -28,18 +28,16 @@ export default async function LoginPage({
                         <span className="text-white text-3xl font-extrabold tracking-tighter">Kl.</span>
                     </div>
                     <h2 className="text-3xl font-extrabold text-brand-dark tracking-tight">
-                        Connexion
+                        {t('login')}
                     </h2>
                     <p className="mt-2 text-slate-500 text-sm font-medium">
-                        Klaaro - Comptabilité Intelligente
+                        Klaaro - {t('welcome')}
                     </p>
                 </div>
 
                 {error && (
-                    <div className="p-4 bg-red-50 border border-red-100 rounded-xl">
-                        <p className="text-sm text-red-600 text-center font-medium">
-                            {error}
-                        </p>
+                    <div className="p-3 bg-red-50 border border-red-100 text-red-600 text-xs font-medium rounded-xl animate-in fade-in zoom-in-95">
+                        {error === 'Could not authenticate user' ? t('error_incorrect') : error}
                     </div>
                 )}
 
@@ -56,7 +54,7 @@ export default async function LoginPage({
                                 autoComplete="email"
                                 required
                                 className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-brand-primary transition-all bg-slate-50 focus:bg-white"
-                                placeholder="Email professionnel"
+                                placeholder={t('email')}
                             />
                         </div>
                         <div className="relative group">
@@ -70,7 +68,7 @@ export default async function LoginPage({
                                 autoComplete="current-password"
                                 required
                                 className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-brand-primary transition-all bg-slate-50 focus:bg-white"
-                                placeholder="Mot de passe"
+                                placeholder={t('password')}
                             />
                         </div>
                     </div>
@@ -80,13 +78,13 @@ export default async function LoginPage({
                             formAction={login}
                             className="w-full flex justify-center py-3.5 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-brand-primary hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all shadow-lg shadow-blue-200/50 hover:scale-[1.02] active:scale-[0.98]"
                         >
-                            Se connecter
+                            {t('login')}
                         </button>
                         <button
                             formAction={signup}
                             className="w-full flex justify-center py-3.5 px-4 border border-slate-200 text-sm font-bold rounded-xl text-slate-600 bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 transition-all hover:border-slate-300"
                         >
-                            Créer un compte
+                            {t('signup')}
                         </button>
                     </div>
                 </form>

@@ -1,6 +1,6 @@
 import { createClient } from '@/utils/supabase/server'
 import { FileText, Plus, ScanLine, ArrowUpRight, Gift } from 'lucide-react'
-import Link from 'next/link'
+import { Link } from '@/i18n/routing'
 import { getTranslations } from 'next-intl/server'
 
 export default async function Dashboard() {
@@ -71,7 +71,7 @@ export default async function Dashboard() {
                     </div>
                     <div>
                       <p className="font-bold text-slate-900 line-clamp-1">
-                        {data.supplier_name || 'Inconnu'}
+                        {data.supplier_name || t('supplierUnknown')}
                       </p>
                       <div className="flex items-center gap-2 mt-0.5">
                         <span className="text-[10px] font-mono text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
@@ -89,7 +89,7 @@ export default async function Dashboard() {
                     </p>
                     <div className="flex gap-2">
                       <span className="inline-flex items-center px-2 py-0.5 bg-green-50 text-green-700 text-[10px] font-bold rounded-full border border-green-100">
-                        {invoice.status || 'OK'}
+                        {invoice.status || t('statusOK')}
                       </span>
                     </div>
                   </div>

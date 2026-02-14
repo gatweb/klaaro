@@ -4,7 +4,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
     return NextResponse.json({
-        version: "2.0.0",
+        version: "1.3.3",
         message: "Production Stable (Passenger Mode)",
         timestamp: new Date().toISOString(),
         env_check: {

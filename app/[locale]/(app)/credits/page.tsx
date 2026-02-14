@@ -1,10 +1,9 @@
 'use client';
-
 import { createClient } from '@/utils/supabase/client';
 import { useEffect, useState } from 'react';
-import { BottomNav } from '@/components/bottom-nav';
 import { useTranslations } from 'next-intl';
-import { Wallet, Sparkles, CheckCircle, AlertCircle, Loader2, LogOut, Zap, ShieldCheck } from 'lucide-react';
+import { Wallet, Sparkles, CheckCircle, AlertCircle, Loader2, LogOut, ShieldCheck } from 'lucide-react';
+import { toast } from 'sonner';
 import { CREDITS_PRICING, SUBSCRIPTION_PRICING, getPack } from '@/lib/constants';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { isAndroid } from '@/lib/utils';
@@ -35,17 +34,23 @@ export default function CreditsPage() {
                 setCredits(data?.credits ?? 0);
                 setIsPro(data?.is_pro ?? false);
                 setActivePlan(data?.active_plan ?? null);
+
+                // TRACKING: GA4 Purchase Event
+                if (isSuccess && typeof window !== 'undefined' && (window as any).gtag) {
+                    const sessionId = searchParams.get('session_id');
+                    (window as any).gtag('event', 'purchase', {
+                        transaction_id: sessionId || `trans_${Date.now()}`,
+                        value: 0, // Should ideally be passed from API or session
+                        currency: 'EUR',
+                        items: [{
+                            item_id: 'payment_success',
+                            item_name: 'Klaaro Credits/Subscription'
+                        }]
+                    });
+                }
             }
         }
         fetchUserData();
-
-        if (isSuccess && typeof window !== 'undefined' && (window as any).gtag) {
-            (window as any).gtag('event', 'purchase', {
-                transaction_id: searchParams.get('session_id') || 'unknown',
-                value: 0, // In reality, we could pass the pack price
-                currency: 'EUR',
-            });
-        }
     }, [isSuccess]);
 
     const handleBuy = async (packId: string) => {
@@ -63,11 +68,11 @@ export default function CreditsPage() {
             if (data.url) {
                 window.location.href = data.url;
             } else {
-                alert('Erreur: ' + (data.error || 'Impossible de lancer le paiement'));
+                toast.error(data.error || 'Impossible de lancer le paiement');
             }
         } catch (error) {
             console.error(error);
-            alert('Erreur de connexion');
+            toast.error('Erreur de connexion');
         } finally {
             setLoading(false);
         }
@@ -119,8 +124,18 @@ export default function CreditsPage() {
                     <div className="p-4 bg-green-50 border border-green-200 rounded-xl flex items-start gap-3">
                         <CheckCircle className="h-5 w-5 text-green-600 mt-0.5 shrink-0" />
                         <div>
-                            <h3 className="font-semibold text-green-900">Succès !</h3>
-                            <p className="text-sm text-green-700">Votre compte a été mis à jour.</p>
+                            <h3 className="font-semibold text-green-900">{t('success')}</h3>
+                            <p className="text-sm text-green-700">{t('success_desc')}</p>
+                        </div>
+                    </div>
+                )}
+
+                {isCanceled && (
+                    <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-xl flex items-start gap-3 animate-in slide-in-from-top-2">
+                        <AlertCircle className="h-5 w-5 text-yellow-600 mt-0.5 shrink-0" />
+                        <div>
+                            <h3 className="font-semibold text-yellow-900">{t('canceled')}</h3>
+                            <p className="text-sm text-yellow-700">{t('canceled_desc')}</p>
                         </div>
                     </div>
                 )}
@@ -137,31 +152,36 @@ export default function CreditsPage() {
                 {/* Subscriptions Section */}
                 {!isAndroidDevice && (
                     <section className="space-y-3">
-                        <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest px-2">Abonnements Illimités</h2>
+                        <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider px-1">Abonnements Illimités</h2>
                         <div className="grid gap-3">
                             {SUBSCRIPTION_PRICING.map((sub) => (
                                 <button
                                     key={sub.id}
                                     onClick={() => handleBuy(sub.id)}
-                                    disabled={loading}
-                                    className="group relative flex items-center justify-between p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl shadow-sm transition-all text-left w-full"
+                                    disabled={loading || (isPro && activePlan === sub.id)}
+                                    className={`group relative flex items-center justify-between p-4 bg-white hover:bg-slate-50 border rounded-2xl shadow-sm transition-all text-left w-full
+                                        ${isPro && activePlan === sub.id ? 'border-amber-200 bg-amber-50/30' : 'border-slate-200 hover:border-blue-200'}
+                                    `}
                                 >
                                     <div className="flex items-center gap-4">
-                                        <div className="p-3 rounded-xl bg-amber-50 text-amber-600">
-                                            <Zap className="h-6 w-6" />
+                                        <div className={`p-3 rounded-xl ${sub.interval === 'year' ? 'bg-amber-100 text-amber-600' : 'bg-blue-100 text-blue-600'}`}>
+                                            <Sparkles className="h-6 w-6" />
                                         </div>
                                         <div>
-                                            <h3 className="font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
-                                                {sub.name}
-                                            </h3>
-                                            <p className="text-xs text-slate-500 italic">Scans illimités</p>
+                                            <h3 className="font-semibold text-slate-900">{sub.name}</h3>
+                                            <p className="text-sm text-slate-500">Scans illimités par IA</p>
                                         </div>
                                     </div>
-                                    <div className="text-right">
-                                        <p className="font-bold text-lg text-slate-900">
+                                    <div className="flex flex-col items-end">
+                                        <span className="font-bold text-lg text-slate-900">
                                             {(sub.price / 100).toLocaleString('fr-BE', { style: 'currency', currency: 'EUR' })}
-                                        </p>
-                                        <p className="text-[10px] text-slate-400 font-medium">par {sub.interval === 'month' ? 'mois' : 'an'}</p>
+                                            <span className="text-[10px] text-slate-400">/{sub.interval === 'year' ? 'an' : 'mois'}</span>
+                                        </span>
+                                        {isPro && activePlan === sub.id ? (
+                                            <span className="text-[10px] font-bold text-amber-600">PLAN ACTUEL</span>
+                                        ) : (
+                                            <span className="text-xs font-medium text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">Choisir &rarr;</span>
+                                        )}
                                     </div>
                                 </button>
                             ))}
@@ -171,32 +191,38 @@ export default function CreditsPage() {
 
                 {/* Credits Section */}
                 <section className="space-y-3">
-                    <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest px-2">Packs de Crédits</h2>
+                    <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider px-1">Recharge de crédits</h2>
                     <div className="grid gap-3">
                         {CREDITS_PRICING.map((pack) => (
                             <button
                                 key={pack.id}
                                 onClick={() => handleBuy(pack.id)}
                                 disabled={loading || isAndroidDevice}
-                                className={`group relative flex items-center justify-between p-4 bg-white border border-slate-200 rounded-2xl shadow-sm transition-all text-left w-full ${isAndroidDevice ? 'opacity-50 grayscale cursor-default' : 'hover:bg-slate-50 hover:border-blue-200'}`}
+                                className={`group relative flex items-center justify-between p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl shadow-sm hover:shadow-md hover:border-blue-200 transition-all text-left w-full ${isAndroidDevice ? 'opacity-50 cursor-not-allowed' : ''}`}
                             >
                                 <div className="flex items-center gap-4">
-                                    <div className="p-3 rounded-xl bg-blue-50 text-blue-600">
-                                        <Sparkles className="h-6 w-6" />
+                                    <div className="p-3 rounded-xl bg-slate-100 text-slate-600">
+                                        <Wallet className="h-6 w-6" />
                                     </div>
                                     <div>
-                                        <h3 className="font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
+                                        <h3 className="font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
                                             {pack.name}
                                         </h3>
-                                        <p className="text-xs text-slate-500">
-                                            {pack.credits} crédits de scan
+                                        <p className="text-sm text-slate-500">
+                                            +{pack.credits} crédits
                                         </p>
                                     </div>
                                 </div>
-                                <div className="text-right">
+
+                                <div className="flex flex-col items-end">
                                     <span className="font-bold text-lg text-slate-900">
                                         {(pack.price / 100).toLocaleString('fr-BE', { style: 'currency', currency: 'EUR' })}
                                     </span>
+                                    {!isAndroidDevice && (
+                                        <span className="text-xs font-medium text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            {t('buyPack') || "Acheter"} &rarr;
+                                        </span>
+                                    )}
                                 </div>
                             </button>
                         ))}
@@ -209,12 +235,15 @@ export default function CreditsPage() {
                         className="flex items-center gap-2 text-slate-400 hover:text-red-500 transition-colors text-xs font-medium"
                     >
                         <LogOut className="h-4 w-4" />
-                        Se déconnecter
+                        {t('logout')}
                     </button>
                 </div>
-            </main>
 
-            <BottomNav />
+                <div className="text-center text-xs text-slate-400 px-8">
+                    <p>{t('stripe_secure')}</p>
+                    <p>{t('instant')}</p>
+                </div>
+            </main>
         </div>
     );
 }

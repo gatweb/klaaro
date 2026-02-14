@@ -7,6 +7,6 @@ const nextConfig: NextConfig = {
   output: 'standalone',
 };
 
-console.log("--- KLAARO BUILD: CONFIG LOADED v1.2.2 ---");
+console.log("--- KLAARO BUILD: CONFIG LOADED v1.3.3 ---");
 
 export default withNextIntl(nextConfig);

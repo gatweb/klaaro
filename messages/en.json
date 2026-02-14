@@ -1,28 +1,49 @@
 {
     "Landing": {
         "hero": {
-            "title": "Simplifiez votre comptabilité avec Klaaro.",
-            "subtitle": "Moins de paperasse, plus de temps pour votre business. Scanner, extraire et gérer vos factures n'a jamais été aussi simple.",
-            "cta_start": "Commencer maintenant",
-            "cta_demo": "Voir la démo"
+            "title": "Simplify your accounting with Klaaro.",
+            "subtitle": "Less paperwork, more time for your business. Scanning, extracting and managing your invoices has never been easier.",
+            "cta_start": "Get started now",
+            "cta_demo": "Watch demo"
         },
         "features": {
             "scan": {
-                "title": "📸 Scan Intelligent",
-                "desc": "Prenez une photo, notre IA extrait tout (TVA, date, montant). Fini la saisie manuelle."
+                "title": "📸 Smart Scan",
+                "desc": "Take a photo, our AI extracts everything (VAT, date, amount). No more manual entry."
             },
             "organize": {
-                "title": "📂 Classement Auto",
-                "desc": "Vos factures sont triées et sécurisées. Retrouvez n'importe quel document en 2 secondes."
+                "title": "📂 Auto Filing",
+                "desc": "Your invoices are sorted and secure. Find any document in 2 seconds."
             },
             "export": {
-                "title": "📤 Export Comptable",
-                "accountant_love": "✅ Votre comptable va vous adorer. Il reçoit des fichiers propres, sans courir après vos papiers."
+                "title": "📤 Accountant Export",
+                "accountant_love": "✅ Your accountant will love you. They receive clean files, without chasing after your papers."
             }
         }
     },
+    "Auth": {
+        "login": "Login",
+        "signup": "Create account",
+        "email": "Professional Email",
+        "password": "Password",
+        "error_incorrect": "Incorrect email or password.",
+        "welcome": "Intelligent Accounting"
+    },
     "Credits": {
-        "myCredits": "My Credits"
+        "myCredits": "My Credits",
+        "available": "available",
+        "buyPack": "Buy credits",
+        "popular": "Popular",
+        "success": "Payment successful!",
+        "success_desc": "Your credits have been added to your account.",
+        "canceled": "Payment canceled",
+        "canceled_desc": "No amount was debited.",
+        "logout": "Log out",
+        "stripe_secure": "Secure payment by Stripe.",
+        "instant": "Credits are added instantly after validation.",
+        "Nav": {
+            "credits": "Credits"
+        }
     },
     "Dashboard": {
         "title": "Dashboard",
@@ -34,6 +55,110 @@
             "desc": "Scan your first invoice to get started.",
             "offer": "🎁 Launch offer: Your first 10 credits are free!",
             "cta": "Scan my first invoice"
+        },
+        "supplierUnknown": "Unknown",
+        "statusOK": "OK"
+    },
+    "Scan": {
+        "title": "Scan",
+        "verification": "Verification",
+        "previewTab": "Preview",
+        "cost": "Scan cost: 1 credit",
+        "takePhoto": "Take a photo",
+        "scanning": "Smart scanning in progress...",
+        "error": "An error occurred",
+        "save": "Save",
+        "sendEmail": "Send by Email",
+        "finished": "Finish",
+        "downloadXml": "XML UBL",
+        "downloadPdf": "Download PDF",
+        "emailModal": {
+            "title": "Send invoice",
+            "placeholder": "client@example.com",
+            "cancel": "Cancel",
+            "send": "Send",
+            "sending": "Sending...",
+            "success": "Email sent successfully!",
+            "error": "Error during sending."
+        },
+        "form": {
+            "editMode": "Edit Mode",
+            "details": "Details",
+            "b2bMode": "B2B Mode",
+            "supplier": "Supplier",
+            "supplierPlaceholder": "Supplier name",
+            "address": "Address",
+            "addressPlaceholder": "Street, City, Zip",
+            "vat": "VAT",
+            "phone": "Phone",
+            "date": "Date",
+            "invoiceNumber": "Invoice No.",
+            "items": "Items / Services",
+            "priceExcl": "Excl. VAT",
+            "priceIncl": "Incl. VAT",
+            "description": "Description",
+            "qty": "Qty",
+            "unitPrice": "Unit Price",
+            "totalExcl": "Total Excl. VAT",
+            "recalculate": "Recalculate total from items",
+            "vatAssistant": "VAT Assistant",
+            "totalIncl": "Total (Incl. VAT)",
+            "totalExclCalc": "Total (Excl. VAT Calc)",
+            "save": "Validate & Save",
+            "saving": "Saving...",
+            "cancel": "Cancel",
+            "errorTotal": "Total amount is required."
+        },
+        "preview": {
+            "title": "Invoice",
+            "issueDate": "Issue Date",
+            "description": "Description",
+            "qty": "Qty",
+            "unitPrice": "U.P.",
+            "total": "Total",
+            "rate": "Rate",
+            "base": "Base",
+            "vat": "VAT",
+            "amountExcl": "Amount Excl. VAT",
+            "totalVat": "Total VAT",
+            "totalIncl": "Total Incl. VAT",
+            "billedTo": "Billed to:",
+            "loading": "My Company (Loading...)"
         }
+    },
+    "Profile": {
+        "title": "My Profile",
+        "subtitle": "Your company information",
+        "companyName": "Company Name",
+        "vatNumber": "VAT Number (BE)",
+        "address": "Headquarters Address",
+        "save": "Save changes",
+        "saving": "Saving...",
+        "success": "Profile updated successfully!",
+        "vatError": "Invalid VAT number. Expected format: BE0XXXXXXXXX with valid checksum.",
+        "peppolId": "Peppol ID (KBO)"
+    },
+    "Nav": {
+        "dashboard": "Dashboard",
+        "scan": "Scan",
+        "credits": "Credits",
+        "profile": "Profile"
+    },
+    "InvoiceDetail": {
+        "editTitle": "Edit Invoice",
+        "invoiceLabel": "Invoice",
+        "email": "Email",
+        "xml": "Peppol Export",
+        "errorXml": "XML not available.",
+        "errorEmail": "Error sending email",
+        "successEmail": "Email sent!",
+        "sendPeppol": "Send to Peppol",
+        "successPeppol": "Sent to Peppol network",
+        "errorPeppol": "Peppol sending error",
+        "errorSave": "Error: ",
+        "success": "Invoice updated successfully!",
+        "pdf": "Download PDF",
+        "successPdf": "PDF downloaded successfully",
+        "errorPdf": "Error while downloading PDF"
     }
 }

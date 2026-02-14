@@ -1,12 +1,15 @@
 'use client'
 
 import { useState, useRef, ChangeEvent } from 'react'
-import { Camera, Upload, Loader2, CheckCircle2, AlertCircle, Save, ArrowLeft, Building2, Calculator, Mail, Download, FileText, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, Camera, Loader2, AlertCircle, FileText, CheckCircle2, Mail, Download } from 'lucide-react'
+import { useTranslations } from 'next-intl'
+import { toast } from 'sonner'
 import { saveInvoice } from '@/app/actions/invoices'
 import { sendInvoiceEmail } from '@/app/actions/email'
 import { InvoiceData } from '@/lib/mistral'
-import Link from 'next/link'
-import { cn } from '@/lib/utils'
+import { Link } from '@/i18n/routing'
+import { EmailModal } from '@/components/invoice/email-modal'
+import { exportToPDF } from '@/utils/pdf-export'
 import { createClient } from '@/utils/supabase/client'
 import { useEffect } from 'react'
 import { InvoiceForm } from '@/components/invoice/invoice-form'
@@ -18,21 +21,17 @@ export default function ScanPage() {
     const [error, setError] = useState<string | null>(null)
     const [result, setResult] = useState<InvoiceData | null>(null)
     const fileInputRef = useRef<HTMLInputElement>(null)
+    const t = useTranslations('Scan')
 
     // Form State
     const [formData, setFormData] = useState<InvoiceData | null>(null)
 
-    // UI Features State
-    const [isB2B, setIsB2B] = useState(false)
-    const [vatMode, setVatMode] = useState<'TTC' | 'HT'>('TTC') // Global invoice total mode
-    const [itemsPriceMode, setItemsPriceMode] = useState<'HT' | 'TTC'>('HT') // Line items unit price mode
-    const [isSaving, setIsSaving] = useState(false)
-
     // Email State
     const [showEmailModal, setShowEmailModal] = useState(false)
-    const [emailTo, setEmailTo] = useState('')
-    const [isSending, setIsSending] = useState(false)
-    const [userProfile, setUserProfile] = useState<{ company_name?: string, address?: string, vat_number?: string, email?: string, is_pro?: boolean } | null>(null)
+    const [emailTo, setEmailTo] = useState('') // Actually we don't need these here anymore for the modal but maybe for other things?
+    // Let's keep them if they are used elsewhere, but usually with a reusable component we don't need them in the parent.
+    // Looking at the code, emailTo and isSending were only for the modal.
+    const [userProfile, setUserProfile] = useState<{ company_name?: string, address?: string, vat_number?: string, email?: string } | null>(null)
 
     useEffect(() => {
         const loadProfile = async () => {
@@ -40,12 +39,14 @@ export default function ScanPage() {
             const { data: { user } } = await supabase.auth.getUser()
             if (user) {
                 const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single()
-                // Merge email from auth user if profile data exists or create object
                 setUserProfile(data ? { ...data, email: user.email } : { email: user.email })
             }
         }
         loadProfile()
     }, [])
+
+    // State for XML download
+    const [savedInvoice, setSavedInvoice] = useState<any>(null)
 
     const handleFileUpload = async (event: ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0]
@@ -55,14 +56,15 @@ export default function ScanPage() {
         setError(null)
         setResult(null)
         setFormData(null)
+        setSavedInvoice(null)
 
-        const formData = new FormData()
-        formData.append('file', file)
+        const uploadFormData = new FormData()
+        uploadFormData.append('file', file)
 
         try {
             const response = await fetch('/api/scan', {
                 method: 'POST',
-                body: formData,
+                body: uploadFormData,
             })
 
             const data = await response.json()
@@ -76,7 +78,6 @@ export default function ScanPage() {
             }
 
             setResult(data)
-            // Ensure items array exists
             setFormData({ ...data, items: data.items || [] })
             setStep('edit')
         } catch (err) {
@@ -86,160 +87,48 @@ export default function ScanPage() {
         }
     }
 
-    const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-        if (!formData) return
-        const { name, value } = e.target
-        setFormData(prev => prev ? ({ ...prev, [name]: value }) : null)
-    }
-
-    const handleAmountChange = (e: ChangeEvent<HTMLInputElement>) => {
-        if (!formData) return
-        const { name, value } = e.target
-        const numValue = parseFloat(value)
-        setFormData(prev => prev ? ({ ...prev, [name]: isNaN(numValue) ? 0 : numValue }) : null)
-    }
-
-    // --- LINE ITEMS MANAGEMENT ---
-    const handleAddItem = () => {
-        setFormData(prev => {
-            if (!prev) return null
-            const newItems = [...(prev.items || []), {
-                description: '',
-                quantity: 1,
-                unit_price: 0,
-                total: 0,
-                tax_rate: 21
-            }]
-            return { ...prev, items: newItems }
-        })
-    }
-
-    const handleItemChange = (index: number, field: keyof NonNullable<InvoiceData['items']>[0], value: any) => {
-        setFormData(prev => {
-            if (!prev) return null
-            const newItems = [...(prev.items || [])]
-            newItems[index] = { ...newItems[index], [field]: value }
-
-            // Auto-calc total line if quantity or price changes
-            if (field === 'quantity' || field === 'unit_price') {
-                newItems[index].total = newItems[index].quantity * newItems[index].unit_price
+    const handleSave = async (data: InvoiceData) => {
+        try {
+            const result = await saveInvoice(data)
+            if (result.success) {
+                setSavedInvoice(result.invoice)
+                setFormData(data)
+                setStep('preview')
             }
-
-            return { ...prev, items: newItems }
-        })
-    }
-
-    const handleRemoveItem = (index: number) => {
-        setFormData(prev => {
-            if (!prev) return null
-            const newItems = [...(prev.items || [])]
-            newItems.splice(index, 1)
-            return { ...prev, items: newItems }
-        })
-    }
-
-    const recalculateTotalFromItems = () => {
-        if (!formData || !formData.items) return
-
-        let totalExclTax = 0
-        let totalTax = 0
-
-        formData.items.forEach(item => {
-            const qty = item.quantity || 0
-            const price = item.unit_price || 0
-            const rate = item.tax_rate || 21
-
-            let lineTotalHT = 0
-            let lineTax = 0
-
-            if (itemsPriceMode === 'HT') {
-                lineTotalHT = qty * price
-                lineTax = lineTotalHT * (rate / 100)
-            } else {
-                // Price is TTC
-                const lineTotalTTC = qty * price
-                lineTotalHT = lineTotalTTC / (1 + rate / 100)
-                lineTax = lineTotalTTC - lineTotalHT
-            }
-
-            totalExclTax += lineTotalHT
-            totalTax += lineTax
-        })
-
-        setFormData(prev => prev ? ({
-            ...prev,
-            total_amount: parseFloat((totalExclTax + totalTax).toFixed(2)),
-            tax_amount: parseFloat(totalTax.toFixed(2))
-        }) : null)
-    }
-    // -----------------------------
-
-    const applyVatRate = (rate: number) => {
-        if (!formData) return
-
-        let newTotal = 0
-        let newTax = 0
-        const baseAmount = formData.total_amount || 0
-
-        if (vatMode === 'TTC') {
-            newTotal = baseAmount
-            newTax = baseAmount - (baseAmount / (1 + rate / 100))
-        } else {
-            newTax = baseAmount * (rate / 100)
-            newTotal = baseAmount + newTax
+        } catch (err: any) {
+            setError(err.message || "Erreur lors de la sauvegarde")
         }
-
-        setFormData(prev => prev ? ({
-            ...prev,
-            total_amount: parseFloat(newTotal.toFixed(2)),
-            tax_amount: parseFloat(newTax.toFixed(2))
-        }) : null)
     }
 
-    const handleSave = async () => {
-        if (!formData) return
-
-        if (!formData.total_amount || formData.total_amount <= 0) {
-            alert("Le montant total est obligatoire.")
+    const handleDownloadXML = () => {
+        if (!savedInvoice?.ubl_xml) {
+            toast.error(t('error'))
             return
         }
+        const blob = new Blob([savedInvoice.ubl_xml], { type: 'application/xml' })
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = `invoice-${savedInvoice.extracted_data?.invoice_number || savedInvoice.id}.xml`
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
+        URL.revokeObjectURL(url)
+    }
 
-        setIsSaving(true)
+    const handleSendEmail = () => {
+        // This is now handled by the EmailModal component
+    }
+
+    const handleDownloadPDF = async () => {
         try {
-            await saveInvoice(formData)
-            setStep('preview')
+            await exportToPDF('invoice-capture', `invoice-${formData?.invoice_number || 'export'}.pdf`)
+            toast.success('PDF téléchargé avec succès')
         } catch (e) {
-            console.error(e)
-            alert("Erreur lors de la sauvegarde.")
-        } finally {
-            setIsSaving(false)
+            toast.error('Erreur lors de la génération du PDF')
         }
     }
 
-    const handleSendEmail = async () => {
-        if (!emailTo || !formData) return
-
-        setIsSending(true)
-        try {
-            await sendInvoiceEmail(emailTo, formData, userProfile ? {
-                name: userProfile.company_name || 'Client',
-                address: userProfile.address,
-                vat: userProfile.vat_number
-            } : undefined)
-            alert("Email envoyé avec succès !")
-            setShowEmailModal(false)
-        } catch (e) {
-            alert("Erreur lors de l'envoi.")
-        } finally {
-            setIsSending(false)
-        }
-    }
-
-    const downloadXml = () => {
-        alert("Le fichier XML est disponible dans votre Tableau de Bord.")
-    }
-
-    // --- RENDER ---
     return (
         <div className="min-h-screen bg-slate-50 relative overflow-hidden pb-24">
             {/* Background Gradients */}
@@ -249,11 +138,11 @@ export default function ScanPage() {
 
             <div className="relative z-10 p-4 space-y-6">
                 <header className="flex items-center gap-3">
-                    <Link href="/" className="p-2 hover:bg-slate-100 rounded-full transition-colors">
+                    <Link href="/dashboard" className="p-2 hover:bg-slate-100 rounded-full transition-colors">
                         <ArrowLeft className="w-5 h-5 text-slate-600" />
                     </Link>
                     <h1 className="text-2xl font-bold text-slate-900">
-                        {step === 'scan' ? 'Scanner' : step === 'edit' ? 'Vérification' : 'Aperçu'}
+                        {step === 'scan' ? t('title') : step === 'edit' ? t('verification') : t('previewTab')}
                     </h1>
                 </header>
 
@@ -264,7 +153,7 @@ export default function ScanPage() {
                             <AlertCircle className="w-5 h-5 text-brand-primary mt-0.5" />
                             <div>
                                 <p className="text-sm text-blue-800 font-medium">
-                                    {userProfile?.is_pro ? 'Scan illimité (PRO)' : 'Coût du scan : 1 crédit'}
+                                    {(userProfile as any)?.is_pro ? "Scan illimité (PRO)" : t('cost')}
                                 </p>
                             </div>
                         </div>
@@ -281,7 +170,7 @@ export default function ScanPage() {
                                 <div className="bg-white/20 p-4 rounded-full group-hover:bg-white/30 transition-colors">
                                     <Camera className="w-10 h-10" />
                                 </div>
-                                <span className="font-bold text-lg">Prendre une photo</span>
+                                <span className="font-bold text-lg">{t('takePhoto')}</span>
                             </button>
                             <input
                                 type="file"
@@ -316,62 +205,43 @@ export default function ScanPage() {
                                 className="col-span-2 bg-slate-900 text-white p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-800 transition-colors"
                             >
                                 <Mail className="w-5 h-5" />
-                                Envoyer par Email
+                                {t('sendEmail')}
                             </button>
-                            <Link href="/" className="bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors">
+                            <Link href="/dashboard" className="bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors">
                                 <CheckCircle2 className="w-5 h-5" />
-                                Terminer
+                                {t('finished')}
                             </Link>
                             <button
-                                onClick={downloadXml}
+                                onClick={handleDownloadXML}
                                 className="bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
                             >
                                 <FileText className="w-5 h-5" />
-                                XML UBL
+                                {t('downloadXml')}
+                            </button>
+                            <button
+                                onClick={handleDownloadPDF}
+                                className="col-span-2 bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
+                            >
+                                <Download className="w-5 h-5" />
+                                {t('downloadPdf') || 'Télécharger PDF'}
                             </button>
                         </div>
                     </div>
                 )}
 
-                {/* Email Modal */}
-                {showEmailModal && (
-                    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                        <div className="bg-white w-full max-w-sm rounded-2xl p-6 space-y-4 animate-in zoom-in-95 duration-200">
-                            <h3 className="text-lg font-bold text-slate-900">Envoyer la facture</h3>
-                            <div className="space-y-2">
-                                <label className="text-sm font-medium text-slate-700">Email du destinataire</label>
-                                <input
-                                    type="email"
-                                    value={emailTo}
-                                    onChange={(e) => setEmailTo(e.target.value)}
-                                    placeholder="client@exemple.com"
-                                    className="w-full p-3 rounded-xl border border-slate-200 focus:border-blue-500 outline-none"
-                                    autoFocus
-                                />
-                            </div>
-                            <div className="flex gap-3 pt-2">
-                                <button
-                                    onClick={() => setShowEmailModal(false)}
-                                    className="flex-1 p-3 rounded-xl font-medium text-slate-500 hover:bg-slate-50"
-                                >
-                                    Annuler
-                                </button>
-                                <button
-                                    onClick={handleSendEmail}
-                                    disabled={isSending || !emailTo}
-                                    className="flex-1 bg-blue-600 text-white p-3 rounded-xl font-bold hover:bg-blue-700 disabled:opacity-50"
-                                >
-                                    {isSending ? 'Envoi...' : 'Envoyer'}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                {formData && (
+                    <EmailModal
+                        isOpen={showEmailModal}
+                        onClose={() => setShowEmailModal(false)}
+                        invoiceData={formData}
+                        userProfile={userProfile}
+                    />
                 )}
 
                 {isScanning && (
                     <div className="fixed inset-0 bg-white/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center space-y-4">
                         <Loader2 className="w-10 h-10 text-blue-600 animate-spin" />
-                        <p className="font-medium text-slate-600 animate-pulse">Analyse intelligente en cours...</p>
+                        <p className="font-medium text-slate-600 animate-pulse">{t('scanning')}</p>
                     </div>
                 )}
 

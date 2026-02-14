@@ -1,6 +1,5 @@
+import { useTranslations } from 'next-intl'
 import { InvoiceData } from '@/lib/mistral'
-import { FileText, Mail, CheckCircle2, Download } from 'lucide-react'
-import Link from 'next/link'
 
 interface InvoicePreviewProps {
     data: InvoiceData
@@ -12,118 +11,198 @@ interface InvoicePreviewProps {
     } | null
 }
 
+/**
+ * Total Stand-alone InvoicePreview component.
+ * Optimized for html2canvas by using 100% inline styles and hex colors.
+ */
 export function InvoicePreview({ data, userProfile }: InvoicePreviewProps) {
-    return (
-        <div className="bg-white p-8 shadow-xl border border-slate-200 text-slate-800 text-sm font-mono relative">
-            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-purple-500" />
+    const t = useTranslations('Scan.preview')
 
-            {/* Invoice Header */}
-            <div className="flex justify-between items-start mb-8">
+    const colors = {
+        white: '#ffffff',
+        slate50: '#f8fafc',
+        slate100: '#f1f5f9',
+        slate200: '#e2e8f0',
+        slate300: '#cbd5e1',
+        slate400: '#94a3b8',
+        slate500: '#64748b',
+        slate700: '#334155',
+        slate800: '#1e293b',
+        slate900: '#0f172a',
+        blue500: '#3b82f6',
+        blue600: '#2563eb',
+        purple500: '#a855f7'
+    }
+
+    const s = {
+        card: {
+            backgroundColor: colors.white,
+            padding: '24px',
+            border: `1px solid ${colors.slate200}`,
+            position: 'relative' as const,
+            fontFamily: 'monospace',
+            fontSize: '13px',
+            color: colors.slate800,
+            boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
+            width: '100%',
+            maxWidth: '100%',
+            boxSizing: 'border-box' as const
+        },
+        gradient: {
+            position: 'absolute' as const,
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '8px',
+            background: `linear-gradient(to right, ${colors.blue500}, ${colors.purple500})`
+        },
+        header: {
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            marginBottom: '32px'
+        },
+        title: {
+            fontSize: '24px',
+            fontWeight: 'bold',
+            textTransform: 'uppercase' as const,
+            letterSpacing: '2px',
+            color: colors.slate900,
+            margin: 0
+        },
+        subtitle: {
+            color: colors.slate500,
+            marginTop: '4px',
+            margin: 0
+        },
+        supplierBox: {
+            textAlign: 'right' as const
+        },
+        badge: {
+            marginBottom: '16px',
+            padding: '16px',
+            backgroundColor: colors.slate50,
+            borderRadius: '8px',
+            display: 'flex',
+            justifyContent: 'space-between'
+        },
+        table: {
+            width: '100%',
+            borderCollapse: 'collapse' as const,
+            marginBottom: '32px'
+        },
+        th: {
+            borderBottom: `1px solid ${colors.slate200}`,
+            fontSize: '12px',
+            color: colors.slate500,
+            textTransform: 'uppercase' as const,
+            padding: '8px 0',
+            textAlign: 'left' as const
+        },
+        td: {
+            padding: '8px 0',
+            borderBottom: `1px solid ${colors.slate100}`
+        },
+        totalRow: {
+            display: 'flex',
+            justifyContent: 'space-between',
+            padding: '4px 0'
+        },
+        grandTotal: {
+            display: 'flex',
+            justifyContent: 'space-between',
+            fontSize: '18px',
+            fontWeight: 'bold',
+            color: colors.blue600,
+            borderTop: `1px solid ${colors.slate100}`,
+            paddingTop: '8px',
+            marginTop: '8px'
+        },
+        footer: {
+            marginTop: '32px',
+            paddingTop: '16px',
+            borderTop: `1px dashed ${colors.slate300}`
+        }
+    }
+
+    return (
+        <div id="invoice-capture" style={s.card}>
+            <div style={s.gradient} />
+
+            {/* Header */}
+            <div style={s.header}>
                 <div>
-                    <h2 className="text-2xl font-bold text-slate-900 uppercase tracking-widest">Facture</h2>
-                    <p className="text-slate-500 mt-1">#{data.invoice_number}</p>
+                    <h2 style={s.title}>{t('title')}</h2>
+                    <p style={s.subtitle}>#{data.invoice_number}</p>
                 </div>
-                <div className="text-right">
-                    <p className="font-bold">{data.supplier_name}</p>
-                    {data.supplier_address && <p className="text-xs text-slate-500 max-w-[150px] ml-auto">{data.supplier_address}</p>}
-                    {data.supplier_vat && <p className="text-xs text-slate-500">{data.supplier_vat}</p>}
-                    {data.supplier_phone && <p className="text-xs text-slate-500">{data.supplier_phone}</p>}
+                <div style={s.supplierBox}>
+                    <p style={{ fontWeight: 'bold', margin: 0 }}>{data.supplier_name}</p>
+                    {data.supplier_address && (
+                        <p style={{ fontSize: '12px', color: colors.slate500, maxWidth: '200px', margin: '4px 0 0 auto' }}>
+                            {data.supplier_address}
+                        </p>
+                    )}
+                    {data.supplier_vat && <p style={{ fontSize: '12px', color: colors.slate500, margin: 0 }}>{data.supplier_vat}</p>}
                 </div>
             </div>
 
             {/* Date */}
-            <div className="mb-4 p-4 bg-slate-50 rounded-lg flex justify-between">
-                <span className="text-slate-500 uppercase text-xs font-bold">Date d'émission</span>
-                <span className="font-bold">{data.invoice_date}</span>
+            <div style={s.badge}>
+                <span style={{ textTransform: 'uppercase', fontSize: '12px', fontWeight: 'bold', color: colors.slate500 }}>{t('issueDate')}</span>
+                <span style={{ fontWeight: 'bold' }}>{data.invoice_date}</span>
             </div>
 
-            {/* Items Table */}
-            <div className="mb-8 overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                    <thead>
-                        <tr className="border-b border-slate-200 text-xs text-slate-500 uppercase">
-                            <th className="py-2">Description</th>
-                            <th className="py-2 text-right">Qté</th>
-                            <th className="py-2 text-right">P.U.</th>
-                            <th className="py-2 text-right">Total</th>
+            {/* Items */}
+            <table style={s.table}>
+                <thead>
+                    <tr>
+                        <th style={s.th}>{t('description')}</th>
+                        <th style={{ ...s.th, textAlign: 'right' }}>{t('qty')}</th>
+                        <th style={{ ...s.th, textAlign: 'right' }}>{t('unitPrice')}</th>
+                        <th style={{ ...s.th, textAlign: 'right' }}>{t('total')}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {(data.items || []).map((item, idx) => (
+                        <tr key={idx}>
+                            <td style={s.td}>{item.description}</td>
+                            <td style={{ ...s.td, textAlign: 'right' }}>{item.quantity}</td>
+                            <td style={{ ...s.td, textAlign: 'right' }}>{(item.unit_price || 0).toFixed(2)}</td>
+                            <td style={{ ...s.td, textAlign: 'right', fontWeight: 'bold' }}>{(item.total || 0).toFixed(2)}</td>
                         </tr>
-                    </thead>
-                    <tbody>
-                        {(data.items || []).map((item, idx) => (
-                            <tr key={idx} className="border-b border-slate-100 last:border-0">
-                                <td className="py-2 pr-2">{item.description}</td>
-                                <td className="py-2 text-right">{item.quantity}</td>
-                                <td className="py-2 text-right">{(item.unit_price || 0).toFixed(2)}</td>
-                                <td className="py-2 text-right font-medium">{(item.total || 0).toFixed(2)}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
+                    ))}
+                </tbody>
+            </table>
 
-            {/* VAT Breakdown */}
-            <div className="border-t border-slate-100 pt-4 mb-4">
-                <table className="w-full text-xs text-right text-slate-500">
-                    <thead>
-                        <tr>
-                            <th className="pb-1">Taux</th>
-                            <th className="pb-1">Base HT</th>
-                            <th className="pb-1">TVA</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {[6, 12, 21].map(rate => {
-                            const itemsAtRate = (data.items || []).filter(item => (item.tax_rate || 21) === rate)
-                            if (itemsAtRate.length === 0) return null
-
-                            // Calculate per rate
-                            let baseHT = 0
-                            let tax = 0
-                            itemsAtRate.forEach(item => {
-                                const totalLine = item.total || 0
-                                baseHT += totalLine
-                                tax += totalLine * (rate / 100)
-                            })
-
-                            return (
-                                <tr key={rate}>
-                                    <td>{rate}%</td>
-                                    <td>{baseHT.toFixed(2)} €</td>
-                                    <td>{tax.toFixed(2)} €</td>
-                                </tr>
-                            )
-                        })}
-                    </tbody>
-                </table>
-            </div>
-
-            {/* Totals */}
-            <div className="border-t-2 border-slate-100 pt-4 space-y-2">
-                <div className="flex justify-between">
-                    <span>Montant HT</span>
+            {/* Totals Box */}
+            <div style={{ marginLeft: 'auto', maxWidth: '300px' }}>
+                <div style={s.totalRow}>
+                    <span>{t('amountExcl')}</span>
                     <span>{((data.total_amount || 0) - (data.tax_amount || 0)).toFixed(2)} €</span>
                 </div>
-                <div className="flex justify-between text-slate-500">
-                    <span>Total TVA</span>
+                <div style={{ ...s.totalRow, color: colors.slate500 }}>
+                    <span>{t('totalVat')}</span>
                     <span>{(data.tax_amount || 0).toFixed(2)} €</span>
                 </div>
-                <div className="flex justify-between text-lg font-bold text-blue-600 border-t border-slate-100 pt-2 mt-2">
-                    <span>Total TTC</span>
+                <div style={s.grandTotal}>
+                    <span>{t('totalIncl')}</span>
                     <span>{(data.total_amount || 0).toFixed(2)} €</span>
                 </div>
             </div>
 
-            {/* Customer Details */}
-            <div className="mt-8 pt-4 border-t border-dashed border-slate-300">
-                <p className="text-xs text-slate-400 uppercase font-bold mb-1">Adressé à :</p>
+            {/* Client Info */}
+            <div style={s.footer}>
+                <p style={{ fontSize: '12px', color: colors.slate400, fontWeight: 'bold', textTransform: 'uppercase', margin: '0 0 4px 0' }}>{t('billedTo')}</p>
                 {userProfile ? (
                     <div>
-                        <p className="font-bold text-slate-700">{userProfile.company_name || userProfile.email || 'Client'}</p>
-                        {userProfile.address && <p className="text-xs text-slate-500">{userProfile.address}</p>}
-                        {userProfile.vat_number && <p className="text-xs text-slate-500">{userProfile.vat_number}</p>}
+                        <p style={{ fontWeight: 'bold', color: colors.slate700, margin: 0 }}>
+                            {userProfile.company_name || userProfile.email || 'Client'}
+                        </p>
+                        {userProfile.address && <p style={{ fontSize: '12px', color: colors.slate500, margin: 0 }}>{userProfile.address}</p>}
+                        {userProfile.vat_number && <p style={{ fontSize: '12px', color: colors.slate500, margin: 0 }}>{userProfile.vat_number}</p>}
                     </div>
                 ) : (
-                    <p className="font-bold text-slate-700">Mon Entreprise (Chargement...)</p>
+                    <p style={{ fontWeight: 'bold', color: colors.slate700, margin: 0 }}>{t('loading')}</p>
                 )}
             </div>
         </div>
