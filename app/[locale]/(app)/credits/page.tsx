@@ -1,17 +1,20 @@
 'use client';
-
 import { createClient } from '@/utils/supabase/client';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Wallet, Sparkles, CheckCircle, AlertCircle, Loader2, LogOut } from 'lucide-react';
+import { Wallet, Sparkles, CheckCircle, AlertCircle, Loader2, LogOut, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
-import { CREDITS_PRICING, getPack } from '@/lib/constants';
+import { CREDITS_PRICING, SUBSCRIPTION_PRICING, getPack } from '@/lib/constants';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { isAndroid } from '@/lib/utils';
 
 export default function CreditsPage() {
     const t = useTranslations('Credits');
     const [credits, setCredits] = useState<number | null>(null);
+    const [isPro, setIsPro] = useState(false);
+    const [activePlan, setActivePlan] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
+    const [isAndroidDevice, setIsAndroidDevice] = useState(false);
     const supabase = createClient();
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -19,19 +22,36 @@ export default function CreditsPage() {
     const isCanceled = searchParams.get('canceled') === 'true';
 
     useEffect(() => {
-        async function fetchCredits() {
+        setIsAndroidDevice(isAndroid());
+        async function fetchUserData() {
             const { data: { user } } = await supabase.auth.getUser();
             if (user) {
                 const { data } = await supabase
                     .from('profiles')
-                    .select('credits')
+                    .select('credits, is_pro, active_plan')
                     .eq('id', user.id)
                     .single();
                 setCredits(data?.credits ?? 0);
+                setIsPro(data?.is_pro ?? false);
+                setActivePlan(data?.active_plan ?? null);
+
+                // TRACKING: GA4 Purchase Event
+                if (isSuccess && typeof window !== 'undefined' && (window as any).gtag) {
+                    const sessionId = searchParams.get('session_id');
+                    (window as any).gtag('event', 'purchase', {
+                        transaction_id: sessionId || `trans_${Date.now()}`,
+                        value: 0, // Should ideally be passed from API or session
+                        currency: 'EUR',
+                        items: [{
+                            item_id: 'payment_success',
+                            item_name: 'Klaaro Credits/Subscription'
+                        }]
+                    });
+                }
             }
         }
-        fetchCredits();
-    }, []);
+        fetchUserData();
+    }, [isSuccess]);
 
     const handleBuy = async (packId: string) => {
         setLoading(true);
@@ -73,13 +93,27 @@ export default function CreditsPage() {
                         <Wallet className="h-8 w-8 text-blue-600" />
                     </div>
                     <h1 className="text-2xl font-bold bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent">
-                        {t('myCredits')}
+                        {t('myCredits') || "Mes Crédits"}
                     </h1>
-                    <div className="flex items-baseline gap-1">
-                        <span className="text-4xl font-bold text-slate-900">
-                            {credits !== null ? credits : '...'}
-                        </span>
-                        <span className="text-sm font-medium text-slate-500">{t('available')}</span>
+                    <div className="flex flex-col items-center gap-2">
+                        <div className="flex items-baseline gap-1">
+                            <span className="text-4xl font-bold text-slate-900">
+                                {isPro ? 'Illimités' : (credits !== null ? credits : '...')}
+                            </span>
+                            {!isPro && <span className="text-sm font-medium text-slate-500">crédits</span>}
+                        </div>
+                        {isPro && (
+                            <div className="flex flex-col items-center gap-1">
+                                <span className="bg-gradient-to-r from-amber-400 to-amber-600 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+                                    <ShieldCheck className="w-3 h-3" /> PRO
+                                </span>
+                                {activePlan && (
+                                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">
+                                        {getPack(activePlan)?.name || activePlan}
+                                    </span>
+                                )}
+                            </div>
+                        )}
                     </div>
                 </header>
             </div>
@@ -107,52 +141,94 @@ export default function CreditsPage() {
                     </div>
                 )}
 
-                <div className="grid gap-4">
-                    {CREDITS_PRICING.map((pack) => (
-                        <button
-                            key={pack.id}
-                            onClick={() => handleBuy(pack.id)}
-                            disabled={loading}
-                            className="group relative flex items-center justify-between p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl shadow-sm hover:shadow-md hover:border-blue-200 transition-all text-left w-full"
-                        >
-                            {/* Popular Badge for middle pack */}
-                            {pack.id === 'pack_50' && (
-                                <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-[10px] uppercase font-bold px-3 py-0.5 rounded-full shadow-sm">
-                                    {t('popular')}
-                                </div>
-                            )}
+                {isAndroidDevice && (
+                    <div className="p-4 bg-blue-50 border border-blue-100 rounded-2xl flex items-start gap-3">
+                        <AlertCircle className="h-5 w-5 text-blue-600 mt-0.5 shrink-0" />
+                        <p className="text-sm text-blue-800 font-medium">
+                            Gérez votre abonnement et vos crédits depuis votre espace web sur <strong className="text-blue-900">https://klaaro.be</strong>
+                        </p>
+                    </div>
+                )}
 
-                            <div className="flex items-center gap-4">
-                                <div className={`p-3 rounded-xl ${pack.id === 'pack_100' ? 'bg-indigo-50 text-indigo-600' :
-                                    pack.id === 'pack_50' ? 'bg-blue-50 text-blue-600' : 'bg-slate-100 text-slate-600'
-                                    }`}>
-                                    <Sparkles className="h-6 w-6" />
-                                </div>
-                                <div>
-                                    <h3 className="font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
-                                        {pack.name}
-                                    </h3>
-                                    <p className="text-sm text-slate-500">
-                                        +{pack.credits} {t('Nav.credits').toLowerCase()}
-                                    </p>
-                                </div>
-                            </div>
+                {/* Subscriptions Section */}
+                {!isAndroidDevice && (
+                    <section className="space-y-3">
+                        <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider px-1">Abonnements Illimités</h2>
+                        <div className="grid gap-3">
+                            {SUBSCRIPTION_PRICING.map((sub) => (
+                                <button
+                                    key={sub.id}
+                                    onClick={() => handleBuy(sub.id)}
+                                    disabled={loading || (isPro && activePlan === sub.id)}
+                                    className={`group relative flex items-center justify-between p-4 bg-white hover:bg-slate-50 border rounded-2xl shadow-sm transition-all text-left w-full
+                                        ${isPro && activePlan === sub.id ? 'border-amber-200 bg-amber-50/30' : 'border-slate-200 hover:border-blue-200'}
+                                    `}
+                                >
+                                    <div className="flex items-center gap-4">
+                                        <div className={`p-3 rounded-xl ${sub.interval === 'year' ? 'bg-amber-100 text-amber-600' : 'bg-blue-100 text-blue-600'}`}>
+                                            <Sparkles className="h-6 w-6" />
+                                        </div>
+                                        <div>
+                                            <h3 className="font-semibold text-slate-900">{sub.name}</h3>
+                                            <p className="text-sm text-slate-500">Scans illimités par IA</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-col items-end">
+                                        <span className="font-bold text-lg text-slate-900">
+                                            {(sub.price / 100).toLocaleString('fr-BE', { style: 'currency', currency: 'EUR' })}
+                                            <span className="text-[10px] text-slate-400">/{sub.interval === 'year' ? 'an' : 'mois'}</span>
+                                        </span>
+                                        {isPro && activePlan === sub.id ? (
+                                            <span className="text-[10px] font-bold text-amber-600">PLAN ACTUEL</span>
+                                        ) : (
+                                            <span className="text-xs font-medium text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">Choisir &rarr;</span>
+                                        )}
+                                    </div>
+                                </button>
+                            ))}
+                        </div>
+                    </section>
+                )}
 
-                            <div className="flex flex-col items-end">
-                                <span className="font-bold text-lg text-slate-900">
-                                    {(pack.price / 100).toLocaleString('fr-BE', { style: 'currency', currency: 'EUR' })}
-                                </span>
-                                {loading ? (
-                                    <Loader2 className="h-4 w-4 animate-spin text-slate-400" />
-                                ) : (
-                                    <span className="text-xs font-medium text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
-                                        {t('buyPack')} &rarr;
+                {/* Credits Section */}
+                <section className="space-y-3">
+                    <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider px-1">Recharge de crédits</h2>
+                    <div className="grid gap-3">
+                        {CREDITS_PRICING.map((pack) => (
+                            <button
+                                key={pack.id}
+                                onClick={() => handleBuy(pack.id)}
+                                disabled={loading || isAndroidDevice}
+                                className={`group relative flex items-center justify-between p-4 bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl shadow-sm hover:shadow-md hover:border-blue-200 transition-all text-left w-full ${isAndroidDevice ? 'opacity-50 cursor-not-allowed' : ''}`}
+                            >
+                                <div className="flex items-center gap-4">
+                                    <div className="p-3 rounded-xl bg-slate-100 text-slate-600">
+                                        <Wallet className="h-6 w-6" />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
+                                            {pack.name}
+                                        </h3>
+                                        <p className="text-sm text-slate-500">
+                                            +{pack.credits} crédits
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-col items-end">
+                                    <span className="font-bold text-lg text-slate-900">
+                                        {(pack.price / 100).toLocaleString('fr-BE', { style: 'currency', currency: 'EUR' })}
                                     </span>
-                                )}
-                            </div>
-                        </button>
-                    ))}
-                </div>
+                                    {!isAndroidDevice && (
+                                        <span className="text-xs font-medium text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            {t('buyPack') || "Acheter"} &rarr;
+                                        </span>
+                                    )}
+                                </div>
+                            </button>
+                        ))}
+                    </div>
+                </section>
 
                 <div className="pt-4 flex justify-center">
                     <button
@@ -169,7 +245,6 @@ export default function CreditsPage() {
                     <p>{t('instant')}</p>
                 </div>
             </main>
-
         </div>
     );
 }

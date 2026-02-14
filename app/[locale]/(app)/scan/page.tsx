@@ -148,7 +148,9 @@ export default function ScanPage() {
                         <div className="bg-brand-light border border-blue-100 rounded-xl p-4 flex items-start gap-3">
                             <AlertCircle className="w-5 h-5 text-brand-primary mt-0.5" />
                             <div>
-                                <p className="text-sm text-blue-800 font-medium">{t('cost')}</p>
+                                <p className="text-sm text-blue-800 font-medium">
+                                    {(userProfile as any)?.is_pro ? "Scan illimité (PRO)" : t('cost')}
+                                </p>
                             </div>
                         </div>
 

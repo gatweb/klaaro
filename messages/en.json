@@ -71,6 +71,7 @@
         "sendEmail": "Send by Email",
         "finished": "Finish",
         "downloadXml": "XML UBL",
+        "downloadPdf": "Download PDF",
         "emailModal": {
             "title": "Send invoice",
             "placeholder": "client@example.com",

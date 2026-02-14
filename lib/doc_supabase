@@ -5,7 +5,10 @@ create table public.profiles (
   company_name text,
   vat_number text, -- BE0...
   iban text,
-  credits_balance int default 3, -- On offre 3 crédits à l'inscription
+  credits int default 3, -- Actual credits used in app
+  credits_balance int default 3, -- Historical field
+  is_pro boolean default false, -- Subscription status
+  active_plan text, -- ID of the current subscription plan
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 

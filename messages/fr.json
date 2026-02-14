@@ -71,6 +71,7 @@
         "sendEmail": "Envoyer par Email",
         "finished": "Terminer",
         "downloadXml": "XML UBL",
+        "downloadPdf": "Télécharger PDF",
         "emailModal": {
             "title": "Envoyer la facture",
             "placeholder": "client@exemple.com",

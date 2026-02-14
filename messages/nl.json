@@ -71,6 +71,7 @@
         "sendEmail": "Verzenden via e-mail",
         "finished": "Voltooien",
         "downloadXml": "XML UBL",
+        "downloadPdf": "Download PDF",
         "emailModal": {
             "title": "Factuur verzenden",
             "placeholder": "klant@voorbeeld.com",
