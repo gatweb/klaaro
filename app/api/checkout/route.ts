@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
                         currency: pack.currency.toLowerCase(),
                         product_data: {
                             name: `Klaaro - ${pack.name}`,
-                            description: isSubscription ? 'Accès illimité aux scans d\'IA' : `${pack.credits} crédits de scan`,
+                            description: isSubscription ? 'Accès illimité aux scans d\'IA' : `${(pack as any).credits} crédits de scan`,
                         },
                         unit_amount: pack.price, // Amount in cents
                         ...(isSubscription ? {
