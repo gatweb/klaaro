@@ -24,8 +24,8 @@ export default async function LoginPage(props: { params: Promise<{ locale: strin
 
             <div className="w-full max-w-sm space-y-8 glass-card p-8 relative z-10">
                 <div className="text-center">
-                    <div className="w-20 h-20 bg-brand-primary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-blue-200/50 transform rotate-3 hover:rotate-6 transition-transform">
-                        <span className="text-white text-3xl font-extrabold tracking-tighter">Kl.</span>
+                    <div className="w-24 h-24 bg-white rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-blue-200/50 transform rotate-3 hover:rotate-6 transition-transform overflow-hidden p-2">
+                        <img src="/logo-klaaro.png" alt="Klaaro Logo" className="w-full h-full object-contain" />
                     </div>
                     <h2 className="text-3xl font-extrabold text-brand-dark tracking-tight">
                         {t('login')}
