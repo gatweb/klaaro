@@ -74,7 +74,9 @@ export default function ScanPage() {
                     setError(data.message);
                     return;
                 }
-                throw new Error(data.error || 'Failed to scan invoice')
+                const errorKey = `form.${data.error}`;
+                setError(t.has(errorKey as any) ? t(errorKey as any) : (data.error || t('error')));
+                return;
             }
 
             setResult(data)

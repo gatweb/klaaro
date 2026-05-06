@@ -111,7 +111,10 @@
             "errorTotal": "Le montant total est obligatoire.",
             "errorSaving": "Erreur lors de la sauvegarde",
             "pdfSuccess": "PDF téléchargé avec succès",
-            "pdfError": "Erreur lors de la génération du PDF"
+            "pdfError": "Erreur lors de la génération du PDF",
+            "too_many_requests": "Trop de requêtes. Veuillez patienter une minute.",
+            "insufficient_credits": "Crédits insuffisants. Veuillez recharger votre compte.",
+            "scan_failed": "L'analyse de la facture a échoué."
         },
         "preview": {
             "title": "Facture",

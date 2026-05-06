@@ -111,7 +111,10 @@
             "errorTotal": "Totaalbedrag is verplicht.",
             "errorSaving": "Fout bij het opslaan",
             "pdfSuccess": "PDF succesvol gedownload",
-            "pdfError": "Fout bij het genereren van de PDF"
+            "pdfError": "Fout bij het genereren van de PDF",
+            "too_many_requests": "Te veel aanvragen. Wacht een minuut.",
+            "insufficient_credits": "Onvoldoende credits. Laad uw account op.",
+            "scan_failed": "Factuurscan mislukt."
         },
         "preview": {
             "title": "Factuur",

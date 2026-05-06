@@ -5,8 +5,8 @@ create table public.profiles (
   company_name text,
   vat_number text, -- BE0...
   iban text,
-  credits int default 3, -- Actual credits used in app
-  credits_balance int default 3, -- Historical field
+  credits int default 10, -- Actual credits used in app (Launch offer: 10)
+  credits_balance int default 10, -- Historical field
   is_pro boolean default false, -- Subscription status
   active_plan text, -- ID of the current subscription plan
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
@@ -63,8 +63,8 @@ create policy "Users can insert own invoices" on public.invoices for insert with
 create function public.handle_new_user()
 returns trigger as $$
 begin
-  insert into public.profiles (id, email, credits_balance)
-  values (new.id, new.email, 3); -- 3 crédits gratuits
+  insert into public.profiles (id, email, credits_balance, credits)
+  values (new.id, new.email, 10, 10); -- 10 crédits gratuits (offre de lancement)
   return new;
 end;
 $$ language plpgsql security definer;

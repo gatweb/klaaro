@@ -111,7 +111,10 @@
             "errorTotal": "Total amount is required.",
             "errorSaving": "Error while saving",
             "pdfSuccess": "PDF downloaded successfully",
-            "pdfError": "Error during PDF generation"
+            "pdfError": "Error during PDF generation",
+            "too_many_requests": "Too many requests. Please wait a minute.",
+            "insufficient_credits": "Insufficient credits. Please recharge your account.",
+            "scan_failed": "Invoice scan failed."
         },
         "preview": {
             "title": "Invoice",

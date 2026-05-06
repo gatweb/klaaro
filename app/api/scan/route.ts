@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
 
     if (userLimit.count >= MAX_REQUESTS) {
         return NextResponse.json({
-            error: 'Trop de requêtes. Veuillez patienter une minute.'
+            error: 'too_many_requests'
         }, { status: 429 });
     }
 
@@ -58,14 +58,14 @@ export async function POST(request: NextRequest) {
         if ((count || 0) >= 9) {
             return NextResponse.json({
                 error: 'limit_reached',
-                message: 'Vous avez atteint votre limite. Rendez-vous sur https://klaroo.be pour passer en illimité.'
+                message: 'Vous avez atteint votre limite. Rendez-vous sur https://klaaro.be pour passer en illimité.'
             }, { status: 403 });
         }
     }
 
     if (!isPro && currentCredits < 1) {
         return NextResponse.json({
-            error: 'Crédits insuffisants. Veuillez recharger votre compte.'
+            error: 'insufficient_credits'
         }, { status: 402 });
     }
 
@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
 
         const isProd = process.env.NODE_ENV === 'production';
         return NextResponse.json({
-            error: 'Failed to process invoice',
+            error: 'scan_failed',
             // S5: Only expose details in non-production environments
             details: isProd ? 'Internal server error' : (error?.message || String(error))
         }, { status: 500 });
