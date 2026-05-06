@@ -108,7 +108,10 @@
             "save": "Valider & Enregistrer",
             "saving": "Enregistrement...",
             "cancel": "Annuler",
-            "errorTotal": "Le montant total est obligatoire."
+            "errorTotal": "Le montant total est obligatoire.",
+            "errorSaving": "Erreur lors de la sauvegarde",
+            "pdfSuccess": "PDF téléchargé avec succès",
+            "pdfError": "Erreur lors de la génération du PDF"
         },
         "preview": {
             "title": "Facture",
@@ -137,7 +140,9 @@
         "saving": "Enregistrement...",
         "success": "Profil mis à jour avec succès !",
         "vatError": "Numéro de TVA invalide. Format attendu: BE0XXXXXXXXX avec somme de contrôle valide.",
-        "peppolId": "Identifiant Peppol (KBO)"
+        "peppolId": "Identifiant Peppol (KBO)",
+        "vatFormat": "Format: BE0XXXXXXXXX (10 chiffres)",
+        "peppolDesc": "Utilisé pour l'EndpointID Peppol (scheme 0208)"
     },
     "Nav": {
         "dashboard": "Dashboard",

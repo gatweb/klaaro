@@ -108,7 +108,10 @@
             "save": "Bevestigen & Opslaan",
             "saving": "Opslaan...",
             "cancel": "Annuleren",
-            "errorTotal": "Totaalbedrag is verplicht."
+            "errorTotal": "Totaalbedrag is verplicht.",
+            "errorSaving": "Fout bij het opslaan",
+            "pdfSuccess": "PDF succesvol gedownload",
+            "pdfError": "Fout bij het genereren van de PDF"
         },
         "preview": {
             "title": "Factuur",
@@ -137,7 +140,9 @@
         "saving": "Opslaan...",
         "success": "Profiel succesvol bijgewerkt!",
         "vatError": "Ongeldig BTW-nummer. Verwacht formaat: BE0XXXXXXXXX met geldige controle.",
-        "peppolId": "Peppol ID (KBO)"
+        "peppolId": "Peppol ID (KBO)",
+        "vatFormat": "Formaat: BE0XXXXXXXXX (10 cijfers)",
+        "peppolDesc": "Gebruikt voor Peppol EndpointID (schema 0208)"
     },
     "Nav": {
         "dashboard": "Dashboard",

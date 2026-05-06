@@ -94,7 +94,7 @@ export default function ProfilePage() {
                                 placeholder="BE0123456789"
                                 className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
                             />
-                            <p className="text-[10px] text-slate-400">Format: BE0XXXXXXXXX (10 chiffres)</p>
+                            <p className="text-[10px] text-slate-400">{t('vatFormat')}</p>
                         </div>
 
                         <div className="space-y-2">
@@ -123,7 +123,7 @@ export default function ProfilePage() {
                                 placeholder="0123.456.789"
                                 className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
                             />
-                            <p className="text-[10px] text-slate-400">Utilisé pour l'EndpointID Peppol (scheme 0208)</p>
+                            <p className="text-[10px] text-slate-400">{t('peppolDesc')}</p>
                         </div>
                     </div>
 

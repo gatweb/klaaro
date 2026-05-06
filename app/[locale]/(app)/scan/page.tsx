@@ -81,7 +81,7 @@ export default function ScanPage() {
             setFormData({ ...data, items: data.items || [] })
             setStep('edit')
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Une erreur est survenue')
+            setError(err instanceof Error ? err.message : t('error'))
         } finally {
             setIsScanning(false)
         }
@@ -96,7 +96,7 @@ export default function ScanPage() {
                 setStep('preview')
             }
         } catch (err: any) {
-            setError(err.message || "Erreur lors de la sauvegarde")
+            setError(err.message || t('form.errorSaving'))
         }
     }
 
@@ -123,9 +123,9 @@ export default function ScanPage() {
     const handleDownloadPDF = async () => {
         try {
             await exportToPDF('invoice-capture', `invoice-${formData?.invoice_number || 'export'}.pdf`)
-            toast.success('PDF téléchargé avec succès')
+            toast.success(t('pdfSuccess'))
         } catch (e) {
-            toast.error('Erreur lors de la génération du PDF')
+            toast.error(t('pdfError'))
         }
     }
 
@@ -223,7 +223,7 @@ export default function ScanPage() {
                                 className="col-span-2 bg-white border border-slate-200 text-slate-700 p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
                             >
                                 <Download className="w-5 h-5" />
-                                {t('downloadPdf') || 'Télécharger PDF'}
+                                {t('downloadPdf')}
                             </button>
                         </div>
                     </div>

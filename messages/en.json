@@ -108,7 +108,10 @@
             "save": "Validate & Save",
             "saving": "Saving...",
             "cancel": "Cancel",
-            "errorTotal": "Total amount is required."
+            "errorTotal": "Total amount is required.",
+            "errorSaving": "Error while saving",
+            "pdfSuccess": "PDF downloaded successfully",
+            "pdfError": "Error during PDF generation"
         },
         "preview": {
             "title": "Invoice",
@@ -137,7 +140,9 @@
         "saving": "Saving...",
         "success": "Profile updated successfully!",
         "vatError": "Invalid VAT number. Expected format: BE0XXXXXXXXX with valid checksum.",
-        "peppolId": "Peppol ID (KBO)"
+        "peppolId": "Peppol ID (KBO)",
+        "vatFormat": "Format: BE0XXXXXXXXX (10 digits)",
+        "peppolDesc": "Used for Peppol EndpointID (scheme 0208)"
     },
     "Nav": {
         "dashboard": "Dashboard",
