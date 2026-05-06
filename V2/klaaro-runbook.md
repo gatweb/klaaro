@@ -655,6 +655,7 @@ journalctl -u cloudflared -f      # logs en live
 - [ ] Update code Klaaro avec api.klaaro.be (étape E.3)
 - [ ] Compte Storecove sandbox → intégration envoi Peppol
 - [ ] Refaire les visuels landing (vrais screenshots, pas Imagen avec texte cassé)
+- ✅ Ajouter Mentions Légales / CGU / Privacy (Standard Belge)
 - [ ] Supprimer faux témoignages "Marc/Sophie/Dr Lemaire" du Play Store
 - [ ] Brevo SMTP pour les emails d'auth
 - [ ] 5 posts LinkedIn éducation Peppol (sans pitch produit)

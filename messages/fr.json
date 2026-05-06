@@ -4,7 +4,8 @@
             "title": "Simplifiez votre comptabilité avec Klaaro.",
             "subtitle": "Moins de paperasse, plus de temps pour votre business. Scanner, extraire et gérer vos factures n'a jamais été aussi simple.",
             "cta_start": "Commencer maintenant",
-            "cta_demo": "Voir la démo"
+            "cta_demo": "Voir la démo",
+            "trust_signal": "Utilisé par des entrepreneurs en Belgique"
         },
         "features": {
             "scan": {
@@ -160,5 +161,20 @@
         "pdf": "Télécharger PDF",
         "successPdf": "PDF téléchargé avec succès",
         "errorPdf": "Erreur lors du téléchargement du PDF"
+    },
+    "Legal": {
+        "terms": {
+            "title": "Conditions Générales d'Utilisation",
+            "content": "Ces conditions générales d'utilisation régissent l'accès et l'utilisation de Klaaro. En utilisant notre service, vous acceptez ces conditions dans leur intégralité. Klaaro est un service de gestion de facturation destiné aux professionnels. Nous nous réservons le droit de modifier ces conditions à tout moment."
+        },
+        "privacy": {
+            "title": "Politique de Confidentialité",
+            "content": "Votre vie privée est importante pour nous. Klaaro collecte les données nécessaires à la gestion de vos factures. Vos données sont stockées de manière sécurisée et ne sont jamais vendues à des tiers. Conformément au RGPD, vous disposez d'un droit d'accès et de rectification de vos données."
+        },
+        "footer": {
+            "terms": "CGU",
+            "privacy": "Confidentialité",
+            "all_rights_reserved": "Tous droits réservés."
+        }
     }
 }

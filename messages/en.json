@@ -4,7 +4,8 @@
             "title": "Simplify your accounting with Klaaro.",
             "subtitle": "Less paperwork, more time for your business. Scanning, extracting and managing your invoices has never been easier.",
             "cta_start": "Get started now",
-            "cta_demo": "Watch demo"
+            "cta_demo": "Watch demo",
+            "trust_signal": "Used by entrepreneurs in Belgium"
         },
         "features": {
             "scan": {
@@ -160,5 +161,20 @@
         "pdf": "Download PDF",
         "successPdf": "PDF downloaded successfully",
         "errorPdf": "Error while downloading PDF"
+    },
+    "Legal": {
+        "terms": {
+            "title": "Terms of Service",
+            "content": "These terms of service govern your access to and use of Klaaro. By using our service, you agree to these terms in full. Klaaro is a billing management service for professionals. We reserve the right to modify these terms at any time."
+        },
+        "privacy": {
+            "title": "Privacy Policy",
+            "content": "Your privacy is important to us. Klaaro collects the data necessary to manage your invoices. Your data is stored securely and is never sold to third parties. In accordance with GDPR, you have the right to access and correct your data."
+        },
+        "footer": {
+            "terms": "Terms",
+            "privacy": "Privacy",
+            "all_rights_reserved": "All rights reserved."
+        }
     }
 }

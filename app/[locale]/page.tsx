@@ -29,6 +29,11 @@ export default function LandingPage() {
                     <p className="text-xl sm:text-2xl text-slate-600 leading-relaxed max-w-xl mx-auto font-medium">
                         {t('hero.subtitle')}
                     </p>
+                    {t.has('hero.trust_signal') && (
+                        <p className="text-sm font-bold text-blue-600/80 uppercase tracking-widest pt-2">
+                            {t('hero.trust_signal')}
+                        </p>
+                    )}
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 w-full max-w-xs sm:max-w-md justify-center pt-4">
@@ -81,6 +86,23 @@ export default function LandingPage() {
                     </div>
                 </div>
             </section>
+
+            {/* Footer */}
+            <footer className="px-6 py-12 border-t border-slate-200 bg-white/30 backdrop-blur-sm relative z-10">
+                <div className="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-slate-500 font-medium">
+                    <div>
+                        © {new Date().getFullYear()} Klaaro. {useTranslations('Legal.footer')('all_rights_reserved')}
+                    </div>
+                    <div className="flex gap-8">
+                        <Link href="/legal/terms" className="hover:text-blue-600 transition-colors">
+                            {useTranslations('Legal.footer')('terms')}
+                        </Link>
+                        <Link href="/legal/privacy" className="hover:text-blue-600 transition-colors">
+                            {useTranslations('Legal.footer')('privacy')}
+                        </Link>
+                    </div>
+                </div>
+            </footer>
         </div>
     );
 }

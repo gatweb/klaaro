@@ -4,7 +4,8 @@
             "title": "Vereenvoudig uw boekhouding met Klaaro.",
             "subtitle": "Minder papierwerk, meer tijd voor uw bedrijf. Facturen scannen, extraheren en beheren was nog nooit zo eenvoudig.",
             "cta_start": "Nu beginnen",
-            "cta_demo": "Bekijk demo"
+            "cta_demo": "Bekijk demo",
+            "trust_signal": "Gebruikt door ondernemers in België"
         },
         "features": {
             "scan": {
@@ -160,5 +161,20 @@
         "pdf": "Download PDF",
         "successPdf": "PDF succesvol gedownload",
         "errorPdf": "Fout bij het downloaden van de PDF"
+    },
+    "Legal": {
+        "terms": {
+            "title": "Algemene Voorwaarden",
+            "content": "Deze algemene voorwaarden zijn van toepassing op uw toegang tot en gebruik van Klaaro. Door onze service te gebruiken, gaat u volledig akkoord met deze voorwaarden. Klaaro is een facturatiebeheerdienst voor professionals. Wij behouden ons het recht voor om deze voorwaarden op elk moment te wijzigen."
+        },
+        "privacy": {
+            "title": "Privacybeleid",
+            "content": "Uw privacy is belangrijk voor ons. Klaaro verzamelt de gegevens die nodig zijn om uw facturen te beheren. Uw gegevens worden veilig opgeslagen en nooit aan derden verkocht. In overeenstemming met de AVG heeft u het recht op toegang tot en rectificatie van uw gegevens."
+        },
+        "footer": {
+            "terms": "Voorwaarden",
+            "privacy": "Privacy",
+            "all_rights_reserved": "Alle rechten voorbehouden."
+        }
     }
 }
