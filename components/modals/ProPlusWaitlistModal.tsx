@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { X, Loader2, Sparkles, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { clsx } from 'clsx';
 
 interface ProPlusWaitlistModalProps {
     isOpen: boolean;
