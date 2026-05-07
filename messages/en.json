@@ -1,4 +1,8 @@
 {
+    "Common": {
+        "back": "Back",
+        "loading": "Loading..."
+    },
     "Landing": {
         "hero": {
             "title": "Simplify your accounting with Klaaro.",

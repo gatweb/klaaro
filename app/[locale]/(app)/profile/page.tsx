@@ -14,6 +14,8 @@ export default function ProfilePage() {
     const [success, setSuccess] = useState(false);
     const router = useRouter();
     const t = useTranslations('Profile');
+    const tLegal = useTranslations('Legal');
+    const tCommon = useTranslations('Common');
 
     useEffect(() => {
         async function load() {
@@ -148,6 +150,29 @@ export default function ProfilePage() {
                         {saving ? t('saving') : t('save')}
                     </button>
                 </form>
+
+                {/* Legal Section */}
+                <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                    <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider px-1">
+                        {tLegal('footer.terms').split(' ')[0]} & {tLegal('footer.privacy').split(' ')[0]}
+                    </h3>
+                    <div className="grid grid-cols-1 gap-2">
+                        <Link 
+                            href="/legal/terms" 
+                            className="flex items-center justify-between p-4 rounded-xl border border-slate-50 hover:bg-slate-50 transition-colors group"
+                        >
+                            <span className="font-medium text-slate-700">{tLegal('terms.title')}</span>
+                            <ChevronLeft className="h-5 w-5 text-slate-400 rotate-180 group-hover:text-blue-500 transition-colors" />
+                        </Link>
+                        <Link 
+                            href="/legal/privacy" 
+                            className="flex items-center justify-between p-4 rounded-xl border border-slate-50 hover:bg-slate-50 transition-colors group"
+                        >
+                            <span className="font-medium text-slate-700">{tLegal('privacy.title')}</span>
+                            <ChevronLeft className="h-5 w-5 text-slate-400 rotate-180 group-hover:text-blue-500 transition-colors" />
+                        </Link>
+                    </div>
+                </div>
             </div>
         </main>
     );
