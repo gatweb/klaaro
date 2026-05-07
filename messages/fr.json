@@ -43,12 +43,34 @@
             },
             "noAp": "Pas encore d'Access Point ?",
             "recommendation": "On vous recommande Billit (5€/mois) ou e-invoice.be (paiement à la facture) pour démarrer."
+        },
+        "waitlist": {
+            "title": "🚀 Klaaro Pro+ — Envoi automatique Peppol",
+            "desc": "On travaille sur l'envoi Peppol direct depuis Klaaro, sans passer par un autre outil. Inscrivez-vous à la liste d'attente : on vous prévient dès que c'est prêt et vous bénéficierez d'un tarif de lancement préférentiel.",
+            "email": "Votre adresse email",
+            "invoiceCount": "Combien de factures envoyez-vous par mois ?",
+            "counts": {
+                "less_10": "Moins de 10",
+                "10_50": "10 à 50",
+                "50_200": "50 à 200",
+                "more_200": "Plus de 200"
+            },
+            "priceLimit": "Quel tarif maximum seriez-vous prêt à payer pour l'envoi automatique inclus ?",
+            "prices": {
+                "price_14_99": "Jusqu'à 14,99€/mois",
+                "price_19_99": "Jusqu'à 19,99€/mois",
+                "price_29_99": "Jusqu'à 29,99€/mois",
+                "no_limit": "Pas de limite"
+            },
+            "cta": "Rejoindre la liste d'attente",
+            "success": "Vous êtes sur la liste !",
+            "successDesc": "Vous serez parmi les premiers informés du lancement de Klaaro Pro+. On vous offrira aussi un tarif préférentiel de lancement. À bientôt 👋"
         }
     },
     "Landing": {
         "hero": {
-            "title": "Simplifiez votre comptabilité avec Klaaro.",
-            "subtitle": "Moins de paperasse, plus de temps pour votre business. Scanner, extraire et gérer vos factures n'a jamais été aussi simple.",
+            "title": "Vos factures Peppol en 1 photo.",
+            "subtitle": "Scanner, générer le fichier UBL conforme et envoyez via votre logiciel préféré (Billit, Accountable, Odoo...).",
             "cta_start": "Commencer maintenant",
             "cta_demo": "Voir la démo",
             "trust_signal": "Utilisé par des entrepreneurs en Belgique"
@@ -105,6 +127,51 @@
         },
         "supplierUnknown": "Inconnu",
         "statusOK": "OK"
+    },
+    "Pricing": {
+        "title": "Un plan pour chaque étape",
+        "subtitle": "Commencez gratuitement, passez au Pro quand vous êtes prêt.",
+        "plans": {
+            "free": {
+                "name": "Free",
+                "price": "0€",
+                "period": "/mois",
+                "features": [
+                    "3 factures / mois",
+                    "Scan IA intelligent",
+                    "Génération UBL Peppol",
+                    "Téléchargement illimité"
+                ],
+                "cta": "Démarrer gratuitement"
+            },
+            "pro": {
+                "name": "Pro",
+                "price": "9,99€",
+                "period": "/mois",
+                "features": [
+                    "Scans illimités",
+                    "Scan IA haute priorité",
+                    "Génération UBL Peppol",
+                    "Archivage sécurisé (5 ans)",
+                    "Support prioritaire"
+                ],
+                "cta": "Passer au Pro",
+                "popular": "Populaire"
+            },
+            "proPlus": {
+                "name": "Pro+ (Bientôt)",
+                "price": "14,99€",
+                "period": "/mois",
+                "features": [
+                    "Tout le plan Pro",
+                    "Envoi automatique Peppol",
+                    "Zéro logiciel tiers requis",
+                    "Statuts de réception en direct"
+                ],
+                "cta": "S'inscrire à la liste d'attente",
+                "comingSoon": "Bientôt disponible"
+            }
+        }
     },
     "Scan": {
         "title": "Scanner",

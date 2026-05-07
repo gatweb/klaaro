@@ -67,3 +67,34 @@ export async function updateInvoice(id: string, data: InvoiceData) {
     revalidatePath(`/invoices/${id}`)
     return { success: true }
 }
+
+export async function updateUBLStatus(id: string, status: 'draft' | 'ubl_generated' | 'downloaded' | 'archived') {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+
+    if (!user) throw new Error('Unauthorized')
+
+    const updateData: any = { ubl_status: status }
+    if (status === 'downloaded') {
+        updateData.ubl_downloaded_at = new Date().toISOString()
+    }
+
+    const { error } = await supabase
+        .from('invoices')
+        .update(updateData)
+        .eq('id', id)
+        .eq('user_id', user.id)
+
+    if (error) throw error
+
+    // Log the event
+    await supabase.from('peppol_logs').insert({
+        invoice_id: id,
+        user_id: user.id,
+        event_type: status === 'downloaded' ? 'download' : 'status_update',
+        payload: { status }
+    })
+
+    revalidatePath(`/invoices/${id}`)
+    return { success: true }
+}

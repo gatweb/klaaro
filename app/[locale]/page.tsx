@@ -4,9 +4,13 @@ import { Link } from '@/i18n/routing';
 import { ArrowRight, CheckCircle2, Scan, FolderHeart, Share } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import LanguageSwitcher from '@/components/language-switcher';
+import { clsx } from 'clsx';
+import { useState } from 'react';
+import { ProPlusWaitlistModal } from '@/components/modals/ProPlusWaitlistModal';
 
 export default function LandingPage() {
     const t = useTranslations('Landing');
+    const [showWaitlist, setShowWaitlist] = useState(false);
 
     return (
         <div className="flex flex-col min-h-screen bg-slate-50 relative overflow-hidden">
@@ -126,6 +130,85 @@ export default function LandingPage() {
                     </div>
                 </div>
             </section>
+
+            {/* Pricing Section */}
+            <section id="pricing" className="px-6 py-24 bg-slate-50 relative">
+                <div className="max-w-7xl mx-auto">
+                    <div className="text-center mb-16 space-y-4">
+                        <h2 className="text-3xl lg:text-5xl font-black text-slate-900">{useTranslations('Pricing')('title')}</h2>
+                        <p className="text-slate-500 text-lg max-w-2xl mx-auto">{useTranslations('Pricing')('subtitle')}</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-8">
+                        {['free', 'pro', 'proPlus'].map((planKey) => {
+                            const features = useTranslations('Pricing').raw(`plans.${planKey}.features`) as string[];
+                            const isPro = planKey === 'pro';
+                            const isProPlus = planKey === 'proPlus';
+
+                            return (
+                                <div 
+                                    key={planKey}
+                                    className={clsx(
+                                        "relative p-8 rounded-[2.5rem] border flex flex-col h-full transition-all duration-300",
+                                        isPro 
+                                            ? "bg-white border-blue-200 shadow-xl shadow-blue-500/10 scale-105 z-10" 
+                                            : "bg-white/50 border-slate-200"
+                                    )}
+                                >
+                                    {isPro && (
+                                        <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">
+                                            {useTranslations('Pricing')('plans.pro.popular')}
+                                        </div>
+                                    )}
+
+                                    <div className="mb-8">
+                                        <h3 className="text-xl font-bold text-slate-900 mb-2">{useTranslations('Pricing')(`plans.${planKey}.name`)}</h3>
+                                        <div className="flex items-baseline gap-1">
+                                            <span className="text-4xl font-black text-slate-900">{useTranslations('Pricing')(`plans.${planKey}.price`)}</span>
+                                            <span className="text-slate-500 font-medium">{useTranslations('Pricing')(`plans.${planKey}.period`)}</span>
+                                        </div>
+                                    </div>
+
+                                    <ul className="space-y-4 mb-8 flex-1">
+                                        {features.map((feature, idx) => (
+                                            <li key={idx} className="flex items-start gap-3 text-slate-600 text-sm">
+                                                <CheckCircle2 className="w-5 h-5 text-blue-500 shrink-0" />
+                                                {feature}
+                                            </li>
+                                        ))}
+                                    </ul>
+
+                                    {isProPlus ? (
+                                        <button
+                                            onClick={() => setShowWaitlist(true)}
+                                            className="w-full py-4 rounded-xl font-bold text-center transition-all bg-slate-900 text-white hover:bg-slate-800 shadow-lg"
+                                        >
+                                            {useTranslations('Pricing')(`plans.${planKey}.cta`)}
+                                        </button>
+                                    ) : (
+                                        <Link
+                                            href="/login"
+                                            className={clsx(
+                                                "w-full py-4 rounded-xl font-bold text-center transition-all",
+                                                isPro 
+                                                    ? "bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/20" 
+                                                    : "bg-slate-900 text-white hover:bg-slate-800"
+                                            )}
+                                        >
+                                            {useTranslations('Pricing')(`plans.${planKey}.cta`)}
+                                        </Link>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            </section>
+
+            <ProPlusWaitlistModal 
+                isOpen={showWaitlist} 
+                onClose={() => setShowWaitlist(false)} 
+            />
 
             {/* Footer */}
             <footer className="px-6 py-20 bg-slate-900 border-t border-white/5 relative z-10">

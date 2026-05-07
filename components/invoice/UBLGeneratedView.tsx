@@ -6,6 +6,10 @@ import { FileCode, Download, Copy, Check, ExternalLink, HelpCircle, Building2, R
 import { toast } from 'sonner';
 import { clsx } from 'clsx';
 
+import { PEPPOL_PROVIDERS } from '@/config/peppol-providers';
+import { APCard } from './APCard';
+import { updateUBLStatus } from '@/app/actions/invoices';
+
 interface UBLGeneratedViewProps {
     invoice: any;
 }
@@ -14,13 +18,21 @@ export function UBLGeneratedView({ invoice }: UBLGeneratedViewProps) {
     const t = useTranslations('Peppol');
     const [copied, setCopied] = useState(false);
 
-    const handleDownload = () => {
+    const handleDownload = async () => {
         const blob = new Blob([invoice.ubl_xml], { type: 'text/xml' });
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
         a.download = `invoice-${invoice.extracted_data?.invoice_number || 'export'}.xml`;
         a.click();
+        
+        // Update status to 'downloaded' in DB
+        try {
+            await updateUBLStatus(invoice.id, 'downloaded');
+        } catch (e) {
+            console.error('Failed to update status:', e);
+        }
+        
         toast.success(t('generator.download'));
     };
 
@@ -30,12 +42,6 @@ export function UBLGeneratedView({ invoice }: UBLGeneratedViewProps) {
         toast.success(t('generator.copied'));
         setTimeout(() => setCopied(false), 2000);
     };
-
-    const partners = [
-        { id: 'billit', url: 'https://www.billit.eu/fr-be/', color: 'text-blue-600', bg: 'bg-blue-50' },
-        { id: 'accountable', url: 'https://www.accountable.eu/fr/', color: 'text-purple-600', bg: 'bg-purple-50' },
-        { id: 'odoo', url: 'https://www.odoo.com/', color: 'text-teal-600', bg: 'bg-teal-50' }
-    ];
 
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -80,29 +86,9 @@ export function UBLGeneratedView({ invoice }: UBLGeneratedViewProps) {
                 </div>
                 <p className="text-sm text-slate-500 px-1">{t('guide.subtitle')}</p>
 
-                <div className="grid grid-cols-1 gap-3">
-                    {partners.map((p) => (
-                        <a 
-                            key={p.id}
-                            href={p.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-4 p-4 bg-white border border-slate-100 rounded-2xl hover:border-blue-200 hover:shadow-md transition-all group"
-                        >
-                            <div className={clsx("p-3 rounded-xl", p.bg)}>
-                                <Rocket className={clsx("w-6 h-6", p.color)} />
-                            </div>
-                            <div className="flex-1">
-                                <h4 className="font-bold text-slate-900 flex items-center gap-2">
-                                    {t(`guide.partners.${p.id}.name`)}
-                                    <ExternalLink className="w-3 h-3 text-slate-300 group-hover:text-blue-500 transition-colors" />
-                                </h4>
-                                <p className="text-xs text-slate-500">{t(`guide.partners.${p.id}.desc`)}</p>
-                                <p className="text-[10px] text-blue-600 font-medium mt-1 uppercase tracking-wider">
-                                    {t(`guide.partners.${p.id}.step`)}
-                                </p>
-                            </div>
-                        </a>
+                <div className="grid grid-cols-1 gap-6">
+                    {PEPPOL_PROVIDERS.map((provider) => (
+                        <APCard key={provider.id} provider={provider} />
                     ))}
                 </div>
 
