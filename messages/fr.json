@@ -3,6 +3,28 @@
         "back": "Retour",
         "loading": "Chargement..."
     },
+    "Peppol": {
+        "status": {
+            "sent": "Envoyé",
+            "delivered": "Reçu",
+            "failed": "Échec",
+            "rejected": "Refusé"
+        },
+        "button": {
+            "send": "Envoyer via Peppol",
+            "sending": "Envoi en cours...",
+            "success": "Facture envoyée avec succès via Peppol !",
+            "error": "Erreur lors de l'envoi Peppol",
+            "alreadySent": "Déjà envoyé via Peppol"
+        },
+        "history": {
+            "title": "Historique Peppol",
+            "empty": "Aucun envoi Peppol pour le moment.",
+            "invoice": "Facture",
+            "date": "Date d'envoi",
+            "status": "Statut"
+        }
+    },
     "Landing": {
         "hero": {
             "title": "Simplifiez votre comptabilité avec Klaaro.",

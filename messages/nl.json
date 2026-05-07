@@ -3,6 +3,28 @@
         "back": "Terug",
         "loading": "Laden..."
     },
+    "Peppol": {
+        "status": {
+            "sent": "Verzonden",
+            "delivered": "Ontvangen",
+            "failed": "Mislukt",
+            "rejected": "Geweigerd"
+        },
+        "button": {
+            "send": "Verzenden via Peppol",
+            "sending": "Verzenden...",
+            "success": "Factuur succesvol verzonden via Peppol!",
+            "error": "Fout bij Peppol-verzending",
+            "alreadySent": "Al verzonden via Peppol"
+        },
+        "history": {
+            "title": "Peppol Geschiedenis",
+            "empty": "Nog geen Peppol-verzendingen.",
+            "invoice": "Factuur",
+            "date": "Verzenddatum",
+            "status": "Status"
+        }
+    },
     "Landing": {
         "hero": {
             "title": "Vereenvoudig uw boekhouding met Klaaro.",

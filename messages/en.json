@@ -3,6 +3,28 @@
         "back": "Back",
         "loading": "Loading..."
     },
+    "Peppol": {
+        "status": {
+            "sent": "Sent",
+            "delivered": "Delivered",
+            "failed": "Failed",
+            "rejected": "Rejected"
+        },
+        "button": {
+            "send": "Send via Peppol",
+            "sending": "Sending...",
+            "success": "Invoice sent successfully via Peppol!",
+            "error": "Error during Peppol submission",
+            "alreadySent": "Already sent via Peppol"
+        },
+        "history": {
+            "title": "Peppol History",
+            "empty": "No Peppol submissions yet.",
+            "invoice": "Invoice",
+            "date": "Submission Date",
+            "status": "Status"
+        }
+    },
     "Landing": {
         "hero": {
             "title": "Simplify your accounting with Klaaro.",

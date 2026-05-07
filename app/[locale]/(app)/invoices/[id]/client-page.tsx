@@ -12,7 +12,8 @@ import { exportToPDF } from '@/utils/pdf-export'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
-import { submitToPeppol } from '@/lib/peppol'
+import { PeppolSendButton } from '@/components/invoice/PeppolSendButton'
+import { PeppolStatusBadge } from '@/components/invoice/PeppolStatusBadge'
 
 interface InvoiceDetailClientProps {
     invoice: any
@@ -70,26 +71,6 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
         // Handled by EmailModal
     }
 
-    const handleSendPeppol = async () => {
-        if (!invoice.ubl_xml) {
-            toast.error(t('errorXml'))
-            return
-        }
-
-        setIsSubmittingPeppol(true)
-        try {
-            const response = await submitToPeppol(invoice.ubl_xml, userProfile?.peppol_id || userProfile?.vat_number || '')
-            if (response.success) {
-                toast.success(t('successPeppol') + ` (ID: ${response.transmissionId})`)
-            } else {
-                toast.error(t('errorPeppol') + `: ${response.error}`)
-            }
-        } catch (e) {
-            toast.error(t('errorPeppol'))
-        } finally {
-            setIsSubmittingPeppol(false)
-        }
-    }
 
     return (
         <div className="min-h-screen bg-slate-50 relative overflow-hidden pb-24">
@@ -106,9 +87,12 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
                         {isEditing ? t('editTitle') : `${t('invoiceLabel')} #${invoiceData.invoice_number || '...'}`}
                     </h1>
                     {!isEditing && (
-                        <button onClick={() => setIsEditing(true)} className="p-2 hover:bg-slate-100 rounded-full transition-colors bg-white/50 backdrop-blur-md text-blue-600">
-                            <Edit2 className="w-5 h-5" />
-                        </button>
+                        <div className="flex items-center gap-2">
+                            <PeppolStatusBadge status={invoice.peppol_status} />
+                            <button onClick={() => setIsEditing(true)} className="p-2 hover:bg-slate-100 rounded-full transition-colors bg-white/50 backdrop-blur-md text-blue-600">
+                                <Edit2 className="w-5 h-5" />
+                            </button>
+                        </div>
                     )}
                 </header>
 
@@ -144,14 +128,10 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
                                 <Download className="w-5 h-5" />
                                 {t('pdf')}
                             </button>
-                            <button
-                                onClick={handleSendPeppol}
-                                disabled={isSubmittingPeppol}
-                                className="bg-blue-600 text-white p-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-blue-700 transition-colors disabled:opacity-50"
-                            >
-                                {isSubmittingPeppol ? <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" /> : <Send className="w-5 h-5" />}
-                                {t('sendPeppol')}
-                            </button>
+                            <PeppolSendButton 
+                                invoiceId={invoice.id} 
+                                status={invoice.peppol_status}
+                            />
                         </div>
                     </div>
                 )}

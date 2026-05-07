@@ -2,7 +2,7 @@
 
 **Auteur** : Gat
 **Dernière mise à jour** : 5 mai 2026
-**Statut** : Cluster Proxmox + Supabase auto-hébergé opérationnels — Cloudflare Tunnel à venir
+**Statut** : Cluster Proxmox + Supabase auto-hébergé + Cloudflare Tunnel opérationnels ✅
 
 ---
 
@@ -30,7 +30,7 @@
                                   ▼
                           ┌─────────────────┐
                           │   Cloudflare    │  ← DNS klaaro.be (Free plan)
-                          │   (proxy ON)    │  ← Cloudflare Tunnel (à venir)
+                          │   (proxy ON)    │  ← Cloudflare Tunnel (OK)
                           └────────┬────────┘
                                    │
                        (tunnel chiffré sortant)
@@ -93,13 +93,13 @@
 | Home Assistant | 192.168.0.x (VM 100) | — | Domotique |
 | Ollama | 192.168.0.x (VM 102) | — | LLMs locaux (éteint) |
 | **Supabase** | **192.168.0.110 (VM 110)** | `supabase` | **Backend Klaaro** |
-| Cloudflared (à venir) | 192.168.0.111 (LXC 111) | `cloudflared` | Tunnel CF |
+| Cloudflared | 192.168.0.111 (LXC 111) | `cloudflared` | Tunnel CF (OK) |
 
 ### Domaines
 
 | Domaine | Cible | Statut |
 |---|---|---|
-| `klaaro.be` | Hostinger (landing actuelle) | ✅ Cloudflare DNS actif |
+| `klaaro.be` | Hostinger (SaaS complet) | ✅ Déployé via GitHub main |
 | `api.klaaro.be` | VM Supabase via tunnel CF | ⏳ À configurer |
 | `app.klaaro.be` | App Klaaro (à venir) | ⏳ À configurer |
 
@@ -111,7 +111,7 @@
 | Cloudflare | gat@... | Free | 0€ |
 | Hetzner Storage Box BX11 | à créer | 1 To | 3,81€/mois |
 | Storecove (Peppol API) | à créer | Pay-per-use | ~0,06€/facture |
-| Brevo (SMTP) | à créer | Free 300/jour | 0€ |
+| Resend (SMTP) | gat@... | Starter | config active |
 | OpenRouter | existant | Pay-per-use | variable |
 
 ---
@@ -370,9 +370,9 @@ ADDITIONAL_REDIRECT_URLS=https://klaaro.be/auth/callback,https://app.klaaro.be/a
 STUDIO_DEFAULT_ORGANIZATION=Klaaro
 STUDIO_DEFAULT_PROJECT=Klaaro
 
-# SMTP via Brevo (à configurer plus tard)
+# SMTP via Resend (Configuré)
 SMTP_ADMIN_EMAIL=admin@klaaro.be
-SMTP_HOST=smtp-relay.brevo.com
+SMTP_HOST=smtp.resend.com
 SMTP_PORT=587
 SMTP_USER=temp
 SMTP_PASS=temp
@@ -657,7 +657,7 @@ journalctl -u cloudflared -f      # logs en live
 - [ ] Refaire les visuels landing (vrais screenshots, pas Imagen avec texte cassé)
 - ✅ Ajouter Mentions Légales / CGU / Privacy (Standard Belge)
 - [ ] Supprimer faux témoignages "Marc/Sophie/Dr Lemaire" du Play Store
-- [ ] Brevo SMTP pour les emails d'auth
+- [ ] Maintenance Resend (monitoring bounce rate)
 - [ ] 5 posts LinkedIn éducation Peppol (sans pitch produit)
 - [ ] 3 groupes FB indés belges + r/belgium
 - [ ] DM 20 comptables LinkedIn pour partenariat
