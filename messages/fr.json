@@ -10,6 +10,13 @@
             "downloaded": "Téléchargé",
             "archived": "Archivé"
         },
+        "history": {
+            "title": "Historique des générations",
+            "empty": "Aucune facture UBL générée pour le moment.",
+            "invoice": "Facture",
+            "date": "Date de génération",
+            "status": "Statut"
+        },
         "generator": {
             "title": "Génération UBL Peppol",
             "generate": "Générer le fichier UBL",

@@ -3,7 +3,6 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { ChevronLeft, FileText, ExternalLink, History } from 'lucide-react';
 import { PeppolStatusBadge } from '@/components/invoice/PeppolStatusBadge';
-import { format } from 'date-fns';
 
 export default async function PeppolHistoryPage() {
     const supabase = await createClient();
@@ -14,9 +13,9 @@ export default async function PeppolHistoryPage() {
     const { data: invoices } = await supabase
         .from('invoices')
         .select('*')
-        .not('peppol_status', 'is', null)
+        .neq('ubl_status', 'draft')
         .eq('user_id', user?.id)
-        .order('storecove_sent_at', { ascending: false });
+        .order('ubl_generated_at', { ascending: false });
 
     return (
         <main className="min-h-screen bg-slate-50 p-4">
@@ -54,14 +53,17 @@ export default async function PeppolHistoryPage() {
                                                 {t('invoice')} #{invoice.extracted_data?.invoice_number || '...'}
                                             </p>
                                             <p className="text-xs text-slate-500">
-                                                {invoice.storecove_sent_at 
-                                                    ? format(new Date(invoice.storecove_sent_at), 'dd/MM/yyyy HH:mm')
+                                                {invoice.ubl_generated_at 
+                                                    ? new Intl.DateTimeFormat('fr-BE', { 
+                                                        day: '2-digit', month: '2-digit', year: 'numeric',
+                                                        hour: '2-digit', minute: '2-digit'
+                                                      }).format(new Date(invoice.ubl_generated_at))
                                                     : '...'}
                                             </p>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-3">
-                                        <PeppolStatusBadge status={invoice.peppol_status} />
+                                        <PeppolStatusBadge status={invoice.ubl_status} />
                                         <ExternalLink className="h-4 w-4 text-slate-300 group-hover:text-slate-400" />
                                     </div>
                                 </Link>
