@@ -12,7 +12,8 @@ import { exportToPDF } from '@/utils/pdf-export'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
-import { PeppolSendButton } from '@/components/invoice/PeppolSendButton'
+import { UBLGenerateButton } from '@/components/invoice/UBLGenerateButton'
+import { UBLGeneratedView } from '@/components/invoice/UBLGeneratedView'
 import { PeppolStatusBadge } from '@/components/invoice/PeppolStatusBadge'
 
 interface InvoiceDetailClientProps {
@@ -88,7 +89,7 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
                     </h1>
                     {!isEditing && (
                         <div className="flex items-center gap-2">
-                            <PeppolStatusBadge status={invoice.peppol_status} />
+                            <PeppolStatusBadge status={invoice.ubl_status} />
                             <button onClick={() => setIsEditing(true)} className="p-2 hover:bg-slate-100 rounded-full transition-colors bg-white/50 backdrop-blur-md text-blue-600">
                                 <Edit2 className="w-5 h-5" />
                             </button>
@@ -128,11 +129,15 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
                                 <Download className="w-5 h-5" />
                                 {t('pdf')}
                             </button>
-                            <PeppolSendButton 
+                            <UBLGenerateButton 
                                 invoiceId={invoice.id} 
-                                status={invoice.peppol_status}
+                                status={invoice.ubl_status}
                             />
                         </div>
+
+                        {invoice.ubl_xml && (
+                            <UBLGeneratedView invoice={invoice} />
+                        )}
                     </div>
                 )}
             </div>

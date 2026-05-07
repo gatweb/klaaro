@@ -1,9 +1,9 @@
 import { useTranslations } from 'next-intl';
-import { CheckCircle2, Clock, XCircle, AlertCircle, Send } from 'lucide-react';
+import { CheckCircle2, Clock, XCircle, AlertCircle, Send, FileCode } from 'lucide-react';
 import { clsx } from 'clsx';
 
 interface PeppolStatusBadgeProps {
-    status?: 'draft' | 'sent' | 'delivered' | 'failed' | 'rejected';
+    status?: 'draft' | 'ubl_generated' | 'downloaded' | 'archived';
 }
 
 export function PeppolStatusBadge({ status }: PeppolStatusBadgeProps) {
@@ -12,33 +12,26 @@ export function PeppolStatusBadge({ status }: PeppolStatusBadgeProps) {
     if (!status || status === 'draft') return null;
 
     const config = {
-        sent: {
-            icon: Clock,
+        ubl_generated: {
+            icon: FileCode,
             bg: 'bg-blue-50',
             text: 'text-blue-600',
             border: 'border-blue-100',
-            label: t('sent')
+            label: t('ubl_generated')
         },
-        delivered: {
+        downloaded: {
             icon: CheckCircle2,
             bg: 'bg-green-50',
             text: 'text-green-600',
             border: 'border-green-100',
-            label: t('delivered')
+            label: t('downloaded')
         },
-        failed: {
+        archived: {
             icon: XCircle,
-            bg: 'bg-red-50',
-            text: 'text-red-600',
-            border: 'border-red-100',
-            label: t('failed')
-        },
-        rejected: {
-            icon: AlertCircle,
-            bg: 'bg-orange-50',
-            text: 'text-orange-600',
-            border: 'border-orange-100',
-            label: t('rejected')
+            bg: 'bg-slate-50',
+            text: 'text-slate-600',
+            border: 'border-slate-100',
+            label: t('archived')
         }
     };
 

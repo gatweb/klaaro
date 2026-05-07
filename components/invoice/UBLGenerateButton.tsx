@@ -1,29 +1,31 @@
+'use client';
+
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
+import { FileCode, Loader2, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { clsx } from 'clsx';
 
-interface PeppolSendButtonProps {
+interface UBLGenerateButtonProps {
     invoiceId: string;
     status?: string;
     disabled?: boolean;
 }
 
-export function PeppolSendButton({ invoiceId, status, disabled }: PeppolSendButtonProps) {
-    const t = useTranslations('Peppol.button');
+export function UBLGenerateButton({ invoiceId, status, disabled }: UBLGenerateButtonProps) {
+    const t = useTranslations('Peppol.generator');
     const [loading, setLoading] = useState(false);
     const router = useRouter();
 
-    const isAlreadySent = status && status !== 'draft' && status !== 'failed';
+    const isGenerated = status === 'ubl_generated' || status === 'downloaded';
 
-    const handleSend = async () => {
-        if (loading || isAlreadySent) return;
+    const handleGenerate = async () => {
+        if (loading || isGenerated) return;
 
         setLoading(true);
         try {
-            const response = await fetch('/api/peppol/send', {
+            const response = await fetch('/api/peppol/generate-ubl', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ invoice_id: invoiceId })
@@ -39,7 +41,7 @@ export function PeppolSendButton({ invoiceId, status, disabled }: PeppolSendButt
             }
         } catch (error) {
             toast.error(t('error'));
-            console.error('Peppol send error:', error);
+            console.error('UBL generation error:', error);
         } finally {
             setLoading(false);
         }
@@ -47,28 +49,28 @@ export function PeppolSendButton({ invoiceId, status, disabled }: PeppolSendButt
 
     return (
         <button
-            onClick={handleSend}
-            disabled={disabled || loading || isAlreadySent}
+            onClick={handleGenerate}
+            disabled={disabled || loading || isGenerated}
             className={clsx(
                 "w-full p-4 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98]",
-                isAlreadySent 
+                isGenerated 
                     ? "bg-green-50 text-green-600 border border-green-100 cursor-default"
                     : "bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-200 disabled:opacity-50"
             )}
         >
             {loading ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
-            ) : isAlreadySent ? (
+            ) : isGenerated ? (
                 <CheckCircle2 className="w-5 h-5" />
             ) : (
-                <Send className="w-5 h-5" />
+                <FileCode className="w-5 h-5" />
             )}
             
             {loading 
-                ? t('sending') 
-                : isAlreadySent 
-                    ? t('alreadySent') 
-                    : t('send')}
+                ? t('generating') 
+                : isGenerated 
+                    ? t('success') 
+                    : t('generate')}
         </button>
     );
 }

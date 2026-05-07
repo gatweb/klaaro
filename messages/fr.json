@@ -5,24 +5,44 @@
     },
     "Peppol": {
         "status": {
-            "sent": "Envoyé",
-            "delivered": "Reçu",
-            "failed": "Échec",
-            "rejected": "Refusé"
+            "draft": "Brouillon",
+            "ubl_generated": "UBL Généré",
+            "downloaded": "Téléchargé",
+            "archived": "Archivé"
         },
-        "button": {
-            "send": "Envoyer via Peppol",
-            "sending": "Envoi en cours...",
-            "success": "Facture envoyée avec succès via Peppol !",
-            "error": "Erreur lors de l'envoi Peppol",
-            "alreadySent": "Déjà envoyé via Peppol"
+        "generator": {
+            "title": "Génération UBL Peppol",
+            "generate": "Générer le fichier UBL",
+            "generating": "Génération en cours...",
+            "success": "Fichier UBL généré avec succès !",
+            "error": "Erreur lors de la génération",
+            "preview": "Aperçu XML",
+            "download": "Télécharger .xml",
+            "copy": "Copier le XML",
+            "copied": "Copié !"
         },
-        "history": {
-            "title": "Historique Peppol",
-            "empty": "Aucun envoi Peppol pour le moment.",
-            "invoice": "Facture",
-            "date": "Date d'envoi",
-            "status": "Statut"
+        "guide": {
+            "title": "Comment envoyer via votre Access Point ?",
+            "subtitle": "Importez ce fichier dans votre logiciel favori pour l'envoyer sur le réseau Peppol.",
+            "partners": {
+                "billit": {
+                    "name": "Billit",
+                    "desc": "Glissez votre fichier UBL dans Billit pour l'envoi automatique.",
+                    "step": "Import > Ventes > Glisser le fichier"
+                },
+                "accountable": {
+                    "name": "Accountable",
+                    "desc": "Importez votre UBL dans Accountable via l'interface web.",
+                    "step": "Revenus > Nouvelle facture > Importer UBL"
+                },
+                "odoo": {
+                    "name": "Odoo",
+                    "desc": "Glissez le UBL dans la facture Odoo correspondante.",
+                    "step": "Comptabilité > Clients > Factures"
+                }
+            },
+            "noAp": "Pas encore d'Access Point ?",
+            "recommendation": "On vous recommande Billit (5€/mois) ou e-invoice.be (paiement à la facture) pour démarrer."
         }
     },
     "Landing": {
