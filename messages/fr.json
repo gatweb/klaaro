@@ -76,25 +76,50 @@
     },
     "Landing": {
         "hero": {
-            "title": "Vos factures Peppol en 1 photo.",
-            "subtitle": "Scanner, générer le fichier UBL conforme et envoyez via votre logiciel préféré (Billit, Accountable, Odoo...).",
-            "cta_start": "Commencer maintenant",
-            "cta_demo": "Voir la démo",
-            "trust_signal": "Utilisé par des entrepreneurs en Belgique"
+            "title": "Vos factures Peppol prêtes en une photo.",
+            "subtitle": "Scannez n'importe quelle facture papier ou PDF. Klaaro extrait les données par IA et génère un fichier UBL conforme, prêt à envoyer via votre Access Point préféré (Billit, Accountable, e-invoice.be, Odoo...).",
+            "cta_start": "Essayer gratuitement →",
+            "cta_demo": "Voir la démo (1 min)",
+            "trust_signal": "Built in Belgium 🇧🇪"
         },
         "features": {
             "scan": {
-                "title": "📸 Scan Intelligent",
-                "desc": "Prenez une photo, notre IA extrait tout (TVA, date, montant). Fini la saisie manuelle."
+                "title": "Scan intelligent",
+                "desc": "Photo ou PDF, l'IA extrait automatiquement TVA, date, montants, fournisseur. Vous validez les données en 1 clic."
             },
             "organize": {
-                "title": "📂 Classement Auto",
-                "desc": "Vos factures sont triées et sécurisées. Retrouvez n'importe quel document en 2 secondes."
+                "title": "UBL conforme garanti",
+                "desc": "Génération automatique d'un fichier UBL BIS 3.0 conforme à la réglementation belge et européenne. Validé contre les spécifications officielles Peppol."
             },
             "export": {
-                "title": "📤 Export Comptable",
-                "accountant_love": "✅ Votre comptable va vous adorer. Il reçoit des fichiers propres, sans courir après vos papiers."
+                "title": "Envoyez via votre AP",
+                "accountant_love": "Téléchargez le UBL et importez-le dans Billit, Accountable, Odoo ou votre logiciel comptable. Aucun changement d'outil."
             }
+        },
+        "faq": {
+            "title": "Questions fréquentes",
+            "questions": [
+                {
+                    "q": "Qui doit utiliser Peppol en Belgique ?",
+                    "a": "Tous les indépendants et entreprises B2B doivent envoyer/recevoir leurs factures via Peppol depuis le 1er janvier 2026. Cela inclut artisans, consultants, médecins, et plus généralement toute activité indépendante soumise à TVA."
+                },
+                {
+                    "q": "Pourquoi Klaaro ne fait pas l'envoi Peppol automatique ?",
+                    "a": "Nous voulons que vous gardiez le contrôle de votre Access Point (l'opérateur Peppol qui envoie vos factures). Klaaro génère un fichier UBL standard que vous importez dans Billit, Accountable, Odoo ou votre logiciel comptable. L'envoi automatique sera disponible en Klaaro Pro+ (sur liste d'attente)."
+                },
+                {
+                    "q": "Comment ça marche avec mon comptable actuel ?",
+                    "a": "Klaaro ne remplace pas votre comptable. Vous scannez vos factures, téléchargez le UBL, et l'envoyez à votre comptable comme d'habitude. La majorité des comptables belges acceptent les UBL nativement."
+                },
+                {
+                    "q": "Mes données sont-elles en sécurité ?",
+                    "a": "Oui. Klaaro héberge toutes les données en Europe sur infrastructure propre (pas de cloud américain), avec chiffrement RGPD-native. Vos factures sont privées et ne sont jamais partagées."
+                },
+                {
+                    "q": "Combien ça coûte vraiment ?",
+                    "a": "Klaaro lui-même : 0€ en Free (3 factures/mois) ou 9,99€/mois en Pro (illimité). Les coûts de votre Access Point Peppol sont gérés directement avec eux (Billit ~7€/mois, Accountable ~19€/mois, e-invoice.be ~0,25€/facture, etc.)."
+                }
+            ]
         }
     },
     "Auth": {
@@ -145,9 +170,9 @@
                 "period": "/mois",
                 "features": [
                     "3 factures / mois",
-                    "Scan IA intelligent",
-                    "Génération UBL Peppol",
-                    "Téléchargement illimité"
+                    "Scan IA + génération UBL",
+                    "Téléchargement UBL illimité (sur les 3 factures)",
+                    "Stockage 30 jours"
                 ],
                 "cta": "Démarrer gratuitement"
             },
@@ -234,7 +259,11 @@
             "pdfError": "Erreur lors de la génération du PDF",
             "too_many_requests": "Trop de requêtes. Veuillez patienter une minute.",
             "insufficient_credits": "Crédits insuffisants. Veuillez recharger votre compte.",
-            "scan_failed": "L'analyse de la facture a échoué."
+            "scan_failed": "L'analyse de la facture a échoué.",
+            "reviewWarningTitle": "Vérifiez attentivement les données extraites par l'IA",
+            "reviewWarningDesc": "L'IA a une précision élevée mais peut faire des erreurs sur :\n• Les montants (notamment TVA et arrondis)\n• Le numéro de TVA du fournisseur\n• La date d'émission\n\nTous les champs ci-dessous sont modifiables. Cliquez sur chaque champ pour vérifier ou corriger.",
+            "needsReview": "À vérifier ⚠️",
+            "confirmData": "J'ai vérifié toutes les données et confirme leur exactitude"
         },
         "preview": {
             "title": "Facture",
@@ -265,7 +294,9 @@
         "vatError": "Numéro de TVA invalide. Format attendu: BE0XXXXXXXXX avec somme de contrôle valide.",
         "peppolId": "Identifiant Peppol (KBO)",
         "vatFormat": "Format: BE0XXXXXXXXX (10 chiffres)",
-        "peppolDesc": "Utilisé pour l'EndpointID Peppol (scheme 0208)"
+        "peppolDesc": "Utilisé pour l'EndpointID Peppol (scheme 0208)",
+        "brandColor": "Couleur de marque",
+        "brandColorDesc": "Sera utilisée sur vos PDF et votre interface."
     },
     "Nav": {
         "dashboard": "Dashboard",

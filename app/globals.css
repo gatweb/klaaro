@@ -1,31 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  /* Modern Fintech Palette */
-  --background: #f8fafc;
-  /* Slate 50 */
-  --foreground: #0f172a;
-  /* Slate 900 */
+  /* Design Tokens - Klaaro V2 */
+  --color-primary: #2563eb;
+  --color-accent: #10B981;
+  --color-secondary: #6366F1;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-bg: #FAFAFA;
+  --color-card: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-text-muted: #64748B;
 
-  --brand-primary: #2563eb;
-  /* Blue 600 */
-  --brand-dark: #1e293b;
-  /* Slate 800 */
-  --brand-light: #eff6ff;
-  /* Blue 50 */
-
+  /* Legacy / Glassmorphism */
   --glass-border: rgba(255, 255, 255, 0.5);
   --glass-bg: rgba(255, 255, 255, 0.7);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-primary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  --color-brand-primary: var(--brand-primary);
-  --color-brand-dark: var(--brand-dark);
+  /* Mapping new tokens to Tailwind colors */
+  --color-brand-primary: var(--color-primary);
+  --color-brand-accent: var(--color-accent);
+  --color-brand-secondary: var(--color-secondary);
+  --color-brand-warning: var(--color-warning);
+  --color-brand-danger: var(--color-danger);
+  --color-brand-card: var(--color-card);
+  --color-brand-border: var(--color-border);
+  --color-brand-muted: var(--color-text-muted);
 }
 
 body {

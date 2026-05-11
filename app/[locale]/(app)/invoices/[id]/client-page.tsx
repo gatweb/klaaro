@@ -8,13 +8,15 @@ import { ArrowLeft, Edit2, Mail, FileText, Download, CheckCircle2, Send } from '
 import { Link } from '@/i18n/routing'
 import { updateInvoice as updateInvoiceAction } from '@/app/actions/invoices'
 import { EmailModal } from '@/components/invoice/email-modal'
-import { exportToPDF } from '@/utils/pdf-export'
-import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
+import { pdf } from '@react-pdf/renderer'
+import { InvoicePDF } from '@/components/invoice/InvoicePDF'
 import { UBLGenerateButton } from '@/components/invoice/UBLGenerateButton'
 import { UBLGeneratedView } from '@/components/invoice/UBLGeneratedView'
 import { PeppolStatusBadge } from '@/components/invoice/PeppolStatusBadge'
+import { InvoiceReviewBanner } from '@/components/invoice/InvoiceReviewBanner'
 
 interface InvoiceDetailClientProps {
     invoice: any
@@ -27,7 +29,9 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
     const [invoiceData, setInvoiceData] = useState<InvoiceData>(invoice.extracted_data)
     const t = useTranslations('InvoiceDetail')
     const tScan = useTranslations('Scan')
+    const tForm = useTranslations('Scan.form')
     const [isSubmittingPeppol, setIsSubmittingPeppol] = useState(false)
+    const [dataConfirmed, setDataConfirmed] = useState(false)
 
     // Email State
     const [showEmailModal, setShowEmailModal] = useState(false)
@@ -61,9 +65,16 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
 
     const downloadPdf = async () => {
         try {
-            await exportToPDF('invoice-capture', `invoice-${invoiceData.invoice_number || 'export'}.pdf`)
+            const blob = await pdf(<InvoicePDF invoiceData={invoiceData} userProfile={userProfile} />).toBlob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `invoice-${invoiceData.invoice_number || 'export'}.pdf`;
+            a.click();
+            URL.revokeObjectURL(url);
             toast.success(t('successPdf'))
         } catch (e) {
+            console.error(e);
             toast.error(t('errorPdf'))
         }
     }
@@ -98,11 +109,14 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
                 </header>
 
                 {isEditing ? (
-                    <InvoiceForm
-                        initialData={invoiceData}
-                        onSave={handleSave}
-                        onCancel={() => setIsEditing(false)}
-                    />
+                    <>
+                        <InvoiceReviewBanner />
+                        <InvoiceForm
+                            initialData={invoiceData}
+                            onSave={handleSave}
+                            onCancel={() => setIsEditing(false)}
+                        />
+                    </>
                 ) : (
                     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                         <InvoicePreview data={invoiceData} userProfile={userProfile} />
@@ -129,11 +143,36 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
                                 <Download className="w-5 h-5" />
                                 {t('pdf')}
                             </button>
+                        </div>
+
+                        {invoice.ubl_status !== 'ubl_generated' && invoice.ubl_status !== 'downloaded' && (
+                            <div className="bg-white border border-blue-100 rounded-2xl p-6 shadow-sm space-y-4">
+                                <label className="flex items-start gap-3 cursor-pointer p-2 hover:bg-slate-50 rounded-lg transition-colors">
+                                    <input 
+                                        type="checkbox" 
+                                        checked={dataConfirmed}
+                                        onChange={(e) => setDataConfirmed(e.target.checked)}
+                                        className="mt-1 w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                                    />
+                                    <span className="text-sm font-medium text-slate-700 leading-relaxed">
+                                        {tForm('confirmData') || "J'ai vérifié toutes les données et confirme leur exactitude"}
+                                    </span>
+                                </label>
+                                
+                                <UBLGenerateButton 
+                                    invoiceId={invoice.id} 
+                                    status={invoice.ubl_status}
+                                    disabled={!dataConfirmed}
+                                />
+                            </div>
+                        )}
+
+                        {(invoice.ubl_status === 'ubl_generated' || invoice.ubl_status === 'downloaded') && (
                             <UBLGenerateButton 
                                 invoiceId={invoice.id} 
                                 status={invoice.ubl_status}
                             />
-                        </div>
+                        )}
 
                         {invoice.ubl_xml && (
                             <UBLGeneratedView invoice={invoice} />

@@ -198,13 +198,16 @@ export function InvoiceForm({ initialData, onSave, onCancel }: InvoiceFormProps)
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-1">
-                                    <label className="text-xs font-semibold text-slate-500 uppercase">{t('vat')}</label>
+                                    <label className="text-xs font-semibold text-slate-500 flex items-center gap-2 uppercase">
+                                        {t('vat')}
+                                        <span className="bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded text-[10px] normal-case">{t('needsReview')}</span>
+                                    </label>
                                     <input
                                         type="text"
                                         name="supplier_vat"
                                         value={formData.supplier_vat || ''}
                                         onChange={handleInputChange}
-                                        className="w-full p-2 rounded-lg border border-slate-200 focus:border-blue-500 outline-none text-sm"
+                                        className="w-full p-2 rounded-lg border-2 border-orange-300 focus:border-orange-500 outline-none text-sm bg-orange-50/30"
                                         placeholder="BE0..."
                                     />
                                 </div>
@@ -307,16 +310,22 @@ export function InvoiceForm({ initialData, onSave, onCancel }: InvoiceFormProps)
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-1">
-                                <label className="text-xs font-semibold text-slate-500 uppercase">{vatMode === 'TTC' ? t('totalIncl') : t('totalExclCalc')}</label>
+                                <label className="text-xs font-semibold text-slate-500 flex items-center gap-2 uppercase">
+                                    {vatMode === 'TTC' ? t('totalIncl') : t('totalExclCalc')}
+                                    <span className="bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded text-[10px] normal-case">{t('needsReview')}</span>
+                                </label>
                                 <div className="relative">
-                                    <input type="number" step="0.01" name="total_amount" value={formData.total_amount || ''} onChange={handleAmountChange} className="w-full p-2 pl-8 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none font-bold text-slate-900 bg-white" />
+                                    <input type="number" step="0.01" name="total_amount" value={formData.total_amount || ''} onChange={handleAmountChange} className="w-full p-2 pl-8 rounded-lg border-2 border-orange-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none font-bold text-slate-900 bg-orange-50/30" />
                                     <span className="absolute left-3 top-2 text-slate-400">€</span>
                                 </div>
                             </div>
                             <div className="space-y-1">
-                                <label className="text-xs font-semibold text-slate-500 uppercase">{t('vat')}</label>
+                                <label className="text-xs font-semibold text-slate-500 flex items-center gap-2 uppercase">
+                                    {t('vat')}
+                                    <span className="bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded text-[10px] normal-case">{t('needsReview')}</span>
+                                </label>
                                 <div className="relative">
-                                    <input type="number" step="0.01" name="tax_amount" value={formData.tax_amount || ''} onChange={handleAmountChange} className="w-full p-2 pl-8 rounded-lg border border-slate-200 focus:border-blue-500 outline-none text-slate-900 bg-white" />
+                                    <input type="number" step="0.01" name="tax_amount" value={formData.tax_amount || ''} onChange={handleAmountChange} className="w-full p-2 pl-8 rounded-lg border-2 border-orange-300 focus:border-orange-500 outline-none text-slate-900 bg-orange-50/30" />
                                     <span className="absolute left-3 top-2 text-slate-400">€</span>
                                 </div>
                             </div>

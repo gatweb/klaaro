@@ -98,3 +98,37 @@ export async function updateUBLStatus(id: string, status: 'draft' | 'ubl_generat
     revalidatePath(`/invoices/${id}`)
     return { success: true }
 }
+
+export async function updateInvoiceStatus(id: string, status: string) {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+
+    if (!user) throw new Error('Unauthorized')
+
+    const { error } = await supabase
+        .from('invoices')
+        .update({ ubl_status: status }) // Assuming we meant ubl_status for "sent"
+        .eq('id', id)
+        .eq('user_id', user.id)
+
+    if (error) throw error
+    revalidatePath('/dashboard')
+    return { success: true }
+}
+
+export async function deleteInvoices(ids: string[]) {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+
+    if (!user) throw new Error('Unauthorized')
+
+    const { error } = await supabase
+        .from('invoices')
+        .delete()
+        .in('id', ids)
+        .eq('user_id', user.id)
+
+    if (error) throw error
+    revalidatePath('/dashboard')
+    return { success: true }
+}

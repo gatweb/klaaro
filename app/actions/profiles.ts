@@ -34,6 +34,7 @@ export async function updateProfile(formData: FormData) {
     const vat_number = (formData.get('vat_number') as string || '').trim()
     const address = formData.get('address') as string
     const peppol_id = (formData.get('peppol_id') as string || '').trim()
+    const brand_color = (formData.get('brand_color') as string || '#2563eb').trim()
 
     if (vat_number && !validateBelgianVAT(vat_number)) {
         return { success: false, error: 'Numéro de TVA invalide. Format attendu: BE0XXXXXXXXX avec somme de contrôle valide.' }
@@ -46,6 +47,7 @@ export async function updateProfile(formData: FormData) {
             vat_number: vat_number.replace(/\s/g, '').toUpperCase(),
             address,
             peppol_id,
+            brand_color,
         })
         .eq('id', user.id)
 

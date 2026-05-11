@@ -2,6 +2,7 @@ import { createClient } from '@/utils/supabase/server'
 import { FileText, Plus, ScanLine, ArrowUpRight, Gift } from 'lucide-react'
 import { Link } from '@/i18n/routing'
 import { getTranslations } from 'next-intl/server'
+import { InvoiceList } from '@/components/dashboard/InvoiceList'
 
 export default async function Dashboard() {
   const supabase = await createClient()
@@ -21,7 +22,7 @@ export default async function Dashboard() {
         </div>
         <Link
           href="/scan"
-          className="flex items-center gap-2 bg-brand-primary text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-200"
+          className="flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-200"
         >
           <Plus className="w-5 h-5" />
           {t('scanButton')}
@@ -60,45 +61,10 @@ export default async function Dashboard() {
             </div>
           </div>
         ) : (
-          <div className="space-y-3">
-            {invoices.map((invoice: any) => {
-              const data = invoice.extracted_data || {}
-              return (
-                <Link href={`/invoices/${invoice.id}`} key={invoice.id} className="glass-card p-4 flex items-center justify-between group hover:shadow-md transition-all cursor-pointer">
-                  <div className="flex items-center gap-4">
-                    <div className="bg-brand-light p-3 rounded-xl group-hover:bg-blue-100 transition-colors">
-                      <FileText className="w-5 h-5 text-brand-primary" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-slate-900 line-clamp-1">
-                        {data.supplier_name || t('supplierUnknown')}
-                      </p>
-                      <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-[10px] font-mono text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
-                          #{data.invoice_number || invoice.id.slice(0, 4)}
-                        </span>
-                        <span className="text-xs text-slate-400">
-                          {new Date(invoice.created_at).toLocaleDateString()}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col items-end gap-1">
-                    <p className="font-bold text-slate-900 text-lg">
-                      {data.total_amount ? `€${Number(data.total_amount).toFixed(2)}` : '-'}
-                    </p>
-                    <div className="flex gap-2">
-                      <span className="inline-flex items-center px-2 py-0.5 bg-green-50 text-green-700 text-[10px] font-bold rounded-full border border-green-100">
-                        {invoice.status || t('statusOK')}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              )
-            })}
-          </div>
+            <InvoiceList invoices={invoices} />
         )}
       </section>
     </div>
   )
 }
+

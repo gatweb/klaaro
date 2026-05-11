@@ -127,6 +127,22 @@ export default function ProfilePage() {
                             />
                             <p className="text-[10px] text-slate-400">{t('peppolDesc')}</p>
                         </div>
+
+                        <div className="space-y-2 pt-4 border-t border-slate-100">
+                            <label className="text-sm font-medium text-slate-700 flex items-center gap-2">
+                                <div className="w-4 h-4 rounded bg-gradient-to-tr from-blue-500 to-purple-500" />
+                                {t('brandColor')}
+                            </label>
+                            <div className="flex items-center gap-4">
+                                <input
+                                    name="brand_color"
+                                    type="color"
+                                    defaultValue={profile?.brand_color || '#2563eb'}
+                                    className="w-14 h-14 rounded-xl cursor-pointer border-0 p-1"
+                                />
+                                <p className="text-xs text-slate-500 flex-1">{t('brandColorDesc')}</p>
+                            </div>
+                        </div>
                     </div>
 
                     {error && (

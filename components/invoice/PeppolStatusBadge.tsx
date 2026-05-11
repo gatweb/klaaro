@@ -3,7 +3,7 @@ import { CheckCircle2, Clock, XCircle, AlertCircle, Send, FileCode } from 'lucid
 import { clsx } from 'clsx';
 
 interface PeppolStatusBadgeProps {
-    status?: 'draft' | 'ubl_generated' | 'downloaded' | 'archived';
+    status?: 'draft' | 'ubl_generated' | 'downloaded' | 'archived' | 'sent';
 }
 
 export function PeppolStatusBadge({ status }: PeppolStatusBadgeProps) {
@@ -32,6 +32,13 @@ export function PeppolStatusBadge({ status }: PeppolStatusBadgeProps) {
             text: 'text-slate-600',
             border: 'border-slate-100',
             label: t('archived')
+        },
+        sent: {
+            icon: Send,
+            bg: 'bg-emerald-50',
+            text: 'text-emerald-700',
+            border: 'border-emerald-200',
+            label: 'Envoyée'
         }
     };
 
