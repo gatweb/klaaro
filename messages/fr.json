@@ -8,7 +8,10 @@
             "draft": "Brouillon",
             "ubl_generated": "UBL Généré",
             "downloaded": "Téléchargé",
-            "archived": "Archivé"
+            "archived": "Archivé",
+            "sent": "Envoyé",
+            "paid": "Réglé",
+            "unpaid": "À régler"
         },
         "history": {
             "title": "Historique des générations",
@@ -75,14 +78,30 @@
         }
     },
     "Landing": {
+        "badge": "Conforme Peppol BIS 3.0 · Hébergement européen",
         "hero": {
             "title": "Vos factures Peppol prêtes en une photo.",
             "subtitle": "Scannez n'importe quelle facture papier ou PDF. Klaaro extrait les données par IA et génère un fichier UBL conforme, prêt à envoyer via votre Access Point préféré (Billit, Accountable, e-invoice.be, Odoo...).",
             "cta_start": "Essayer gratuitement →",
             "cta_demo": "Voir la démo (1 min)",
-            "trust_signal": "Built in Belgium 🇧🇪"
+            "trust_signal": "Built in Belgium 🇧🇪",
+            "mockup": {
+                "label": "Factures",
+                "status": "En règle"
+            }
+        },
+        "trust": {
+            "europe": "🇪🇺 Données hébergées en Europe",
+            "gdpr": "🔒 RGPD-native",
+            "peppol": "✅ Peppol BIS 3.0"
+        },
+        "partners": {
+            "title": "Compatible avec votre outil préféré",
+            "subtitle": "Klaaro génère un UBL standard que vous importez dans n'importe quel logiciel Peppol. Aucun lock-in, vous gardez le contrôle.",
+            "tooltip": "Voir comment importer dans {partner}"
         },
         "features": {
+            "title": "Comment ça marche ?",
             "scan": {
                 "title": "Scan intelligent",
                 "desc": "Photo ou PDF, l'IA extrait automatiquement TVA, date, montants, fournisseur. Vous validez les données en 1 clic."
@@ -120,6 +139,20 @@
                     "a": "Klaaro lui-même : 0€ en Free (3 factures/mois) ou 9,99€/mois en Pro (illimité). Les coûts de votre Access Point Peppol sont gérés directement avec eux (Billit ~7€/mois, Accountable ~19€/mois, e-invoice.be ~0,25€/facture, etc.)."
                 }
             ]
+        },
+        "footer": {
+            "tagline": "Vos factures Peppol en 1 photo.",
+            "made_in": "Conçu en Belgique 🇧🇪",
+            "product": "Produit",
+            "pricing": "Tarifs",
+            "demo": "Démo",
+            "faq": "FAQ",
+            "waitlist": "Liste d'attente Pro+",
+            "legal_contact": "Légal & Contact",
+            "tos": "Conditions Générales d'Utilisation",
+            "sales_terms": "Conditions Générales de Vente",
+            "mentions": "Mentions Légales",
+            "copyright": "© {year} GD-Solutions · BCE: BE0XXX.XXX.XXX · Mouscron, Belgique"
         }
     },
     "Auth": {
@@ -133,7 +166,7 @@
     "Credits": {
         "myCredits": "Mes Crédits",
         "available": "disponibles",
-        "buyPack": "Acheter des crédits",
+        "buyPack": "Acheter",
         "popular": "Populaire",
         "success": "Paiement réussi !",
         "success_desc": "Vos crédits ont été ajoutés à votre compte.",
@@ -142,6 +175,28 @@
         "logout": "Se déconnecter",
         "stripe_secure": "Paiement sécurisé par Stripe.",
         "instant": "Les crédits sont ajoutés instantanément après validation.",
+        "unlimited": "Illimités",
+        "credits": "crédits",
+        "pro_badge": "PRO",
+        "current_plan": "PLAN ACTUEL",
+        "subscriptions_title": "Abonnements Illimités",
+        "topup_title": "Recharge de crédits",
+        "unlimited_scans": "Scans illimités par IA",
+        "packs": {
+            "discovery": "Pack Découverte",
+            "pro": "Pack Pro",
+            "business": "Pack Business",
+            "monthly": "Abonnement Mensuel",
+            "yearly": "Abonnement Annuel"
+        },
+        "periods": {
+            "month": "mois",
+            "year": "an"
+        },
+        "android": {
+            "message": "Gérez votre abonnement et vos crédits depuis votre espace web sur {url}",
+            "cta": "Aller sur le Web"
+        },
         "Nav": {
             "credits": "Crédits"
         }
@@ -158,7 +213,16 @@
             "cta": "Scanner ma première facture"
         },
         "supplierUnknown": "Inconnu",
-        "statusOK": "OK"
+        "statusOK": "OK",
+        "search_placeholder": "Rechercher...",
+        "status_all": "Tous les statuts",
+        "sent_bulk": "Envoyées",
+        "empty_search": "Aucune facture ne correspond à votre recherche.",
+        "select_all": "Tout sélectionner",
+        "unknown_supplier": "Fournisseur inconnu",
+        "not_generated": "Non généré",
+        "status_updated": "Statut mis à jour",
+        "error_update": "Erreur lors de la mise à jour"
     },
     "Pricing": {
         "title": "Un plan pour chaque étape",
@@ -220,6 +284,7 @@
         "downloadPdf": "Télécharger PDF",
         "emailModal": {
             "title": "Envoyer la facture",
+            "recipient": "Email du destinataire",
             "placeholder": "client@exemple.com",
             "cancel": "Annuler",
             "send": "Envoyer",
@@ -238,6 +303,7 @@
             "vat": "TVA",
             "phone": "Tél",
             "date": "Date",
+            "due_date": "Échéance",
             "invoiceNumber": "N° Facture",
             "items": "Articles / Services",
             "priceExcl": "Prix HT",
@@ -263,7 +329,25 @@
             "reviewWarningTitle": "Vérifiez attentivement les données extraites par l'IA",
             "reviewWarningDesc": "L'IA a une précision élevée mais peut faire des erreurs sur :\n• Les montants (notamment TVA et arrondis)\n• Le numéro de TVA du fournisseur\n• La date d'émission\n\nTous les champs ci-dessous sont modifiables. Cliquez sur chaque champ pour vérifier ou corriger.",
             "needsReview": "À vérifier ⚠️",
-            "confirmData": "J'ai vérifié toutes les données et confirme leur exactitude"
+            "confirmData": "J'ai vérifié toutes les données et confirme leur exactitude",
+            "autoFixBannerTitle": "Informations recalculées automatiquement par Klaaro",
+            "autoFixBannerDesc": "Nous avons ajusté {count} valeurs après extraction IA pour assurer la cohérence des calculs. Vérifiez les champs marqués en bleu si nécessaire.",
+            "autoFixViewDetails": "Voir le détail des ajustements",
+            "autoFixHideDetails": "Masquer le détail",
+            "autoFixUndoAll": "⟲ Revenir aux valeurs originales extraites par l'IA",
+            "autoFixUndo": "Annuler",
+            "autoFixRecomputed": "Valeur recalculée automatiquement",
+            "vatSuggestion": "La Belgique utilise 0%, 6%, 12% ou 21%.",
+            "vat0": "0% - Exonéré / autoliquidation",
+            "vat6": "6% - Alimentaire, livres, etc.",
+            "vat12": "12% - Restauration, charbon",
+            "vat21": "21% - Standard",
+            "vatOther": "Autre...",
+            "totalsBlockTitle": "TOTAUX",
+            "totalHT": "Total HT",
+            "totalTTC": "Total TTC",
+            "vatOn": "TVA {rate}% sur {base}",
+            "b2cPeppolWarning": "Le mode Peppol est uniquement disponible pour les factures B2B. Activez le Mode B2B pour générer un UBL."
         },
         "preview": {
             "title": "Facture",
@@ -319,7 +403,22 @@
         "success": "Facture mise à jour !",
         "pdf": "Télécharger PDF",
         "successPdf": "PDF téléchargé avec succès",
-        "errorPdf": "Erreur lors du téléchargement du PDF"
+        "errorPdf": "Erreur lors du téléchargement du PDF",
+        "pdfLabels": {
+            "title": "FACTURE",
+            "billed_to": "Facturé à :",
+            "description": "Description",
+            "qty": "Qté",
+            "unit_price": "P.U.",
+            "vat": "TVA",
+            "total": "Total",
+            "total_excl": "Total HT",
+            "total_incl": "Total TTC",
+            "vat_label": "TVA",
+            "company_fallback": "Mon Entreprise",
+            "address_fallback": "Adresse non renseignée",
+            "vat_fallback": "TVA non renseignée"
+        }
     },
     "Legal": {
         "terms": {
@@ -333,7 +432,10 @@
         "footer": {
             "terms": "CGU",
             "privacy": "Confidentialité",
-            "all_rights_reserved": "Tous droits réservés."
+            "all_rights_reserved": "Tous droits réservés.",
+            "tos": "Conditions Générales d'Utilisation",
+            "sales_terms": "Conditions Générales de Vente",
+            "mentions": "Mentions Légales"
         }
     }
 }

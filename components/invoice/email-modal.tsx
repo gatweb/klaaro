@@ -48,12 +48,12 @@ export function EmailModal({ isOpen, onClose, invoiceData, userProfile }: EmailM
             <div className="bg-white w-full max-w-sm rounded-2xl p-6 space-y-4 animate-in zoom-in-95 duration-200 shadow-2xl">
                 <h3 className="text-lg font-bold text-slate-900">{tScan('emailModal.title')}</h3>
                 <div className="space-y-1">
-                    <label className="text-xs font-semibold text-slate-500 uppercase">{tScan('emailModal.placeholder')}</label>
+                    <label className="text-xs font-semibold text-slate-500 uppercase">{tScan('emailModal.recipient')}</label>
                     <input
                         type="email"
                         value={emailTo}
                         onChange={(e) => setEmailTo(e.target.value)}
-                        placeholder="client@example.com"
+                        placeholder={tScan('emailModal.placeholder')}
                         className="w-full p-3 rounded-xl border border-slate-200 focus:border-blue-500 outline-none font-medium"
                     />
                 </div>

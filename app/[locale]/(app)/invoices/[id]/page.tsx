@@ -6,11 +6,16 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
     const { id } = await params
     const supabase = await createClient()
 
-    // Fetch Invoice
+    // Fetch current user
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) notFound()
+
+    // Fetch Invoice (Enforce ownership)
     const { data: invoice, error } = await supabase
         .from('invoices')
         .select('*')
         .eq('id', id)
+        .eq('user_id', user.id)
         .single()
 
     if (error || !invoice) {
@@ -18,12 +23,9 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
     }
 
     // Fetch User Profile (for email/preview contexts)
-    const { data: { user } } = await supabase.auth.getUser()
     let userProfile = null
-    if (user) {
-        const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single()
-        userProfile = data ? { ...data, email: user.email } : { email: user.email }
-    }
+    const { data: profileData } = await supabase.from('profiles').select('*').eq('id', user.id).single()
+    userProfile = profileData ? { ...profileData, email: user.email } : { email: user.email }
 
     return (
         <InvoiceDetailClient

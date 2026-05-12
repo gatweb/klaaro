@@ -5,47 +5,154 @@
     },
     "Peppol": {
         "status": {
+            "draft": "Draft",
+            "ubl_generated": "UBL Generated",
+            "downloaded": "Downloaded",
+            "archived": "Archived",
             "sent": "Sent",
-            "delivered": "Delivered",
-            "failed": "Failed",
-            "rejected": "Rejected"
-        },
-        "button": {
-            "send": "Send via Peppol",
-            "sending": "Sending...",
-            "success": "Invoice sent successfully via Peppol!",
-            "error": "Error during Peppol submission",
-            "alreadySent": "Already sent via Peppol"
+            "paid": "Paid",
+            "unpaid": "Due"
         },
         "history": {
-            "title": "Peppol History",
-            "empty": "No Peppol submissions yet.",
+            "title": "Generation History",
+            "empty": "No UBL invoices generated yet.",
             "invoice": "Invoice",
-            "date": "Submission Date",
+            "date": "Generation Date",
             "status": "Status"
+        },
+        "generator": {
+            "title": "Peppol UBL Generation",
+            "generate": "Generate UBL file",
+            "generating": "Generating...",
+            "success": "UBL file generated successfully!",
+            "error": "Error during generation",
+            "preview": "XML Preview",
+            "download": "Download .xml",
+            "copy": "Copy XML",
+            "copied": "Copied!"
+        },
+        "guide": {
+            "title": "How to send via your Access Point?",
+            "subtitle": "Import this file into your favorite software to send it over the Peppol network.",
+            "partners": {
+                "billit": {
+                    "name": "Billit",
+                    "desc": "Drag your UBL file into Billit for automatic sending.",
+                    "step": "Import > Sales > Drag file"
+                },
+                "accountable": {
+                    "name": "Accountable",
+                    "desc": "Import your UBL into Accountable via the web interface.",
+                    "step": "Revenues > New Invoice > Import UBL"
+                },
+                "odoo": {
+                    "name": "Odoo",
+                    "desc": "Drag the UBL into the corresponding Odoo invoice.",
+                    "step": "Accounting > Customers > Invoices"
+                }
+            },
+            "noAp": "No Access Point yet?",
+            "recommendation": "We recommend Billit (€5/month) or e-invoice.be (pay per invoice) to get started."
+        },
+        "waitlist": {
+            "title": "🚀 Klaaro Pro+ — Automatic Peppol Sending",
+            "desc": "We are working on direct Peppol sending from Klaaro, without using another tool. Join the waitlist: we'll notify you as soon as it's ready and you'll benefit from a special launch price.",
+            "email": "Your email address",
+            "invoiceCount": "How many invoices do you send per month?",
+            "counts": {
+                "less_10": "Less than 10",
+                "10_50": "10 to 50",
+                "50_200": "50 to 200",
+                "more_200": "More than 200"
+            },
+            "priceLimit": "What is the maximum monthly price you'd be willing to pay for included automatic sending?",
+            "prices": {
+                "price_14_99": "Up to €14.99/month",
+                "price_19_99": "Up to €19.99/month",
+                "price_29_99": "Up to €29.99/month",
+                "no_limit": "No limit"
+            },
+            "cta": "Join the waitlist",
+            "success": "You're on the list!",
+            "successDesc": "You'll be among the first to know about the launch of Klaaro Pro+. We'll also offer you a special launch price. See you soon 👋"
         }
     },
     "Landing": {
+        "badge": "Peppol BIS 3.0 Compliant · European Hosting",
         "hero": {
-            "title": "Simplify your accounting with Klaaro.",
-            "subtitle": "Less paperwork, more time for your business. Scanning, extracting and managing your invoices has never been easier.",
-            "cta_start": "Get started now",
-            "cta_demo": "Watch demo",
-            "trust_signal": "Used by entrepreneurs in Belgium"
+            "title": "Your Peppol invoices ready in one photo.",
+            "subtitle": "Scan any paper or PDF invoice. Klaaro extracts data using AI and generates a compliant UBL file, ready to send via your favorite Access Point (Billit, Accountable, e-invoice.be, Odoo...).",
+            "cta_start": "Try for free →",
+            "cta_demo": "Watch demo (1 min)",
+            "trust_signal": "Built in Belgium 🇧🇪",
+            "mockup": {
+                "label": "Invoices",
+                "status": "On track"
+            }
+        },
+        "trust": {
+            "europe": "🇪🇺 Data hosted in Europe",
+            "gdpr": "🔒 GDPR-native",
+            "peppol": "✅ Peppol BIS 3.0"
+        },
+        "partners": {
+            "title": "Compatible with your favorite tool",
+            "subtitle": "Klaaro generates a standard UBL that you import into any Peppol software. No lock-in, you stay in control.",
+            "tooltip": "See how to import into {partner}"
         },
         "features": {
+            "title": "How it works?",
             "scan": {
-                "title": "📸 Smart Scan",
-                "desc": "Take a photo, our AI extracts everything (VAT, date, amount). No more manual entry."
+                "title": "Intelligent Scan",
+                "desc": "Photo or PDF, AI automatically extracts VAT, date, amounts, supplier. You validate data in 1 click."
             },
             "organize": {
-                "title": "📂 Auto Filing",
-                "desc": "Your invoices are sorted and secure. Find any document in 2 seconds."
+                "title": "Guaranteed Compliant UBL",
+                "desc": "Automatic generation of a UBL BIS 3.0 file compliant with Belgian and European regulations. Validated against official Peppol specifications."
             },
             "export": {
-                "title": "📤 Accountant Export",
-                "accountant_love": "✅ Your accountant will love you. They receive clean files, without chasing after your papers."
+                "title": "Send via your AP",
+                "accountant_love": "Download the UBL and import it into Billit, Accountable, Odoo or your accounting software. No tool changes."
             }
+        },
+        "faq": {
+            "title": "Frequently Asked Questions",
+            "questions": [
+                {
+                    "q": "Who must use Peppol in Belgium?",
+                    "a": "All freelancers and B2B companies must send/receive their invoices via Peppol since January 1st, 2026. This includes artisans, consultants, doctors, and generally any independent activity subject to VAT."
+                },
+                {
+                    "q": "Why doesn't Klaaro do automatic Peppol sending?",
+                    "a": "We want you to keep control of your Access Point (the Peppol operator that sends your invoices). Klaaro generates a standard UBL file that you import into Billit, Accountable, Odoo or your accounting software. Automatic sending will be available in Klaaro Pro+ (on waitlist)."
+                },
+                {
+                    "q": "How does it work with my current accountant?",
+                    "a": "Klaaro doesn't replace your accountant. You scan your invoices, download the UBL, and send it to your accountant as usual. Most Belgian accountants accept UBL natively."
+                },
+                {
+                    "q": "Is my data secure?",
+                    "a": "Yes. Klaaro hosts all data in Europe on its own infrastructure (no US cloud), with GDPR-native encryption. Your invoices are private and never shared."
+                },
+                {
+                    "q": "How much does it really cost?",
+                    "a": "Klaaro itself: €0 for Free (3 invoices/month) or €9.99/month for Pro (unlimited). Your Peppol Access Point costs are managed directly with them (Billit ~€7/month, Accountable ~€19/month, e-invoice.be ~€0.25/invoice, etc.)."
+                }
+            ]
+        },
+        "footer": {
+            "tagline": "Your Peppol invoices in 1 photo.",
+            "made_in": "Designed in Belgium 🇧🇪",
+            "product": "Product",
+            "pricing": "Pricing",
+            "demo": "Demo",
+            "faq": "FAQ",
+            "waitlist": "Pro+ Waitlist",
+            "legal_contact": "Legal & Contact",
+            "tos": "Terms of Service",
+            "sales_terms": "Terms of Sale",
+            "mentions": "Legal Mentions",
+            "copyright": "© {year} GD-Solutions · BCE: BE0XXX.XXX.XXX · Mouscron, Belgium"
         }
     },
     "Auth": {
@@ -59,7 +166,7 @@
     "Credits": {
         "myCredits": "My Credits",
         "available": "available",
-        "buyPack": "Buy credits",
+        "buyPack": "Buy",
         "popular": "Popular",
         "success": "Payment successful!",
         "success_desc": "Your credits have been added to your account.",
@@ -68,6 +175,28 @@
         "logout": "Log out",
         "stripe_secure": "Secure payment by Stripe.",
         "instant": "Credits are added instantly after validation.",
+        "unlimited": "Unlimited",
+        "credits": "credits",
+        "pro_badge": "PRO",
+        "current_plan": "CURRENT PLAN",
+        "subscriptions_title": "Unlimited Subscriptions",
+        "topup_title": "Credits Recharge",
+        "unlimited_scans": "Unlimited AI scans",
+        "packs": {
+            "discovery": "Discovery Pack",
+            "pro": "Pro Pack",
+            "business": "Business Pack",
+            "monthly": "Monthly Subscription",
+            "yearly": "Yearly Subscription"
+        },
+        "periods": {
+            "month": "month",
+            "year": "year"
+        },
+        "android": {
+            "message": "Manage your subscription and credits from your web space at {url}",
+            "cta": "Go to Web"
+        },
         "Nav": {
             "credits": "Credits"
         }
@@ -84,7 +213,61 @@
             "cta": "Scan my first invoice"
         },
         "supplierUnknown": "Unknown",
-        "statusOK": "OK"
+        "statusOK": "OK",
+        "search_placeholder": "Search...",
+        "status_all": "All statuses",
+        "sent_bulk": "Sent",
+        "empty_search": "No invoices match your search.",
+        "select_all": "Select all",
+        "unknown_supplier": "Unknown supplier",
+        "not_generated": "Not generated",
+        "status_updated": "Status updated",
+        "error_update": "Error while updating"
+    },
+    "Pricing": {
+        "title": "A plan for every step",
+        "subtitle": "Start for free, upgrade to Pro when you're ready.",
+        "plans": {
+            "free": {
+                "name": "Free",
+                "price": "€0",
+                "period": "/month",
+                "features": [
+                    "3 invoices / month",
+                    "AI Scan + UBL generation",
+                    "Unlimited UBL download (on the 3 invoices)",
+                    "30 days storage"
+                ],
+                "cta": "Start for free"
+            },
+            "pro": {
+                "name": "Pro",
+                "price": "€9.99",
+                "period": "/month",
+                "features": [
+                    "Unlimited scans",
+                    "High priority AI scan",
+                    "Peppol UBL generation",
+                    "Secure archiving (5 years)",
+                    "Priority support"
+                ],
+                "cta": "Go Pro",
+                "popular": "Popular"
+            },
+            "proPlus": {
+                "name": "Pro+ (Soon)",
+                "price": "€14.99",
+                "period": "/month",
+                "features": [
+                    "All Pro features",
+                    "Automatic Peppol sending",
+                    "Zero third-party software required",
+                    "Live delivery status"
+                ],
+                "cta": "Join waitlist",
+                "comingSoon": "Coming soon"
+            }
+        }
     },
     "Scan": {
         "title": "Scan",
@@ -100,13 +283,14 @@
         "downloadXml": "XML UBL",
         "downloadPdf": "Download PDF",
         "emailModal": {
-            "title": "Send invoice",
+            "title": "Send Invoice",
+            "recipient": "Recipient Email",
             "placeholder": "client@example.com",
             "cancel": "Cancel",
             "send": "Send",
             "sending": "Sending...",
             "success": "Email sent successfully!",
-            "error": "Error during sending."
+            "error": "Error while sending."
         },
         "form": {
             "editMode": "Edit Mode",
@@ -119,7 +303,8 @@
             "vat": "VAT",
             "phone": "Phone",
             "date": "Date",
-            "invoiceNumber": "Invoice No.",
+            "due_date": "Due Date",
+            "invoiceNumber": "Invoice N°",
             "items": "Items / Services",
             "priceExcl": "Excl. VAT",
             "priceIncl": "Incl. VAT",
@@ -140,7 +325,29 @@
             "pdfError": "Error during PDF generation",
             "too_many_requests": "Too many requests. Please wait a minute.",
             "insufficient_credits": "Insufficient credits. Please recharge your account.",
-            "scan_failed": "Invoice scan failed."
+            "scan_failed": "Invoice scan failed.",
+            "reviewWarningTitle": "Check extracted data carefully",
+            "reviewWarningDesc": "AI has high accuracy but can make mistakes on:\n• Amounts (VAT and rounding)\n• Supplier VAT number\n• Issue date\n\nAll fields below are editable. Click on each field to check or correct.",
+            "needsReview": "To verify ⚠️",
+            "confirmData": "I have checked all data and confirm its accuracy",
+            "autoFixBannerTitle": "Information automatically recalculated by Klaaro",
+            "autoFixBannerDesc": "We adjusted {count} values after AI extraction to ensure calculation consistency. Check the fields marked in blue if necessary.",
+            "autoFixViewDetails": "View adjustment details",
+            "autoFixHideDetails": "Hide details",
+            "autoFixUndoAll": "⟲ Revert to original AI extracted values",
+            "autoFixUndo": "Undo",
+            "autoFixRecomputed": "Value automatically recalculated",
+            "vatSuggestion": "Belgium uses 0%, 6%, 12% or 21%.",
+            "vat0": "0% - Exempt / Reverse charge",
+            "vat6": "6% - Food, books, etc.",
+            "vat12": "12% - Restaurants, coal",
+            "vat21": "21% - Standard",
+            "vatOther": "Other...",
+            "totalsBlockTitle": "TOTALS",
+            "totalHT": "Total Excl. VAT",
+            "totalTTC": "Total Incl. VAT",
+            "vatOn": "VAT {rate}% on {base}",
+            "b2cPeppolWarning": "Peppol mode is only available for B2B invoices. Enable B2B Mode to generate a UBL."
         },
         "preview": {
             "title": "Invoice",
@@ -171,7 +378,9 @@
         "vatError": "Invalid VAT number. Expected format: BE0XXXXXXXXX with valid checksum.",
         "peppolId": "Peppol ID (KBO)",
         "vatFormat": "Format: BE0XXXXXXXXX (10 digits)",
-        "peppolDesc": "Used for Peppol EndpointID (scheme 0208)"
+        "peppolDesc": "Used for Peppol EndpointID (scheme 0208)",
+        "brandColor": "Brand color",
+        "brandColorDesc": "Will be used on your PDFs and interface."
     },
     "Nav": {
         "dashboard": "Dashboard",
@@ -194,7 +403,22 @@
         "success": "Invoice updated successfully!",
         "pdf": "Download PDF",
         "successPdf": "PDF downloaded successfully",
-        "errorPdf": "Error while downloading PDF"
+        "errorPdf": "Error while downloading PDF",
+        "pdfLabels": {
+            "title": "INVOICE",
+            "billed_to": "Billed to:",
+            "description": "Description",
+            "qty": "Qty",
+            "unit_price": "U.P.",
+            "vat": "VAT",
+            "total": "Total",
+            "total_excl": "Total Excl.",
+            "total_incl": "Total Incl.",
+            "vat_label": "VAT",
+            "company_fallback": "My Company",
+            "address_fallback": "Address not provided",
+            "vat_fallback": "VAT not provided"
+        }
     },
     "Legal": {
         "terms": {
@@ -206,9 +430,12 @@
             "content": "Your privacy is important to us. Klaaro collects the data necessary to manage your invoices. Your data is stored securely and is never sold to third parties. In accordance with GDPR, you have the right to access and correct your data."
         },
         "footer": {
-            "terms": "Terms",
+            "terms": "ToS",
             "privacy": "Privacy",
-            "all_rights_reserved": "All rights reserved."
+            "all_rights_reserved": "All rights reserved.",
+            "tos": "Terms of Service",
+            "sales_terms": "General Terms of Sale",
+            "mentions": "Legal Mentions"
         }
     }
 }

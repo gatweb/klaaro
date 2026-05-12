@@ -5,47 +5,154 @@
     },
     "Peppol": {
         "status": {
+            "draft": "Concept",
+            "ubl_generated": "UBL Gegenereerd",
+            "downloaded": "Gedownload",
+            "archived": "Gearchiveerd",
             "sent": "Verzonden",
-            "delivered": "Ontvangen",
-            "failed": "Mislukt",
-            "rejected": "Geweigerd"
-        },
-        "button": {
-            "send": "Verzenden via Peppol",
-            "sending": "Verzenden...",
-            "success": "Factuur succesvol verzonden via Peppol!",
-            "error": "Fout bij Peppol-verzending",
-            "alreadySent": "Al verzonden via Peppol"
+            "paid": "Betaald",
+            "unpaid": "Verschuldigd"
         },
         "history": {
-            "title": "Peppol Geschiedenis",
-            "empty": "Nog geen Peppol-verzendingen.",
+            "title": "Generatiegeschiedenis",
+            "empty": "Nog geen UBL-facturen gegenereerd.",
             "invoice": "Factuur",
-            "date": "Verzenddatum",
+            "date": "Generatiedatum",
             "status": "Status"
+        },
+        "generator": {
+            "title": "Peppol UBL Generatie",
+            "generate": "UBL-bestand genereren",
+            "generating": "Genereren...",
+            "success": "UBL-bestand succesvol gegenereerd!",
+            "error": "Fout bij generatie",
+            "preview": "XML Voorbeeld",
+            "download": "Download .xml",
+            "copy": "XML Kopiëren",
+            "copied": "Gekopieerd!"
+        },
+        "guide": {
+            "title": "Hoe verzenden via uw Access Point?",
+            "subtitle": "Importeer dit bestand in uw favoriete software om het over het Peppol-netwerk te verzenden.",
+            "partners": {
+                "billit": {
+                    "name": "Billit",
+                    "desc": "Sleep uw UBL-bestand naar Billit voor automatische verzending.",
+                    "step": "Importeren > Verkoop > Bestand slepen"
+                },
+                "accountable": {
+                    "name": "Accountable",
+                    "desc": "Importeer uw UBL in Accountable via de webinterface.",
+                    "step": "Inkomsten > Nieuwe factuur > UBL importeren"
+                },
+                "odoo": {
+                    "name": "Odoo",
+                    "desc": "Sleep de UBL naar de bijbehorende Odoo-factuur.",
+                    "step": "Boekhouding > Klanten > Facturen"
+                }
+            },
+            "noAp": "Nog geen Access Point?",
+            "recommendation": "We raden Billit (€5/maand) of e-invoice.be (betalen per factuur) aan om te beginnen."
+        },
+        "waitlist": {
+            "title": "🚀 Klaaro Pro+ — Automatische Peppol-verzending",
+            "desc": "We werken aan directe Peppol-verzending vanuit Klaaro, zonder een andere tool te gebruiken. Schrijf u in voor de wachtlijst: we laten het u weten zodra het klaar is en u profiteert van een speciale introductieprijs.",
+            "email": "Uw e-mailadres",
+            "invoiceCount": "Hoeveel facturen verstuurt u per maand?",
+            "counts": {
+                "less_10": "Minder dan 10",
+                "10_50": "10 tot 50",
+                "50_200": "50 tot 200",
+                "more_200": "Meer dan 200"
+            },
+            "priceLimit": "Wat is de maximale maandprijs die u bereid zou zijn te betalen voor inbegrepen automatische verzending?",
+            "prices": {
+                "price_14_99": "Tot €14,99/maand",
+                "price_19_99": "Tot €19.99/maand",
+                "price_29_99": "Tot €29.99/maand",
+                "no_limit": "Geen limiet"
+            },
+            "cta": "Lid worden van de wachtlijst",
+            "success": "U staat op de lijst!",
+            "successDesc": "U hoort als een van de eersten over de lancering van Klaaro Pro+. We bieden u ook een speciale introductieprijs aan. Tot snel 👋"
         }
     },
     "Landing": {
+        "badge": "Conform Peppol BIS 3.0 · Europese hosting",
         "hero": {
-            "title": "Vereenvoudig uw boekhouding met Klaaro.",
-            "subtitle": "Minder papierwerk, meer tijd voor uw bedrijf. Facturen scannen, extraheren en beheren was nog nooit zo eenvoudig.",
-            "cta_start": "Nu beginnen",
-            "cta_demo": "Bekijk demo",
-            "trust_signal": "Gebruikt door ondernemers in België"
+            "title": "Uw Peppol-facturen klaar in één foto.",
+            "subtitle": "Scan elke papieren of PDF-factuur. Klaaro extraheert gegevens met behulp van AI en genereert een conform UBL-bestand, klaar om te verzenden via uw favoriete Access Point (Billit, Accountable, e-invoice.be, Odoo...).",
+            "cta_start": "Gratis proberen →",
+            "cta_demo": "Bekijk demo (1 min)",
+            "trust_signal": "Gebouwd in België 🇧🇪",
+            "mockup": {
+                "label": "Facturen",
+                "status": "In orde"
+            }
+        },
+        "trust": {
+            "europe": "🇪🇺 Gegevens gehost in Europa",
+            "gdpr": "🔒 GDPR-native",
+            "peppol": "✅ Peppol BIS 3.0"
+        },
+        "partners": {
+            "title": "Compatibel met uw favoriete tool",
+            "subtitle": "Klaaro genereert een standaard UBL die u in elke Peppol-software importeert. Geen lock-in, u houdt de controle.",
+            "tooltip": "Bekijk hoe u kunt importeren in {partner}"
         },
         "features": {
+            "title": "Hoe werkt het?",
             "scan": {
-                "title": "📸 Intelligent Scannen",
-                "desc": "Maak een foto, onze AI extraheert alles (BTW, datum, bedrag). Geen handmatige invoer meer."
+                "title": "Intelligent Scannen",
+                "desc": "Foto of PDF, AI extraheert automatisch BTW, datum, bedragen, leverancier. U valideert gegevens in 1 klik."
             },
             "organize": {
-                "title": "📂 Automatisch Archiveren",
-                "desc": "Uw facturen zijn gesorteerd en veilig. Vind elk document in 2 seconden."
+                "title": "Gegarandeerd conform UBL",
+                "desc": "Automatische generatie van een UBL BIS 3.0-bestand dat voldoet aan de Belgische en Europese regelgeving. Gevalideerd tegen officiële Peppol-specificaties."
             },
             "export": {
-                "title": "📤 Accountant Export",
-                "accountant_love": "✅ Uw accountant zal van u houden. Ze ontvangen schone bestanden, zonder achter uw papieren aan te jagen."
+                "title": "Verzenden via uw AP",
+                "accountant_love": "Download de UBL en importeer deze in Billit, Accountable, Odoo of uw boekhoudsoftware. Geen verandering van tool."
             }
+        },
+        "faq": {
+            "title": "Veelgestelde vragen",
+            "questions": [
+                {
+                    "q": "Wie moet Peppol gebruiken in België?",
+                    "a": "Alle freelancers en B2B-bedrijven moeten hun facturen via Peppol verzenden/ontvangen sinds 1 januari 2026. Dit omvat ambachtslieden, consultants, artsen en over het algemeen elke onafhankelijke activiteit die onderworpen is aan BTW."
+                },
+                {
+                    "q": "Waarom doet Klaaro geen automatische Peppol-verzending?",
+                    "a": "We willen dat u de controle houdt over uw Access Point (de Peppol-operator die uw facturen verzendt). Klaaro genereert een standaard UBL-bestand dat u importeert in Billit, Accountable, Odoo of uw boekhoudsoftware. Automatische verzending zal beschikbaar zijn in Klaaro Pro+ (op wachtlijst)."
+                },
+                {
+                    "q": "Hoe werkt het met mijn huidige boekhouder?",
+                    "a": "Klaaro vervangt uw boekhouder niet. U scant uw facturen, downloadt de UBL en stuurt deze zoals gewoonlijk naar uw boekhouder. De meeste Belgische boekhouders accepteren UBL native."
+                },
+                {
+                    "q": "Zijn mijn gegevens veilig?",
+                    "a": "Ja. Klaaro host alle gegevens in Europa op zijn eigen infrastructuur (geen Amerikaanse cloud), met GDPR-native encryptie. Uw facturen zijn privé en worden nooit gedeeld."
+                },
+                {
+                    "q": "Hoeveel kost het echt?",
+                    "a": "Klaaro zelf: €0 voor Free (3 facturen/maand) of €9.99/maand voor Pro (onbeperkt). De kosten voor uw Peppol Access Point worden rechtstreeks met hen beheerd (Billit ~€7/maand, Accountable ~€19/maand, e-invoice.be ~€0.25/factuur, enz.)."
+                }
+            ]
+        },
+        "footer": {
+            "tagline": "Uw Peppol-facturen in 1 foto.",
+            "made_in": "Ontworpen in België 🇧🇪",
+            "product": "Product",
+            "pricing": "Tarieven",
+            "demo": "Demo",
+            "faq": "FAQ",
+            "waitlist": "Pro+ Wachtlijst",
+            "legal_contact": "Juridisch & Contact",
+            "tos": "Algemene Voorwaarden",
+            "sales_terms": "Verkoopvoorwaarden",
+            "mentions": "Juridische Vermeldingen",
+            "copyright": "© {year} GD-Solutions · BTW: BE0XXX.XXX.XXX · Moeskroen, België"
         }
     },
     "Auth": {
@@ -59,7 +166,7 @@
     "Credits": {
         "myCredits": "Mijn Credits",
         "available": "beschikbaar",
-        "buyPack": "Koop credits",
+        "buyPack": "Kopen",
         "popular": "Populair",
         "success": "Betaling geslaagd!",
         "success_desc": "Uw credits zijn toegevoegd aan uw account.",
@@ -68,6 +175,28 @@
         "logout": "Uitloggen",
         "stripe_secure": "Veilige betaling via Stripe.",
         "instant": "Credits worden direct na validatie toegevoegd.",
+        "unlimited": "Onbeperkt",
+        "credits": "credits",
+        "pro_badge": "PRO",
+        "current_plan": "HUIDIG PLAN",
+        "subscriptions_title": "Onbeperkte Abonnementen",
+        "topup_title": "Credits Opladen",
+        "unlimited_scans": "Onbeperkte AI-scans",
+        "packs": {
+            "discovery": "Ontdekkingspakket",
+            "pro": "Pro-pakket",
+            "business": "Business-pakket",
+            "monthly": "Maandabonnement",
+            "yearly": "Jaarabonnement"
+        },
+        "periods": {
+            "month": "maand",
+            "year": "jaar"
+        },
+        "android": {
+            "message": "Beheer uw abonnement en credits vanuit uw webruimte op {url}",
+            "cta": "Ga naar het Web"
+        },
         "Nav": {
             "credits": "Credits"
         }
@@ -84,7 +213,61 @@
             "cta": "Scan mijn eerste factuur"
         },
         "supplierUnknown": "Onbekend",
-        "statusOK": "OK"
+        "statusOK": "OK",
+        "search_placeholder": "Zoeken...",
+        "status_all": "Alle statussen",
+        "sent_bulk": "Verzonden",
+        "empty_search": "Geen facturen gevonden voor uw zoekopdracht.",
+        "select_all": "Alles selecteren",
+        "unknown_supplier": "Onbekende leverancier",
+        "not_generated": "Niet gegenereerd",
+        "status_updated": "Status bijgewerkt",
+        "error_update": "Fout bij bijwerken"
+    },
+    "Pricing": {
+        "title": "Een plan voor elke stap",
+        "subtitle": "Begin gratis, upgrade naar Pro wanneer u er klaar voor bent.",
+        "plans": {
+            "free": {
+                "name": "Free",
+                "price": "€0",
+                "period": "/maand",
+                "features": [
+                    "3 facturen / maand",
+                    "AI Scan + UBL-generatie",
+                    "Onbeperkte UBL-download (op de 3 facturen)",
+                    "30 dagen opslag"
+                ],
+                "cta": "Gratis beginnen"
+            },
+            "pro": {
+                "name": "Pro",
+                "price": "€9.99",
+                "period": "/maand",
+                "features": [
+                    "Onbeperkte scans",
+                    "Hoge prioriteit AI-scan",
+                    "Peppol UBL-generatie",
+                    "Veilige archivering (5 jaar)",
+                    "Prioritaire ondersteuning"
+                ],
+                "cta": "Ga Pro",
+                "popular": "Populair"
+            },
+            "proPlus": {
+                "name": "Pro+ (Binnenkort)",
+                "price": "€14.99",
+                "period": "/maand",
+                "features": [
+                    "Alle Pro-functies",
+                    "Automatische Peppol-verzending",
+                    "Geen software van derden vereist",
+                    "Live leveringsstatus"
+                ],
+                "cta": "Word lid van de wachtlijst",
+                "comingSoon": "Binnenkort beschikbaar"
+            }
+        }
     },
     "Scan": {
         "title": "Scannen",
@@ -101,6 +284,7 @@
         "downloadPdf": "Download PDF",
         "emailModal": {
             "title": "Factuur verzenden",
+            "recipient": "E-mail van de ontvanger",
             "placeholder": "klant@voorbeeld.com",
             "cancel": "Annuleren",
             "send": "Verzenden",
@@ -119,6 +303,7 @@
             "vat": "BTW",
             "phone": "Tel",
             "date": "Datum",
+            "due_date": "Vervaldatum",
             "invoiceNumber": "Factuurnummer",
             "items": "Artikelen / Diensten",
             "priceExcl": "Excl. BTW",
@@ -140,7 +325,29 @@
             "pdfError": "Fout bij het genereren van de PDF",
             "too_many_requests": "Te veel aanvragen. Wacht een minuut.",
             "insufficient_credits": "Onvoldoende credits. Laad uw account op.",
-            "scan_failed": "Factuurscan mislukt."
+            "scan_failed": "Factuurscan mislukt.",
+            "reviewWarningTitle": "Controleer geëxtraheerde gegevens zorgvuldig",
+            "reviewWarningDesc": "AI heeft een hoge nauwkeurigheid, maar kan fouten maken bij:\n• Bedragen (BTW en afronding)\n• BTW-nummer leverancier\n• Factuurdatum\n\nAlle velden hieronder zijn bewerkbaar. Klik op elk veld om te controleren of te corrigeren.",
+            "needsReview": "Te verifiëren ⚠️",
+            "confirmData": "Ik heb alle gegevens gecontroleerd en bevestig de juistheid ervan",
+            "autoFixBannerTitle": "Informatie automatisch herberekend door Klaaro",
+            "autoFixBannerDesc": "We hebben {count} waarden aangepast na AI-extractie om rekeningsconsistentie te garanderen. Controleer indien nodig de blauw gemarkeerde velden.",
+            "autoFixViewDetails": "Bekijk details van aanpassingen",
+            "autoFixHideDetails": "Details verbergen",
+            "autoFixUndoAll": "⟲ Terugkeren naar originele AI geëxtraheerde waarden",
+            "autoFixUndo": "Ongedaan maken",
+            "autoFixRecomputed": "Waarde automatisch herberekend",
+            "vatSuggestion": "België gebruikt 0%, 6%, 12% of 21%.",
+            "vat0": "0% - Vrijgesteld / Verlegd",
+            "vat6": "6% - Voeding, boeken, enz.",
+            "vat12": "12% - Horeca, steenkool",
+            "vat21": "21% - Standaard",
+            "vatOther": "Ander...",
+            "totalsBlockTitle": "TOTALEN",
+            "totalHT": "Totaal excl. BTW",
+            "totalTTC": "Totaal incl. BTW",
+            "vatOn": "BTW {rate}% op {base}",
+            "b2cPeppolWarning": "De Peppol-modus is alleen beschikbaar voor B2B-facturen. Schakel de B2B-modus in om een UBL te genereren."
         },
         "preview": {
             "title": "Factuur",
@@ -171,7 +378,9 @@
         "vatError": "Ongeldig BTW-nummer. Verwacht formaat: BE0XXXXXXXXX met geldige controle.",
         "peppolId": "Peppol ID (KBO)",
         "vatFormat": "Formaat: BE0XXXXXXXXX (10 cijfers)",
-        "peppolDesc": "Gebruikt voor Peppol EndpointID (schema 0208)"
+        "peppolDesc": "Gebruikt voor Peppol EndpointID (schema 0208)",
+        "brandColor": "Merkkleur",
+        "brandColorDesc": "Zal worden gebruikt op uw PDF's en interface."
     },
     "Nav": {
         "dashboard": "Dashboard",
@@ -194,7 +403,22 @@
         "success": "Factuur succesvol bijgewerkt!",
         "pdf": "Download PDF",
         "successPdf": "PDF succesvol gedownload",
-        "errorPdf": "Fout bij het downloaden van de PDF"
+        "errorPdf": "Fout bij het downloaden van de PDF",
+        "pdfLabels": {
+            "title": "FACTUUR",
+            "billed_to": "Gefactureerd aan:",
+            "description": "Omschrijving",
+            "qty": "Aant.",
+            "unit_price": "E.P.",
+            "vat": "BTW",
+            "total": "Totaal",
+            "total_excl": "Totaal excl.",
+            "total_incl": "Totaal incl.",
+            "vat_label": "BTW",
+            "company_fallback": "Mijn Bedrijf",
+            "address_fallback": "Adres niet opgegeven",
+            "vat_fallback": "BTW niet opgegeven"
+        }
     },
     "Legal": {
         "terms": {
@@ -208,7 +432,10 @@
         "footer": {
             "terms": "Voorwaarden",
             "privacy": "Privacy",
-            "all_rights_reserved": "Alle rechten voorbehouden."
+            "all_rights_reserved": "Alle rechten voorbehouden.",
+            "tos": "Algemene Voorwaarden",
+            "sales_terms": "Algemene Verkoopvoorwaarden",
+            "mentions": "Juridische Vermeldingen"
         }
     }
 }

@@ -89,9 +89,9 @@ export default function ScanPage() {
         }
     }
 
-    const handleSave = async (data: InvoiceData) => {
+    const handleSave = async (data: InvoiceData, isB2B: boolean) => {
         try {
-            const result = await saveInvoice(data)
+            const result = await saveInvoice(data, isB2B)
             if (result.success) {
                 setSavedInvoice(result.invoice)
                 setFormData(data)

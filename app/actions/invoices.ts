@@ -6,9 +6,9 @@ import { revalidatePath } from 'next/cache'
 
 import { generateUBL } from '@/lib/ubl'
 
-export async function saveInvoice(data: InvoiceData) {
+export async function saveInvoice(data: InvoiceData, isB2B: boolean = true) {
     const supabase = await createClient()
-    console.log("INVOKING SAVE INVOICE ACTION v1.3.3");
+    console.log(">>> SAVE INVOICE ATTEMPT", { invoice_number: data.invoice_number, isB2B });
 
     // Get current user
     const { data: { user } } = await supabase.auth.getUser()
@@ -29,6 +29,7 @@ export async function saveInvoice(data: InvoiceData) {
     const { data: insertedInvoice, error } = await supabase.from('invoices').insert({
         user_id: user.id,
         extracted_data: data, // JSONB column
+        is_b2b: isB2B,
         ubl_xml: ublXml, // Save the generated XML
         status: 'validated', // lowercase enum match
         created_at: new Date().toISOString(),
@@ -43,7 +44,7 @@ export async function saveInvoice(data: InvoiceData) {
     return { success: true, invoice: insertedInvoice }
 }
 
-export async function updateInvoice(id: string, data: InvoiceData) {
+export async function updateInvoice(id: string, data: InvoiceData, isB2B: boolean = true) {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
 
@@ -53,16 +54,29 @@ export async function updateInvoice(id: string, data: InvoiceData) {
     const { data: profile } = await supabase.from('profiles').select('*').eq('id', user.id).single()
     const ublXml = generateUBL(data, profile || { company_name: user.email })
 
-    const { error } = await supabase
+    console.log(">>> UPDATE INVOICE ATTEMPT", { id, invoice_number: data.invoice_number, isB2B });
+    const { data: updatedRows, error } = await supabase
         .from('invoices')
         .update({
             extracted_data: data,
+            is_b2b: isB2B,
             ubl_xml: ublXml
         })
         .eq('id', id)
         .eq('user_id', user.id)
+        .select()
 
-    if (error) throw error
+    if (error) {
+        console.error(">>> UPDATE INVOICE ERROR:", error);
+        throw error
+    }
+
+    if (!updatedRows || updatedRows.length === 0) {
+        console.error(">>> UPDATE INVOICE FAILED: No row updated. Check if ID exists and belongs to user.", { id, userId: user.id });
+        throw new Error("Erreur : La facture n'a pas pu être mise à jour (non trouvée ou accès refusé).")
+    }
+
+    console.log(">>> UPDATE INVOICE SUCCESS");
     revalidatePath('/dashboard')
     revalidatePath(`/invoices/${id}`)
     return { success: true }
@@ -99,6 +113,24 @@ export async function updateUBLStatus(id: string, status: 'draft' | 'ubl_generat
     return { success: true }
 }
 
+export async function updatePaymentStatus(id: string, status: 'paid' | 'unpaid') {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+
+    if (!user) throw new Error('Unauthorized')
+
+    const { error } = await supabase
+        .from('invoices')
+        .update({ payment_status: status })
+        .eq('id', id)
+        .eq('user_id', user.id)
+
+    if (error) throw error
+    revalidatePath('/dashboard')
+    revalidatePath(`/invoices/${id}`)
+    return { success: true }
+}
+
 export async function updateInvoiceStatus(id: string, status: string) {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
@@ -107,7 +139,7 @@ export async function updateInvoiceStatus(id: string, status: string) {
 
     const { error } = await supabase
         .from('invoices')
-        .update({ ubl_status: status }) // Assuming we meant ubl_status for "sent"
+        .update({ ubl_status: status })
         .eq('id', id)
         .eq('user_id', user.id)
 

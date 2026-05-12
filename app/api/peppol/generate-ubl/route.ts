@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/utils/supabase/server';
 import { generateUBL } from '@/lib/peppol/generators/ublGenerator';
+import { validateInvoice } from '@/lib/peppol/validators/invoiceValidator';
 
 export async function POST(request: NextRequest) {
     const supabase = await createClient();
@@ -45,7 +46,16 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Profile not found' }, { status: 404 });
         }
 
-        // 4. Generate UBL XML
+        // 4. Validate Invoice
+        const validation = validateInvoice(invoice.extracted_data as any, profile, client);
+        if (!validation.valid) {
+            return NextResponse.json({ 
+                error: 'VALIDATION_FAILED', 
+                errors: validation.errors 
+            }, { status: 422 });
+        }
+
+        // 5. Generate UBL XML
         const xml = generateUBL(invoice, profile, client, options);
 
         // 5. Update Invoice with XML and Status

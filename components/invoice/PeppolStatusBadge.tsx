@@ -3,15 +3,22 @@ import { CheckCircle2, Clock, XCircle, AlertCircle, Send, FileCode } from 'lucid
 import { clsx } from 'clsx';
 
 interface PeppolStatusBadgeProps {
-    status?: 'draft' | 'ubl_generated' | 'downloaded' | 'archived' | 'sent';
+    status?: 'draft' | 'ubl_generated' | 'downloaded' | 'archived' | 'sent' | 'paid' | 'unpaid';
 }
 
 export function PeppolStatusBadge({ status }: PeppolStatusBadgeProps) {
     const t = useTranslations('Peppol.status');
 
-    if (!status || status === 'draft') return null;
+    if (!status) return null;
 
     const config = {
+        draft: {
+            icon: Clock,
+            bg: 'bg-slate-50',
+            text: 'text-slate-500',
+            border: 'border-slate-200',
+            label: t('draft')
+        },
         ubl_generated: {
             icon: FileCode,
             bg: 'bg-blue-50',
@@ -35,10 +42,24 @@ export function PeppolStatusBadge({ status }: PeppolStatusBadgeProps) {
         },
         sent: {
             icon: Send,
+            bg: 'bg-indigo-50',
+            text: 'text-indigo-600',
+            border: 'border-indigo-100',
+            label: t('sent')
+        },
+        paid: {
+            icon: CheckCircle2,
             bg: 'bg-emerald-50',
             text: 'text-emerald-700',
             border: 'border-emerald-200',
-            label: 'Envoyée'
+            label: t('paid')
+        },
+        unpaid: {
+            icon: AlertCircle,
+            bg: 'bg-rose-50',
+            text: 'text-rose-600',
+            border: 'border-rose-100',
+            label: t('unpaid')
         }
     };
 

@@ -7,8 +7,8 @@ import { PeppolStatusBadge } from '@/components/invoice/PeppolStatusBadge';
 import { clsx } from 'clsx';
 import { toast } from 'sonner';
 import JSZip from 'jszip';
-import { useTranslations } from 'next-intl';
-import { updateInvoiceStatus, deleteInvoices } from '@/app/actions/invoices';
+import { useTranslations, useLocale } from 'next-intl';
+import { updateInvoiceStatus, deleteInvoices, updatePaymentStatus } from '@/app/actions/invoices';
 
 interface InvoiceListProps {
     invoices: any[];
@@ -16,6 +16,8 @@ interface InvoiceListProps {
 
 export function InvoiceList({ invoices: initialInvoices }: InvoiceListProps) {
     const t = useTranslations('Dashboard');
+    const tStatus = useTranslations('Peppol.status');
+    const locale = useLocale();
     const [invoices, setInvoices] = useState(initialInvoices);
     const [search, setSearch] = useState('');
     const [statusFilter, setStatusFilter] = useState('all');
@@ -52,7 +54,7 @@ export function InvoiceList({ invoices: initialInvoices }: InvoiceListProps) {
             const date = new Date(inv.created_at);
             // Example: '2026-05' for sorting
             const sortKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-            const label = date.toLocaleDateString('fr-BE', { month: 'long', year: 'numeric' });
+            const label = date.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
             
             if (!groups[sortKey]) groups[sortKey] = { label, items: [] };
             groups[sortKey].items.push(inv);
@@ -68,6 +70,26 @@ export function InvoiceList({ invoices: initialInvoices }: InvoiceListProps) {
             setSelectedIds(prev => Array.from(new Set([...prev, ...ids])));
         } else {
             setSelectedIds(prev => prev.filter(id => !ids.includes(id)));
+        }
+    };
+
+    const togglePaymentStatus = async (id: string, currentStatus: string) => {
+        const newStatus = currentStatus === 'paid' ? 'unpaid' : 'paid';
+        
+        // Optimistic update
+        setInvoices(prev => prev.map(inv => 
+            inv.id === id ? { ...inv, payment_status: newStatus } : inv
+        ));
+
+        try {
+            await updatePaymentStatus(id, newStatus);
+            toast.success(t('status_updated') || 'Statut mis à jour');
+        } catch (e) {
+            // Revert on error
+            setInvoices(prev => prev.map(inv => 
+                inv.id === id ? { ...inv, payment_status: currentStatus } : inv
+            ));
+            toast.error(t('error_update') || 'Erreur lors de la mise à jour');
         }
     };
 
@@ -141,7 +163,7 @@ export function InvoiceList({ invoices: initialInvoices }: InvoiceListProps) {
                         <Search className="absolute left-3 top-2.5 w-5 h-5 text-slate-400" />
                         <input
                             type="text"
-                            placeholder="Rechercher..."
+                            placeholder={t('search_placeholder')}
                             value={search}
                             onChange={e => setSearch(e.target.value)}
                             className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500 transition-all text-sm"
@@ -152,11 +174,11 @@ export function InvoiceList({ invoices: initialInvoices }: InvoiceListProps) {
                         onChange={e => setStatusFilter(e.target.value)}
                         className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500 bg-white text-sm cursor-pointer"
                     >
-                        <option value="all">Tous les statuts</option>
-                        <option value="draft">Brouillon</option>
-                        <option value="ubl_generated">UBL Généré</option>
-                        <option value="downloaded">Téléchargé</option>
-                        <option value="sent">Envoyée</option>
+                        <option value="all">{t('status_all')}</option>
+                        <option value="draft">{tStatus('draft')}</option>
+                        <option value="ubl_generated">{tStatus('ubl_generated')}</option>
+                        <option value="downloaded">{tStatus('downloaded')}</option>
+                        <option value="sent">{tStatus('sent') || "Envoyée"}</option>
                     </select>
                 </div>
                 
@@ -167,7 +189,7 @@ export function InvoiceList({ invoices: initialInvoices }: InvoiceListProps) {
                             <Download className="w-4 h-4" /> ZIP
                         </button>
                         <button onClick={handleMarkAsSent} className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-blue-200 text-blue-700 rounded-lg hover:bg-blue-50 text-xs font-bold transition-colors shadow-sm">
-                            <Send className="w-4 h-4" /> Envoyées
+                            <Send className="w-4 h-4" /> {t('sent_bulk')}
                         </button>
                         <button onClick={handleDelete} className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-red-200 text-red-600 rounded-lg hover:bg-red-50 text-xs font-bold transition-colors shadow-sm">
                             <Trash2 className="w-4 h-4" />
@@ -183,7 +205,7 @@ export function InvoiceList({ invoices: initialInvoices }: InvoiceListProps) {
                         <div className="bg-slate-100 w-16 h-16 rounded-full flex items-center justify-center">
                             <Filter className="w-8 h-8 text-slate-400" />
                         </div>
-                        <p className="text-slate-500 font-medium">Aucune facture ne correspond à votre recherche.</p>
+                        <p className="text-slate-500 font-medium">{t('empty_search')}</p>
                     </div>
                 ) : (
                     groupedInvoices.map((group) => {
@@ -210,7 +232,7 @@ export function InvoiceList({ invoices: initialInvoices }: InvoiceListProps) {
                                             onChange={(e) => handleSelectAll(e.target.checked, items)}
                                             className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
                                         />
-                                        <span className="hidden sm:inline">Tout sélectionner</span>
+                                        <span className="hidden sm:inline">{t('select_all')}</span>
                                     </div>
                                 </div>
                                 
@@ -219,7 +241,7 @@ export function InvoiceList({ invoices: initialInvoices }: InvoiceListProps) {
                                         {items.map((invoice: any) => {
                                             const data = invoice.extracted_data || {};
                                             const isSelected = selectedIds.includes(invoice.id);
-                                            const supplierName = data.supplier_name?.trim() ? data.supplier_name.trim() : 'Fournisseur inconnu';
+                                            const supplierName = data.supplier_name?.trim() ? data.supplier_name.trim() : t('unknown_supplier');
                                             
                                             return (
                                                 <div key={invoice.id} className={clsx(
@@ -244,7 +266,7 @@ export function InvoiceList({ invoices: initialInvoices }: InvoiceListProps) {
                                                         <div className="flex-1 min-w-0 flex flex-col">
                                                             <div className="flex justify-between items-start gap-3">
                                                                 <Link href={`/invoices/${invoice.id}`} className="font-extrabold text-slate-900 text-base md:text-lg hover:text-blue-600 transition-colors block break-words flex-1">
-                                                                    {data.supplier_name || 'Fournisseur inconnu'}
+                                                                    {data.supplier_name || t('unknown_supplier')}
                                                                 </Link>
                                                                 <div className="font-black text-slate-900 text-lg md:text-xl whitespace-nowrap shrink-0 text-right">
                                                                     {data.total_amount ? `${Number(data.total_amount).toFixed(2)} €` : '-'}
@@ -257,12 +279,23 @@ export function InvoiceList({ invoices: initialInvoices }: InvoiceListProps) {
                                                                             #{data.invoice_number || invoice.id.slice(0, 4)}
                                                                         </span>
                                                                         <span className="font-medium text-slate-600">
-                                                                            {new Date(invoice.created_at).toLocaleDateString('fr-BE', { day: '2-digit', month: 'short', year: 'numeric' })}
+                                                                            {new Date(invoice.created_at).toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' })}
                                                                         </span>
                                                                     </div>
                                                                 </div>
                                                                 <div className="flex items-center gap-3">
-                                                                    {invoice.ubl_status ? <PeppolStatusBadge status={invoice.ubl_status} /> : <div className="hidden sm:block text-xs text-slate-300 italic">Non généré</div>}
+                                                                    <div className="flex flex-wrap items-center gap-2">
+                                                                        <PeppolStatusBadge status={invoice.ubl_status as any} />
+                                                                        <button 
+                                                                            onClick={(e) => {
+                                                                                e.stopPropagation();
+                                                                                togglePaymentStatus(invoice.id, invoice.payment_status);
+                                                                            }}
+                                                                            className="hover:opacity-80 transition-opacity"
+                                                                        >
+                                                                            <PeppolStatusBadge status={(invoice.payment_status || 'unpaid') as any} />
+                                                                        </button>
+                                                                    </div>
                                                                     <Link href={`/invoices/${invoice.id}`} className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors border border-slate-100 bg-slate-50">
                                                                         <MoreHorizontal className="w-5 h-5" />
                                                                     </Link>

@@ -36,9 +36,9 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
     // Email State
     const [showEmailModal, setShowEmailModal] = useState(false)
 
-    const handleSave = async (newData: InvoiceData) => {
+    const handleSave = async (newData: InvoiceData, isB2B: boolean) => {
         try {
-            await updateInvoiceAction(invoice.id, newData)
+            await updateInvoiceAction(invoice.id, newData, isB2B)
             setInvoiceData(newData)
             setIsEditing(false)
             toast.success(t('success')) // Wait, need to add success key or reuse another
@@ -65,7 +65,8 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
 
     const downloadPdf = async () => {
         try {
-            const blob = await pdf(<InvoicePDF invoiceData={invoiceData} userProfile={userProfile} />).toBlob();
+            const labels = t.raw('pdfLabels');
+            const blob = await pdf(<InvoicePDF invoiceData={invoiceData} userProfile={userProfile} labels={labels} />).toBlob();
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -100,7 +101,8 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
                     </h1>
                     {!isEditing && (
                         <div className="flex items-center gap-2">
-                            <PeppolStatusBadge status={invoice.ubl_status} />
+                            <PeppolStatusBadge status={invoice.ubl_status as any} />
+                            <PeppolStatusBadge status={(invoice.payment_status || 'unpaid') as any} />
                             <button onClick={() => setIsEditing(true)} className="p-2 hover:bg-slate-100 rounded-full transition-colors bg-white/50 backdrop-blur-md text-blue-600">
                                 <Edit2 className="w-5 h-5" />
                             </button>
@@ -113,6 +115,7 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
                         <InvoiceReviewBanner />
                         <InvoiceForm
                             initialData={invoiceData}
+                            initialIsB2B={invoice.is_b2b ?? true}
                             onSave={handleSave}
                             onCancel={() => setIsEditing(false)}
                         />
@@ -147,23 +150,31 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
 
                         {invoice.ubl_status !== 'ubl_generated' && invoice.ubl_status !== 'downloaded' && (
                             <div className="bg-white border border-blue-100 rounded-2xl p-6 shadow-sm space-y-4">
-                                <label className="flex items-start gap-3 cursor-pointer p-2 hover:bg-slate-50 rounded-lg transition-colors">
-                                    <input 
-                                        type="checkbox" 
-                                        checked={dataConfirmed}
-                                        onChange={(e) => setDataConfirmed(e.target.checked)}
-                                        className="mt-1 w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
-                                    />
-                                    <span className="text-sm font-medium text-slate-700 leading-relaxed">
-                                        {tForm('confirmData') || "J'ai vérifié toutes les données et confirme leur exactitude"}
-                                    </span>
-                                </label>
-                                
-                                <UBLGenerateButton 
-                                    invoiceId={invoice.id} 
-                                    status={invoice.ubl_status}
-                                    disabled={!dataConfirmed}
-                                />
+                                {invoice.is_b2b === false ? (
+                                    <div className="p-4 bg-amber-50 text-amber-800 rounded-xl text-sm font-medium border border-amber-200">
+                                        {tForm('b2cPeppolWarning')}
+                                    </div>
+                                ) : (
+                                    <>
+                                        <label className="flex items-start gap-3 cursor-pointer p-2 hover:bg-slate-50 rounded-lg transition-colors">
+                                            <input 
+                                                type="checkbox" 
+                                                checked={dataConfirmed}
+                                                onChange={(e) => setDataConfirmed(e.target.checked)}
+                                                className="mt-1 w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                                            />
+                                            <span className="text-sm font-medium text-slate-700 leading-relaxed">
+                                                {tForm('confirmData') || "J'ai vérifié toutes les données et confirme leur exactitude"}
+                                            </span>
+                                        </label>
+                                        
+                                        <UBLGenerateButton 
+                                            invoiceId={invoice.id} 
+                                            status={invoice.ubl_status}
+                                            disabled={!dataConfirmed}
+                                        />
+                                    </>
+                                )}
                             </div>
                         )}
 

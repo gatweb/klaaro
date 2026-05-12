@@ -99,18 +99,18 @@ export default function CreditsPage() {
                     <div className="flex flex-col items-center gap-2">
                         <div className="flex items-baseline gap-1">
                             <span className="text-4xl font-bold text-slate-900">
-                                {isPro ? 'Illimités' : (credits !== null ? credits : '...')}
+                                {isPro ? t('unlimited') : (credits !== null ? credits : '...')}
                             </span>
-                            {!isPro && <span className="text-sm font-medium text-slate-500">crédits</span>}
+                            {!isPro && <span className="text-sm font-medium text-slate-500">{t('credits')}</span>}
                         </div>
                         {isPro && (
                             <div className="flex flex-col items-center gap-1">
                                 <span className="bg-gradient-to-r from-amber-400 to-amber-600 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
-                                    <ShieldCheck className="w-3 h-3" /> PRO
+                                    <ShieldCheck className="w-3 h-3" /> {t('pro_badge')}
                                 </span>
                                 {activePlan && (
                                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">
-                                        {getPack(activePlan)?.name || activePlan}
+                                        {t(`packs.${getPack(activePlan)?.nameKey}`) || activePlan}
                                     </span>
                                 )}
                             </div>
@@ -141,18 +141,33 @@ export default function CreditsPage() {
                 )}
 
                 {isAndroidDevice && (
-                    <div className="p-4 bg-blue-50 border border-blue-100 rounded-2xl flex items-start gap-3">
-                        <AlertCircle className="h-5 w-5 text-blue-600 mt-0.5 shrink-0" />
-                        <p className="text-sm text-blue-800 font-medium">
-                            Gérez votre abonnement et vos crédits depuis votre espace web sur <strong className="text-blue-900">https://klaaro.be</strong>
-                        </p>
+                    <div className="p-6 bg-blue-600 rounded-[2rem] shadow-xl shadow-blue-500/20 text-white space-y-4">
+                        <div className="flex items-start gap-4">
+                            <div className="p-3 bg-white/20 rounded-2xl">
+                                <AlertCircle className="h-6 w-6 text-white" />
+                            </div>
+                            <div className="space-y-1">
+                                <h3 className="font-bold text-lg">Google Play Policy</h3>
+                                <p className="text-sm text-blue-50 font-medium">
+                                    {t('android.message', { url: 'https://klaaro.be' })}
+                                </p>
+                            </div>
+                        </div>
+                        <a 
+                            href="https://klaaro.be" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-center gap-2 w-full py-4 bg-white text-blue-600 rounded-2xl font-black shadow-lg hover:bg-blue-50 transition-all active:scale-[0.98]"
+                        >
+                            {t('android.cta')}
+                        </a>
                     </div>
                 )}
 
                 {/* Subscriptions Section */}
                 {!isAndroidDevice && (
                     <section className="space-y-3">
-                        <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider px-1">Abonnements Illimités</h2>
+                        <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider px-1">{t('subscriptions_title')}</h2>
                         <div className="grid gap-3">
                             {SUBSCRIPTION_PRICING.map((sub) => (
                                 <button
@@ -168,17 +183,17 @@ export default function CreditsPage() {
                                             <Sparkles className="h-6 w-6" />
                                         </div>
                                         <div>
-                                            <h3 className="font-semibold text-slate-900">{sub.name}</h3>
-                                            <p className="text-sm text-slate-500">Scans illimités par IA</p>
+                                            <h3 className="font-semibold text-slate-900">{t(`packs.${sub.nameKey}`)}</h3>
+                                            <p className="text-sm text-slate-500">{t('unlimited_scans')}</p>
                                         </div>
                                     </div>
                                     <div className="flex flex-col items-end">
                                         <span className="font-bold text-lg text-slate-900">
-                                            {(sub.price / 100).toLocaleString('fr-BE', { style: 'currency', currency: 'EUR' })}
-                                            <span className="text-[10px] text-slate-400">/{sub.interval === 'year' ? 'an' : 'mois'}</span>
+                                            {(sub.price / 100).toLocaleString(undefined, { style: 'currency', currency: 'EUR' })}
+                                            <span className="text-[10px] text-slate-400">/{t(`periods.${sub.interval}`)}</span>
                                         </span>
                                         {isPro && activePlan === sub.id ? (
-                                            <span className="text-[10px] font-bold text-amber-600">PLAN ACTUEL</span>
+                                            <span className="text-[10px] font-bold text-amber-600">{t('current_plan')}</span>
                                         ) : (
                                             <span className="text-xs font-medium text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">Choisir &rarr;</span>
                                         )}
@@ -191,7 +206,7 @@ export default function CreditsPage() {
 
                 {/* Credits Section */}
                 <section className="space-y-3">
-                    <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider px-1">Recharge de crédits</h2>
+                    <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider px-1">{t('topup_title')}</h2>
                     <div className="grid gap-3">
                         {CREDITS_PRICING.map((pack) => (
                             <button
@@ -206,17 +221,17 @@ export default function CreditsPage() {
                                     </div>
                                     <div>
                                         <h3 className="font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
-                                            {pack.name}
+                                            {t(`packs.${pack.nameKey}`)}
                                         </h3>
                                         <p className="text-sm text-slate-500">
-                                            +{pack.credits} crédits
+                                            +{pack.credits} {t('credits')}
                                         </p>
                                     </div>
                                 </div>
 
                                 <div className="flex flex-col items-end">
                                     <span className="font-bold text-lg text-slate-900">
-                                        {(pack.price / 100).toLocaleString('fr-BE', { style: 'currency', currency: 'EUR' })}
+                                        {(pack.price / 100).toLocaleString(undefined, { style: 'currency', currency: 'EUR' })}
                                     </span>
                                     {!isAndroidDevice && (
                                         <span className="text-xs font-medium text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">

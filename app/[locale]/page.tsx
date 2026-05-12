@@ -10,6 +10,8 @@ import { ProPlusWaitlistModal } from '@/components/modals/ProPlusWaitlistModal';
 
 export default function LandingPage() {
     const t = useTranslations('Landing');
+    const tPrivacy = useTranslations('Legal.privacy');
+    const tLegalFooter = useTranslations('Legal.footer');
     const [showWaitlist, setShowWaitlist] = useState(false);
 
     return (
@@ -30,7 +32,7 @@ export default function LandingPage() {
                     <div className="space-y-8 text-center lg:text-left relative z-10">
                         <div className="space-y-4">
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-xs font-bold uppercase tracking-wider mb-4">
-                                Conforme Peppol BIS 3.0 · Hébergement européen
+                                {t('badge')}
                             </div>
                             <h1 className="text-5xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.1]">
                                 {t('hero.title')}
@@ -60,15 +62,15 @@ export default function LandingPage() {
                         <div className="pt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-medium text-slate-500">
                             <div className="flex items-center gap-1.5">
                                 <span className="w-2 h-2 rounded-full bg-blue-500" />
-                                🇪🇺 Données hébergées en Europe
+                                {t('trust.europe')}
                             </div>
                             <div className="flex items-center gap-1.5">
                                 <span className="w-2 h-2 rounded-full bg-indigo-500" />
-                                🔒 RGPD-native
+                                {t('trust.gdpr')}
                             </div>
                             <div className="flex items-center gap-1.5">
                                 <span className="w-2 h-2 rounded-full bg-green-500" />
-                                ✅ Peppol BIS 3.0
+                                {t('trust.peppol')}
                             </div>
                         </div>
                     </div>
@@ -92,8 +94,8 @@ export default function LandingPage() {
                                     <CheckCircle2 className="w-6 h-6" />
                                 </div>
                                 <div>
-                                    <p className="text-xs text-slate-400 font-bold uppercase">Factures</p>
-                                    <p className="text-lg font-black text-slate-900">En règle</p>
+                                    <p className="text-xs text-slate-400 font-bold uppercase">{t('hero.mockup.label')}</p>
+                                    <p className="text-lg font-black text-slate-900">{t('hero.mockup.status')}</p>
                                 </div>
                             </div>
                         </div>
@@ -105,9 +107,9 @@ export default function LandingPage() {
             <section className="py-20 bg-white relative border-y border-slate-100">
                 <div className="max-w-7xl mx-auto px-6">
                     <div className="text-center mb-12">
-                        <h2 className="text-2xl font-bold text-slate-900 mb-4">Compatible avec votre outil préféré</h2>
+                        <h2 className="text-2xl font-bold text-slate-900 mb-4">{t('partners.title')}</h2>
                         <p className="text-slate-500 max-w-2xl mx-auto">
-                            Klaaro génère un UBL standard que vous importez dans n'importe quel logiciel Peppol. Aucun lock-in, vous gardez le contrôle.
+                            {t('partners.subtitle')}
                         </p>
                     </div>
                     
@@ -124,7 +126,7 @@ export default function LandingPage() {
                                 
                                 {/* Tooltip */}
                                 <div className="absolute -bottom-10 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-xs px-3 py-1.5 rounded whitespace-nowrap pointer-events-none z-10">
-                                    Voir comment importer dans {partner}
+                                    {t('partners.tooltip', { partner })}
                                 </div>
                             </div>
                         ))}
@@ -138,7 +140,7 @@ export default function LandingPage() {
                 
                 <div className="max-w-7xl mx-auto">
                     <div className="text-center mb-16 space-y-4">
-                        <h2 className="text-3xl lg:text-5xl font-black text-white">{t('hero.cta_demo')}</h2>
+                        <h2 className="text-3xl lg:text-5xl font-black text-white">{t('features.title')}</h2>
                         <div className="h-1.5 w-24 bg-blue-600 mx-auto rounded-full" />
                     </div>
 
@@ -286,40 +288,40 @@ export default function LandingPage() {
                                 <span className="text-2xl font-black text-white tracking-tighter">KLAARO</span>
                             </div>
                             <p className="text-slate-400">
-                                Vos factures Peppol en 1 photo.
+                                {t('footer.tagline')}
                             </p>
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-sm font-medium mt-4">
-                                Conçu en Belgique 🇧🇪
+                                {t('footer.made_in')}
                             </div>
                         </div>
 
                         {/* Colonne 2 — Produit */}
                         <div className="space-y-4">
-                            <h4 className="text-white font-bold text-lg">Produit</h4>
+                            <h4 className="text-white font-bold text-lg">{t('footer.product')}</h4>
                             <ul className="space-y-3">
                                 <li>
-                                    <button onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })} className="text-slate-400 hover:text-white transition-colors">Tarifs</button>
+                                    <button onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })} className="text-slate-400 hover:text-white transition-colors">{t('footer.pricing')}</button>
                                 </li>
                                 <li>
-                                    <button onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })} className="text-slate-400 hover:text-white transition-colors">Démo</button>
+                                    <button onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })} className="text-slate-400 hover:text-white transition-colors">{t('footer.demo')}</button>
                                 </li>
                                 <li>
-                                    <button onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })} className="text-slate-400 hover:text-white transition-colors">FAQ</button>
+                                    <button onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })} className="text-slate-400 hover:text-white transition-colors">{t('footer.faq')}</button>
                                 </li>
                                 <li>
-                                    <button onClick={() => setShowWaitlist(true)} className="text-slate-400 hover:text-white transition-colors">Liste d'attente Pro+</button>
+                                    <button onClick={() => setShowWaitlist(true)} className="text-slate-400 hover:text-white transition-colors">{t('footer.waitlist')}</button>
                                 </li>
                             </ul>
                         </div>
 
                         {/* Colonne 3 — Légal */}
                         <div className="space-y-4">
-                            <h4 className="text-white font-bold text-lg">Légal & Contact</h4>
+                            <h4 className="text-white font-bold text-lg">{t('footer.legal_contact')}</h4>
                             <ul className="space-y-3 text-slate-400">
-                                <li><Link href="/legal/terms" className="hover:text-white transition-colors">Conditions Générales d'Utilisation</Link></li>
-                                <li><Link href="/legal/terms" className="hover:text-white transition-colors">Conditions Générales de Vente</Link></li>
-                                <li><Link href="/legal/privacy" className="hover:text-white transition-colors">Politique de Confidentialité</Link></li>
-                                <li><Link href="/legal/terms" className="hover:text-white transition-colors">Mentions Légales</Link></li>
+                                <li><Link href="/legal/terms" className="hover:text-white transition-colors">{t('footer.tos')}</Link></li>
+                                <li><Link href="/legal/terms" className="hover:text-white transition-colors">{t('footer.sales_terms')}</Link></li>
+                                <li><Link href="/legal/privacy" className="hover:text-white transition-colors">{tPrivacy('title')}</Link></li>
+                                <li><Link href="/legal/terms" className="hover:text-white transition-colors">{t('footer.mentions')}</Link></li>
                                 <li className="pt-2"><a href="mailto:hello@klaaro.be" className="text-blue-400 hover:text-blue-300 transition-colors">hello@klaaro.be</a></li>
                             </ul>
                         </div>
@@ -327,10 +329,10 @@ export default function LandingPage() {
 
                     <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
                         <div>
-                            © {new Date().getFullYear()} GD-Solutions · BCE: BE0XXX.XXX.XXX · Mouscron, Belgique
+                            {t('footer.copyright', { year: new Date().getFullYear() })}
                         </div>
                         <div>
-                            {useTranslations('Legal.footer')('all_rights_reserved')}
+                            {tLegalFooter('all_rights_reserved')}
                         </div>
                     </div>
                 </div>

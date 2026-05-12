@@ -8,7 +8,7 @@ Font.register({
   ]
 });
 
-export const InvoicePDF = ({ invoiceData, userProfile }: { invoiceData: any, userProfile: any }) => {
+export const InvoicePDF = ({ invoiceData, userProfile, labels }: { invoiceData: any, userProfile: any, labels: any }) => {
     // Get primary color from user profile, fallback to blue-600
     const primaryColor = userProfile?.brand_color || '#2563eb';
 
@@ -38,31 +38,31 @@ export const InvoicePDF = ({ invoiceData, userProfile }: { invoiceData: any, use
             <Page size="A4" style={styles.page}>
                 <View style={styles.header}>
                     <View>
-                        <Text style={styles.title}>{userProfile?.company_name || 'Mon Entreprise'}</Text>
-                        <Text>{userProfile?.address || 'Adresse non renseignée'}</Text>
-                        <Text>TVA : {userProfile?.vat_number || 'TVA non renseignée'}</Text>
+                        <Text style={styles.title}>{userProfile?.company_name || labels.company_fallback}</Text>
+                        <Text>{userProfile?.address || labels.address_fallback}</Text>
+                        <Text>{labels.vat_label} : {userProfile?.vat_number || labels.vat_fallback}</Text>
                     </View>
                     <View style={{ alignItems: 'flex-end' }}>
-                        <Text style={[styles.title, { color: '#333' }]}>FACTURE</Text>
+                        <Text style={[styles.title, { color: '#333' }]}>{labels.title}</Text>
                         <Text>{invoiceData.invoice_number}</Text>
                         <Text>{invoiceData.invoice_date}</Text>
                     </View>
                 </View>
 
                 <View style={styles.section}>
-                    <Text style={styles.label}>Facturé à :</Text>
+                    <Text style={styles.label}>{labels.billed_to}</Text>
                     <Text style={styles.bold}>{invoiceData.supplier_name}</Text>
                     {invoiceData.supplier_address && <Text>{invoiceData.supplier_address}</Text>}
-                    {invoiceData.supplier_vat && <Text>TVA : {invoiceData.supplier_vat}</Text>}
+                    {invoiceData.supplier_vat && <Text>{labels.vat_label} : {invoiceData.supplier_vat}</Text>}
                 </View>
 
                 <View style={styles.table}>
                     <View style={styles.tableHeader}>
-                        <Text style={[styles.label, styles.col1]}>Description</Text>
-                        <Text style={[styles.label, styles.col2]}>Qté</Text>
-                        <Text style={[styles.label, styles.col3]}>P.U.</Text>
-                        <Text style={[styles.label, styles.col4]}>TVA</Text>
-                        <Text style={[styles.label, styles.col5]}>Total</Text>
+                        <Text style={[styles.label, styles.col1]}>{labels.description}</Text>
+                        <Text style={[styles.label, styles.col2]}>{labels.qty}</Text>
+                        <Text style={[styles.label, styles.col3]}>{labels.unit_price}</Text>
+                        <Text style={[styles.label, styles.col4]}>{labels.vat_label}</Text>
+                        <Text style={[styles.label, styles.col5]}>{labels.total}</Text>
                     </View>
                     
                     {(invoiceData.items || []).map((item: any, idx: number) => (
@@ -78,15 +78,15 @@ export const InvoicePDF = ({ invoiceData, userProfile }: { invoiceData: any, use
 
                 <View style={styles.totalBox}>
                     <View style={styles.totalRow}>
-                        <Text>Total HT</Text>
+                        <Text>{labels.total_excl}</Text>
                         <Text>{(invoiceData.total_amount - invoiceData.tax_amount).toFixed(2)}€</Text>
                     </View>
                     <View style={styles.totalRow}>
-                        <Text>TVA</Text>
+                        <Text>{labels.vat_label}</Text>
                         <Text>{invoiceData.tax_amount.toFixed(2)}€</Text>
                     </View>
                     <View style={styles.totalRow}>
-                        <Text style={styles.bold}>Total TTC</Text>
+                        <Text style={styles.bold}>{labels.total_incl}</Text>
                         <Text style={styles.totalAmount}>{invoiceData.total_amount.toFixed(2)}€</Text>
                     </View>
                 </View>

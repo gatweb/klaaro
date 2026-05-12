@@ -10,6 +10,7 @@ if (!process.env.MISTRAL_API_KEY) {
 export interface InvoiceData {
     supplier_name: string;
     invoice_date: string;
+    due_date?: string;
     invoice_number: string;
     total_amount: number;
     currency: string;
@@ -95,6 +96,7 @@ export async function extractInvoiceData(base64Image: string): Promise<InvoiceDa
           "supplier_vat": "Numéro de TVA du fournisseur (ex: BE0...)",
           "supplier_phone": "Numéro de téléphone du fournisseur",
           "invoice_date": "YYYY-MM-DD",
+          "due_date": "YYYY-MM-DD",
           "invoice_number": "Numéro de facture",
           "total_amount": 0.00 (nombre),
           "currency": "EUR",
