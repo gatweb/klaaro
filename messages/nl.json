@@ -37,22 +37,83 @@
             "partners": {
                 "billit": {
                     "name": "Billit",
-                    "desc": "Sleep uw UBL-bestand naar Billit voor automatische verzending.",
-                    "step": "Importeren > Verkoop > Bestand slepen"
+                    "subtitle": "Alles-in-één boekhouding + facturatie",
+                    "badge": "Meest gebruikt in België",
+                    "desc": "Het toonaangevende Belgische platform met 120.000+ gebruikers. Ideaal als u ook uw boekhouding wilt beheren.",
+                    "pricing": "vanaf €7,50/maand",
+                    "signupText": "Nog geen Billit-account? Maak het aan in 5 minuten.",
+                    "instructions": [
+                        "Log in op uw Billit-account (of maak er een aan)",
+                        "Ga naar \"Verkoopfacturen\" → \"Nieuwe factuur\"",
+                        "Klik op \"XML/UBL importeren\"",
+                        "Sleep het .xml-bestand dat u zojuist van Klaaro hebt gedownload",
+                        "Controleer de gegevens en klik op \"Verzenden via Peppol\""
+                    ]
                 },
                 "accountable": {
                     "name": "Accountable",
-                    "desc": "Importeer uw UBL in Accountable via de webinterface.",
-                    "step": "Inkomsten > Nieuwe factuur > UBL importeren"
+                    "subtitle": "Speciaal voor zelfstandigen",
+                    "badge": "Aanbevolen door Securex",
+                    "desc": "Ontworpen voor Belgische zelfstandigen. Boekhouding, btw en Peppol-verzending geïnterenteerd.",
+                    "pricing": "vanaf €19/maand (3 maanden gratis via Securex)",
+                    "signupText": "Nog niet geregistreerd? Geniet van 3 maanden gratis via Securex.",
+                    "instructions": [
+                        "Open Accountable (web of mobiele app)",
+                        "Ga naar \"Mijn facturen\" → \"Nieuw\"",
+                        "Klik op \"UBL importeren\"",
+                        "Selecteer het .xml-bestand gedownload van Klaaro",
+                        "Valideer en verzend via Peppol"
+                    ]
+                },
+                "e-invoice": {
+                    "name": "e-invoice.be",
+                    "subtitle": "Pay-per-use zonder abonnement",
+                    "badge": "Pay-per-use",
+                    "desc": "Belgisch, eenvoudig, €0,25 per verzonden factuur. Ideaal als u elke maand weinig factureert.",
+                    "pricing": "€0,25 per factuur (volumekorting)",
+                    "signupText": "Nog geen account? Gratis registratie, KYC in 24-48 uur.",
+                    "instructions": [
+                        "Log in op app.e-invoice.be",
+                        "Klik op \"Nieuwe uitgaande factuur\"",
+                        "Tabblad \"XML/UBL importeren\"",
+                        "Upload het .xml-bestand van Klaaro",
+                        "Peppol-verzending is automatisch"
+                    ]
+                },
+                "peppol-box": {
+                    "name": "Peppol Box",
+                    "subtitle": "Eenvoudige ontvangst via e-mail",
+                    "badge": "Vanaf €5/maand",
+                    "desc": "Ontvang uw Peppol-facturen direct in uw inbox. Verzending beschikbaar vanaf het Starter-plan.",
+                    "pricing": "€5/maand (Starter) - €25/maand (Integration)",
+                    "instructions": [
+                        "Log in op uw Peppol Box",
+                        "Ga naar \"Facturen verzenden\" → \"XML importeren\"",
+                        "Sleep het .xml-bestand van Klaaro",
+                        "Bevestig verzending"
+                    ]
                 },
                 "odoo": {
                     "name": "Odoo",
-                    "desc": "Sleep de UBL naar de bijbehorende Odoo-factuur.",
-                    "step": "Boekhouding > Klanten > Facturen"
+                    "subtitle": "Open-source ERP met gratis Peppol",
+                    "badge": "Gratis",
+                    "desc": "Als u Odoo al gebruikt, is Peppol-verzending gratis ingebrepen, zonder limiet.",
+                    "pricing": "Gratis voor Peppol (Odoo-applicatie apart gefactureerd)",
+                    "instructions": [
+                        "Open uw Odoo in de module Boekhouding",
+                        "Ga naar \"Klanten\" → \"Facturen\"",
+                        "Klik op \"Nieuw\" → \"XML importeren\"",
+                        "Selecteer het .xml-bestand van Klaaro",
+                        "Valideer: Odoo verzendt automatisch via Peppol"
+                    ]
                 }
             },
             "noAp": "Nog geen Access Point?",
-            "recommendation": "We raden Billit (€5/maand) of e-invoice.be (betalen per factuur) aan om te beginnen."
+            "recommendation": "We raden Billit (€5/maand) of e-invoice.be (betalen per factuur) aan om aan de slag te gaan.",
+            "stepByStep": "Stapsgewijze instructies:",
+            "importIn": "Importeren in {name}",
+            "createAccount": "Account aanmaken",
+            "priceLabel": "Prijs:"
         },
         "waitlist": {
             "title": "🚀 Klaaro Pro+ — Automatische Peppol-verzending",

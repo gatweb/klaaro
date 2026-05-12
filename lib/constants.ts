@@ -3,8 +3,8 @@ export const CREDITS_PRICING = [
         id: 'pack_5',
         nameKey: 'discovery',
         name: 'Pack Découverte',
-        credits: 5,
-        price: 499, // 4.99€
+        credits: 10,
+        price: 500, // 5.00€
         currency: 'EUR',
     },
     {

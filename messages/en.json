@@ -37,22 +37,83 @@
             "partners": {
                 "billit": {
                     "name": "Billit",
-                    "desc": "Drag your UBL file into Billit for automatic sending.",
-                    "step": "Import > Sales > Drag file"
+                    "subtitle": "All-in-one accounting + invoicing",
+                    "badge": "Most used in Belgium",
+                    "desc": "The leading Belgian platform with 120,000+ users. Ideal if you also need to manage your accounting.",
+                    "pricing": "starting from €7.50/month",
+                    "signupText": "Don't have a Billit account yet? Create it in 5 minutes.",
+                    "instructions": [
+                        "Log in to your Billit account (or create one)",
+                        "Go to \"Sales Invoices\" → \"New Invoice\"",
+                        "Click on \"Import XML/UBL\"",
+                        "Drag the .xml file you just downloaded from Klaaro",
+                        "Check the data and click \"Send via Peppol\""
+                    ]
                 },
                 "accountable": {
                     "name": "Accountable",
-                    "desc": "Import your UBL into Accountable via the web interface.",
-                    "step": "Revenues > New Invoice > Import UBL"
+                    "subtitle": "Special for self-employed",
+                    "badge": "Recommended by Securex",
+                    "desc": "Designed for Belgian self-employed. Accounting, VAT, and Peppol sending integrated.",
+                    "pricing": "starting from €19/month (3 months free via Securex)",
+                    "signupText": "Not registered yet? Enjoy 3 months free via Securex.",
+                    "instructions": [
+                        "Open Accountable (web or mobile app)",
+                        "Go to \"My Invoices\" → \"New\"",
+                        "Click \"Import a UBL\"",
+                        "Select the .xml file downloaded from Klaaro",
+                        "Validate and send via Peppol"
+                    ]
+                },
+                "e-invoice": {
+                    "name": "e-invoice.be",
+                    "subtitle": "Pay-per-use without subscription",
+                    "badge": "Pay-per-use",
+                    "desc": "Belgian, simple, €0.25 per invoice sent. Ideal if you invoice little each month.",
+                    "pricing": "€0.25 per invoice (volume discount)",
+                    "signupText": "No account yet? Free registration, KYC in 24-48h.",
+                    "instructions": [
+                        "Log in to app.e-invoice.be",
+                        "Click \"New outgoing invoice\"",
+                        "Tab \"Import XML/UBL\"",
+                        "Upload the .xml file from Klaaro",
+                        "Peppol sending is automatic"
+                    ]
+                },
+                "peppol-box": {
+                    "name": "Peppol Box",
+                    "subtitle": "Simple reception by email",
+                    "badge": "Starting from €5/month",
+                    "desc": "Receive your Peppol invoices directly in your inbox. Sending available starting from the Starter plan.",
+                    "pricing": "€5/month (Starter) - €25/month (Integration)",
+                    "instructions": [
+                        "Log in to your Peppol Box",
+                        "Go to \"Send invoices\" → \"Import XML\"",
+                        "Drag the .xml file from Klaaro",
+                        "Confirm sending"
+                    ]
                 },
                 "odoo": {
                     "name": "Odoo",
-                    "desc": "Drag the UBL into the corresponding Odoo invoice.",
-                    "step": "Accounting > Customers > Invoices"
+                    "subtitle": "Open-source ERP with free Peppol",
+                    "badge": "Free",
+                    "desc": "If you already use Odoo, Peppol sending is included for free, without limit.",
+                    "pricing": "Free for Peppol (Odoo application billed separately)",
+                    "instructions": [
+                        "Open your Odoo in the Accounting module",
+                        "Go to \"Customers\" → \"Invoices\"",
+                        "Click \"New\" → \"Import XML\"",
+                        "Select the .xml file from Klaaro",
+                        "Validate: Odoo sends automatically via Peppol"
+                    ]
                 }
             },
             "noAp": "No Access Point yet?",
-            "recommendation": "We recommend Billit (€5/month) or e-invoice.be (pay per invoice) to get started."
+            "recommendation": "We recommend Billit (€5/month) or e-invoice.be (pay per invoice) to get started.",
+            "stepByStep": "Step-by-step instructions:",
+            "importIn": "Import into {name}",
+            "createAccount": "Create an account",
+            "priceLabel": "Price:"
         },
         "waitlist": {
             "title": "🚀 Klaaro Pro+ — Automatic Peppol Sending",

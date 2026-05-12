@@ -37,22 +37,83 @@
             "partners": {
                 "billit": {
                     "name": "Billit",
-                    "desc": "Glissez votre fichier UBL dans Billit pour l'envoi automatique.",
-                    "step": "Import > Ventes > Glisser le fichier"
+                    "subtitle": "Compta + facturation tout-en-un",
+                    "badge": "Le plus utilisé en Belgique",
+                    "desc": "La plateforme belge de référence avec 120 000+ utilisateurs. Idéale si vous avez aussi besoin de gérer votre comptabilité.",
+                    "pricing": "à partir de 7,50€/mois",
+                    "signupText": "Vous n'avez pas encore de compte Billit ? Créez-le en 5 minutes.",
+                    "instructions": [
+                        "Connectez-vous à votre compte Billit (ou créez-en un)",
+                        "Allez dans \"Factures de vente\" → \"Nouvelle facture\"",
+                        "Cliquez sur \"Importer XML/UBL\"",
+                        "Glissez le fichier .xml que vous venez de télécharger de Klaaro",
+                        "Vérifiez les données et cliquez \"Envoyer via Peppol\""
+                    ]
                 },
                 "accountable": {
                     "name": "Accountable",
-                    "desc": "Importez votre UBL dans Accountable via l'interface web.",
-                    "step": "Revenus > Nouvelle facture > Importer UBL"
+                    "subtitle": "Spécial indépendants",
+                    "badge": "Recommandé par Securex",
+                    "desc": "Pensé pour les indépendants belges. Comptabilité, TVA et envoi Peppol intégrés.",
+                    "pricing": "à partir de 19€/mois (3 mois offerts via Securex)",
+                    "signupText": "Pas encore inscrit ? Profitez de 3 mois offerts via Securex.",
+                    "instructions": [
+                        "Ouvrez Accountable (web ou app mobile)",
+                        "Allez dans \"Mes factures\" → \"Nouvelle\"",
+                        "Cliquez \"Importer un UBL\"",
+                        "Sélectionnez le fichier .xml téléchargé depuis Klaaro",
+                        "Validez et envoyez via Peppol"
+                    ]
+                },
+                "e-invoice": {
+                    "name": "e-invoice.be",
+                    "subtitle": "Pay-per-use sans abonnement",
+                    "badge": "Pay-per-use",
+                    "desc": "Belge, simple, 0,25€ par facture envoyée. Idéal si vous facturez peu chaque mois.",
+                    "pricing": "0,25€ par facture (volume discount)",
+                    "signupText": "Pas encore de compte ? Inscription gratuite, KYC en 24-48h.",
+                    "instructions": [
+                        "Connectez-vous à app.e-invoice.be",
+                        "Cliquez \"Nouvelle facture sortante\"",
+                        "Onglet \"Importer XML/UBL\"",
+                        "Uploadez le fichier .xml de Klaaro",
+                        "L'envoi Peppol est automatique"
+                    ]
+                },
+                "peppol-box": {
+                    "name": "Peppol Box",
+                    "subtitle": "Réception simple par email",
+                    "badge": "À partir de 5€/mois",
+                    "desc": "Recevez vos factures Peppol directement dans votre boîte mail. Envoi disponible à partir du plan Starter.",
+                    "pricing": "5€/mois (Starter) - 25€/mois (Integration)",
+                    "instructions": [
+                        "Connectez-vous à votre Peppol Box",
+                        "Allez dans \"Envoi de factures\" → \"Import XML\"",
+                        "Glissez le fichier .xml depuis Klaaro",
+                        "Confirmez l'envoi"
+                    ]
                 },
                 "odoo": {
                     "name": "Odoo",
-                    "desc": "Glissez le UBL dans la facture Odoo correspondante.",
-                    "step": "Comptabilité > Clients > Factures"
+                    "subtitle": "ERP open-source avec Peppol gratuit",
+                    "badge": "Gratuit",
+                    "desc": "Si vous utilisez déjà Odoo, l'envoi Peppol est inclus gratuitement, sans limite.",
+                    "pricing": "Gratuit pour Peppol (l'application Odoo facturée à part)",
+                    "instructions": [
+                        "Ouvrez votre Odoo dans le module Comptabilité",
+                        "Allez dans \"Clients\" → \"Factures\"",
+                        "Cliquez \"Nouvelle\" → \"Importer XML\"",
+                        "Sélectionnez le fichier .xml de Klaaro",
+                        "Validez : Odoo envoie automatiquement via Peppol"
+                    ]
                 }
             },
             "noAp": "Pas encore d'Access Point ?",
-            "recommendation": "On vous recommande Billit (5€/mois) ou e-invoice.be (paiement à la facture) pour démarrer."
+            "recommendation": "On vous recommande Billit (5€/mois) ou e-invoice.be (paiement à la facture) pour démarrer.",
+            "stepByStep": "Instructions étape par étape :",
+            "importIn": "Importer dans {name}",
+            "createAccount": "Créer un compte",
+            "priceLabel": "Tarif :"
         },
         "waitlist": {
             "title": "🚀 Klaaro Pro+ — Envoi automatique Peppol",

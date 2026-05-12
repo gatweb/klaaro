@@ -21,7 +21,11 @@ export const metadata: Metadata = {
         title: "Klaaro",
     },
     icons: {
-        icon: "/logo-klaaro.png",
+        icon: [
+            { url: "/logo-klaaro.png" },
+            { url: "/logo-klaaro.png", sizes: "32x32", type: "image/png" },
+            { url: "/logo-klaaro.png", sizes: "16x16", type: "image/png" },
+        ],
         shortcut: "/logo-klaaro.png",
         apple: "/logo-klaaro.png",
     }
