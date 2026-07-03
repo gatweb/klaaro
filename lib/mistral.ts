@@ -29,7 +29,29 @@ export interface InvoiceData {
     }>;
 }
 
-export async function extractInvoiceData(base64Image: string): Promise<InvoiceData> {
+export interface ExtractionResponse {
+    data: InvoiceData;
+    usage?: {
+        ocrPages: number;
+        inputTokens?: number;
+        outputTokens?: number;
+        model: string;
+        method: '2step' | 'annotations' | 'legacy';
+    };
+}
+
+export async function extractInvoiceData(base64Image: string): Promise<ExtractionResponse> {
+    const ocrEngine = process.env.OCR_ENGINE || 'legacy';
+
+    if (ocrEngine === 'ocr3') {
+        const { extractInvoiceDataOcr3 } = require('./ocr/mistralOcr3');
+        return await extractInvoiceDataOcr3(base64Image);
+    } else if (ocrEngine === 'annotations') {
+        const { extractInvoiceDataAnnotations } = require('./ocr/mistralOcr3');
+        return await extractInvoiceDataAnnotations(base64Image);
+    }
+
+    // Legacy logic (rollback option)
     let apiKey = process.env.MISTRAL_API_KEY;
 
     if (!apiKey) {
@@ -130,7 +152,16 @@ export async function extractInvoiceData(base64Image: string): Promise<InvoiceDa
                 console.warn("⚠️ Extracted data seems empty or mostly null:", parsed);
             }
 
-            return parsed;
+            return {
+                data: parsed,
+                usage: {
+                    ocrPages: ocrResponse.usageInfo.pagesProcessed,
+                    inputTokens: result.usage?.promptTokens,
+                    outputTokens: result.usage?.completionTokens,
+                    model: 'mistral-ocr-latest + mistral-large-latest',
+                    method: 'legacy'
+                }
+            };
 
         } catch (e) {
             console.error("Failed to parse Mistral response", e);

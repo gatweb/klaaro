@@ -6,6 +6,7 @@ describe('invoiceValidator', () => {
   it('should validate a perfect invoice', () => {
     const invoice: InvoiceData = {
       supplier_name: 'Test Supplier',
+      supplier_vat: 'BE0123456789',
       invoice_date: '2026-05-10',
       invoice_number: 'INV-001',
       currency: 'EUR',
@@ -25,11 +26,13 @@ describe('invoiceValidator', () => {
     const result = validateInvoice(invoice);
     expect(result.valid).toBe(true);
     expect(result.errors).toHaveLength(0);
+    expect(result.warnings).toHaveLength(0);
   });
 
   it('should detect total HT mismatch', () => {
     const invoice: InvoiceData = {
       supplier_name: 'Test Supplier',
+      supplier_vat: 'BE0123456789',
       invoice_date: '2026-05-10',
       invoice_number: 'INV-001',
       currency: 'EUR',
@@ -47,13 +50,14 @@ describe('invoiceValidator', () => {
     };
 
     const result = validateInvoice(invoice);
-    expect(result.valid).toBe(false);
-    expect(result.errors.some(e => e.code === 'INVOICE_TOTAL_HT_MISMATCH')).toBe(true);
+    expect(result.valid).toBe(true); // Warnings don't block validity
+    expect(result.warnings.some(e => e.code === 'INVOICE_TOTAL_HT_MISMATCH')).toBe(true);
   });
 
   it('should detect line total mismatch', () => {
     const invoice: InvoiceData = {
       supplier_name: 'Test Supplier',
+      supplier_vat: 'BE0123456789',
       invoice_date: '2026-05-10',
       invoice_number: 'INV-001',
       currency: 'EUR',
@@ -71,13 +75,14 @@ describe('invoiceValidator', () => {
     };
 
     const result = validateInvoice(invoice);
-    expect(result.valid).toBe(false);
-    expect(result.errors.some(e => e.code === 'LINE_TOTAL_MISMATCH')).toBe(true);
+    expect(result.valid).toBe(true); // Warnings don't block validity
+    expect(result.warnings.some(e => e.code === 'LINE_TOTAL_MISMATCH')).toBe(true);
   });
 
   it('should detect invalid VAT rate', () => {
     const invoice: InvoiceData = {
       supplier_name: 'Test Supplier',
+      supplier_vat: 'BE0123456789',
       invoice_date: '2026-05-10',
       invoice_number: 'INV-001',
       currency: 'EUR',
@@ -95,8 +100,8 @@ describe('invoiceValidator', () => {
     };
 
     const result = validateInvoice(invoice);
-    expect(result.valid).toBe(false);
-    expect(result.errors.some(e => e.code === 'INVALID_VAT_RATE')).toBe(true);
+    expect(result.valid).toBe(true); // Warnings don't block validity
+    expect(result.warnings.some(e => e.code === 'INVALID_VAT_RATE')).toBe(true);
   });
 
   it('should detect future date', () => {
@@ -105,6 +110,7 @@ describe('invoiceValidator', () => {
     
     const invoice: InvoiceData = {
       supplier_name: 'Test Supplier',
+      supplier_vat: 'BE0123456789',
       invoice_date: futureDate.toISOString().split('T')[0],
       invoice_number: 'INV-001',
       currency: 'EUR',
@@ -129,6 +135,7 @@ describe('invoiceValidator', () => {
   it('should handle rounding correctly (tolerance 0.01)', () => {
     const invoice: InvoiceData = {
       supplier_name: 'Test Supplier',
+      supplier_vat: 'BE0123456789',
       invoice_date: '2026-05-10',
       invoice_number: 'INV-001',
       currency: 'EUR',

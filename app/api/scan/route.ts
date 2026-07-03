@@ -83,7 +83,42 @@ export async function POST(request: NextRequest) {
         const base64Image = `data:${file.type};base64,${base64Default}`;
 
         // 3. Call Mistral (Costly operation)
-        const data = await extractInvoiceData(base64Image);
+        const extraction = await extractInvoiceData(base64Image);
+        const data = extraction.data;
+
+        // Log scan usage and cost to peppol_logs table
+        if (extraction.usage) {
+            let cost = 0;
+            const pages = extraction.usage.ocrPages || 1;
+            if (extraction.usage.method === 'annotations') {
+                cost = pages * 0.003;
+            } else if (extraction.usage.method === '2step') {
+                const inputTokens = extraction.usage.inputTokens || 0;
+                const outputTokens = extraction.usage.outputTokens || 0;
+                cost = (pages * 0.002) + (inputTokens * 0.000002) + (outputTokens * 0.000006);
+            } else {
+                // legacy
+                const inputTokens = extraction.usage.inputTokens || 0;
+                const outputTokens = extraction.usage.outputTokens || 0;
+                cost = (pages * 0.001) + (inputTokens * 0.000002) + (outputTokens * 0.000006);
+            }
+
+            const { error: logError } = await supabase.from('peppol_logs').insert({
+                user_id: user.id,
+                event_type: 'ocr_scan',
+                payload: {
+                    model: extraction.usage.model,
+                    method: extraction.usage.method,
+                    pagesProcessed: pages,
+                    inputTokens: extraction.usage.inputTokens || null,
+                    outputTokens: extraction.usage.outputTokens || null,
+                    estimatedCostUsd: parseFloat(cost.toFixed(6))
+                }
+            });
+            if (logError) {
+                console.error('Failed to log scan cost:', logError);
+            }
+        }
 
         // 4. Deduct Credit atomically if not PRO
         if (!isPro) {
