@@ -9,10 +9,10 @@ if (!process.env.MISTRAL_API_KEY) {
 
 const INVOICE_SCHEMA = {
     type: "json_schema",
-    json_schema: {
+    jsonSchema: {
         name: "InvoiceData",
         strict: true,
-        schema: {
+        schemaDefinition: {
             type: "object",
             properties: {
                 supplier_name: { type: "string" },

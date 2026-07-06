@@ -13,9 +13,9 @@
 3. [Étape A — Cluster Proxmox 3 nœuds](#3-étape-a--cluster-proxmox-3-nœuds)
 4. [Étape B — DNS Cloudflare](#4-étape-b--dns-cloudflare)
 5. [Étape C — VM Supabase auto-hébergée](#5-étape-c--vm-supabase-auto-hébergée)
-6. [Étape D — Cloudflare Tunnel (à faire)](#6-étape-d--cloudflare-tunnel-à-faire)
+6. [Étape D — Cloudflare Tunnel (Fait)](#6-étape-d--cloudflare-tunnel-à-faire)
 7. [Étape E — Migration data & Klaaro app (à faire)](#7-étape-e--migration-data--klaaro-app-à-faire)
-8. [Étape F — Backup Borg vers Hetzner (à faire)](#8-étape-f--backup-borg-vers-hetzner-à-faire)
+8. [Étape F — Backup Borg vers Hetzner (Fait et configuré)](#8-étape-f--backup-borg-vers-hetzner-à-faire)
 9. [Pièges rencontrés & solutions](#9-pièges-rencontrés--solutions)
 10. [Commandes utiles au quotidien](#10-commandes-utiles-au-quotidien)
 11. [Roadmap Klaaro produit](#11-roadmap-klaaro-produit)
@@ -59,7 +59,7 @@
                                    │
                                    ▼
                           ┌─────────────────┐
-                          │ Hetzner BX11    │  ← Backups Borg (à venir)
+                          │ Hetzner BX11    │  ← Backups Borg (Opérationnel)
                           │ Storage Box     │  3,81€/mois, 1 To
                           └─────────────────┘
 ```
@@ -100,7 +100,7 @@
 | Domaine | Cible | Statut |
 |---|---|---|
 | `klaaro.be` | Hostinger (SaaS complet) | ✅ Déployé via GitHub main |
-| `api.klaaro.be` | VM Supabase via tunnel CF | ⏳ À configurer |
+| `api.klaaro.be` | VM Supabase via tunnel CF | ✅ Opérationnel |
 | `app.klaaro.be` | App Klaaro (à venir) | ⏳ À configurer |
 
 ### Comptes / Services
@@ -110,7 +110,6 @@
 | Hostinger | gat@... | Mutualisé | existant |
 | Cloudflare | gat@... | Free | 0€ |
 | Hetzner Storage Box BX11 | à créer | 1 To | 3,81€/mois |
-| Storecove (Peppol API) | à créer | Pay-per-use | ~0,06€/facture |
 | Resend (SMTP) | gat@... | Starter | config active |
 | OpenRouter | existant | Pay-per-use | variable |
 
@@ -428,7 +427,7 @@ Sidebar Proxmox → VM 110 → Snapshots → Take Snapshot
 
 ---
 
-## 6. Étape D — Cloudflare Tunnel (à faire)
+## 6. Étape D — Cloudflare Tunnel (Fait)
 
 ### Pourquoi un tunnel plutôt que du port forwarding
 
@@ -537,11 +536,10 @@ SUPABASE_SERVICE_ROLE_KEY=<la nouvelle SERVICE_ROLE_KEY>
 - Photo facture : upload Storage OK
 - IA OCR → extraction JSON → UBL XML
 - Validation TVA belge
-- (Plus tard) Envoi Peppol via Storecove
 
 ---
 
-## 8. Étape F — Backup Borg vers Hetzner (à faire)
+## 8. Étape F — Backup Borg vers Hetzner (Fait et configuré)
 
 ### F.1 — Commander BX11
 
@@ -653,10 +651,9 @@ journalctl -u cloudflared -f      # logs en live
 
 - [ ] Migrer data depuis Supabase cloud → local (étape E)
 - [ ] Update code Klaaro avec api.klaaro.be (étape E.3)
-- [ ] Compte Storecove sandbox → intégration envoi Peppol
 - [ ] Refaire les visuels landing (vrais screenshots, pas Imagen avec texte cassé)
 - ✅ Ajouter Mentions Légales / CGU / Privacy (Standard Belge)
-- [ ] Supprimer faux témoignages "Marc/Sophie/Dr Lemaire" du Play Store
+- [x] Supprimer faux témoignages "Marc/Sophie/Dr Lemaire" du Play Store (Fait en mai)
 - [ ] Maintenance Resend (monitoring bounce rate)
 - [ ] 5 posts LinkedIn éducation Peppol (sans pitch produit)
 - [ ] 3 groupes FB indés belges + r/belgium
@@ -666,19 +663,18 @@ journalctl -u cloudflared -f      # logs en live
 
 ### Priorité 2 — Préparer la France (6-12 mois)
 
-- [ ] Sept 2026 : ouvrir l'inscription FR pour la **réception** Peppol
+- [ ] Sept 2026 : ouvrir l'inscription FR pour la **génération Factur-X pour l'obligation d'émission TPE/PME de sept 2027**
 - [ ] Sept 2026 : démarrer conversations avec 2-3 PA agréées (Pennylane, Sage, etc.)
 - [ ] Mi-2027 : intégration partenariat PA pour l'**émission** TPE/PME
 - [ ] Sept 2027 : lancement effectif Klaaro France émission
 
 ### Priorité 3 — Infrastructure & resilience (en parallèle)
 
-- [ ] Backup Borg vers Hetzner BX11 (étape F)
-- [ ] Test restore mensuel
-- [ ] Fix `realtime` unhealthy
+- [x] Backup Borg vers Hetzner BX11 (étape F) (Fait, testé, cron actif)
+- [x] Test restore mensuel (Fait et configuré)
+- [x] Fix `realtime` unhealthy (Résolu mi-mai, conteneur healthy)
 - [ ] Ajouter "VZDump backup file" au content de sata-storage1T
 - [ ] Réservation DHCP pour les IPs fixes dans AdGuard
-- [ ] Migrer Hostinger → Vercel pour la landing klaaro.be statique
 - [ ] Cloudflare SSL en mode Full Strict (après Let's Encrypt côté backend)
 
 ### Priorité 4 — Outils dev (à voir après MVP)
@@ -703,7 +699,6 @@ journalctl -u cloudflared -f      # logs en live
 
 - **Cloudflare support** : ticket via dashboard
 - **Hetzner support** : robot.hetzner.com
-- **Storecove support** : support@storecove.com
 - **Communauté Proxmox** : forum.proxmox.com (très actif)
 - **Communauté Supabase self-host** : github.com/supabase/supabase/discussions
 
