@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { extractInvoiceData } from '@/lib/mistral';
 import { createClient } from '@/utils/supabase/server';
+import { getStartOfCurrentMonth, isScanAllowed } from '@/lib/peppol/subscription';
 
 // Simple in-memory rate limiting (Note: in serverless, this is per-instance)
 const rateLimitMap = new Map<string, { count: number, lastReset: number }>();
@@ -42,7 +43,6 @@ export async function POST(request: NextRequest) {
         .eq('id', user.id)
         .single();
 
-    const currentCredits = profile?.credits ?? 0;
     const isPro = profile?.is_pro ?? false;
 
     // Check scan limit for free users on Android
@@ -63,10 +63,27 @@ export async function POST(request: NextRequest) {
         }
     }
 
-    if (!isPro && currentCredits < 1) {
-        return NextResponse.json({
-            error: 'insufficient_credits'
-        }, { status: 402 });
+    if (!isPro) {
+        const startOfMonth = getStartOfCurrentMonth();
+
+        const { count, error: countError } = await supabase
+            .from('peppol_logs')
+            .select('*', { count: 'exact', head: true })
+            .eq('user_id', user.id)
+            .eq('event_type', 'ocr_scan')
+            .gte('created_at', startOfMonth.toISOString());
+
+        if (countError) {
+            console.error('Failed to count scans this month:', countError);
+            return NextResponse.json({ error: 'scan_failed' }, { status: 500 });
+        }
+
+        const scansDone = count ?? 0;
+        if (!isScanAllowed(isPro, scansDone)) {
+            return NextResponse.json({
+                error: 'insufficient_credits'
+            }, { status: 402 });
+        }
     }
 
     try {
@@ -120,18 +137,7 @@ export async function POST(request: NextRequest) {
             }
         }
 
-        // 4. Deduct Credit atomically if not PRO
-        if (!isPro) {
-            const { error: updateError } = await supabase
-                .from('profiles')
-                .update({ credits: currentCredits - 1 })
-                .eq('id', user.id)
-                .gt('credits', 0);
 
-            if (updateError) {
-                console.error('Failed to deduct credit:', updateError);
-            }
-        }
 
         return NextResponse.json(data);
     } catch (error: any) {

@@ -9,29 +9,47 @@ import { useTranslations } from 'next-intl'
 
 export function BottomNav() {
     const pathname = usePathname()
-    const [credits, setCredits] = useState<number | null>(null)
+    const [isPro, setIsPro] = useState(false)
+    const [scansCount, setScansCount] = useState<number | null>(null)
     const supabase = createClient()
     const t = useTranslations('Nav')
 
     useEffect(() => {
-        async function fetchCredits() {
+        async function fetchBillingStatus() {
             const { data: { user } } = await supabase.auth.getUser()
             if (user) {
-                const { data } = await supabase
+                const { data: profile } = await supabase
                     .from('profiles')
-                    .select('credits')
+                    .select('is_pro')
                     .eq('id', user.id)
                     .single()
-                setCredits(data?.credits ?? 0)
+                const proStatus = profile?.is_pro ?? false
+                setIsPro(proStatus)
+
+                if (!proStatus) {
+                    const startOfMonth = new Date();
+                    startOfMonth.setDate(1);
+                    startOfMonth.setHours(0, 0, 0, 0);
+
+                    const { count } = await supabase
+                        .from('peppol_logs')
+                        .select('*', { count: 'exact', head: true })
+                        .eq('user_id', user.id)
+                        .eq('event_type', 'ocr_scan')
+                        .gte('created_at', startOfMonth.toISOString());
+                    setScansCount(count || 0)
+                } else {
+                    setScansCount(null)
+                }
             }
         }
-        fetchCredits()
+        fetchBillingStatus()
     }, [pathname])
 
     const tabs = [
         { name: t('dashboard'), href: '/dashboard', icon: LayoutDashboard },
         { name: t('scan'), href: '/scan', icon: ScanLine },
-        { name: t('credits'), href: '/credits', icon: Wallet, badge: credits },
+        { name: t('credits'), href: '/subscription', icon: Wallet, badge: isPro ? undefined : (scansCount !== null ? `${scansCount}/3` : undefined) },
         { name: t('profile'), href: '/profile', icon: User },
     ]
 

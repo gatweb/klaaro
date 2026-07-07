@@ -225,30 +225,37 @@
         "welcome": "Comptabilité Intelligente"
     },
     "Credits": {
-        "myCredits": "Mes Crédits",
-        "available": "disponibles",
-        "buyPack": "Acheter",
+        "myCredits": "Mon Abonnement",
+        "available": "Plan actuel",
+        "buyPack": "S'abonner",
         "popular": "Populaire",
         "success": "Paiement réussi !",
-        "success_desc": "Vos crédits ont été ajoutés à votre compte.",
+        "success_desc": "Votre abonnement a été activé. Merci pour votre confiance !",
         "canceled": "Paiement annulé",
-        "canceled_desc": "Aucun montant n'a été débité.",
+        "canceled_desc": "La transaction a été annulée.",
         "logout": "Se déconnecter",
         "stripe_secure": "Paiement sécurisé par Stripe.",
-        "instant": "Les crédits sont ajoutés instantanément après validation.",
-        "unlimited": "Illimités",
-        "credits": "crédits",
+        "instant": "Votre espace client Stripe vous permet d'annuler ou modifier votre offre en un clic.",
+        "unlimited": "Illimité",
+        "credits": "scans",
         "pro_badge": "PRO",
-        "current_plan": "PLAN ACTUEL",
+        "current_plan": "FORMULE ACTUELLE",
         "subscriptions_title": "Abonnements Illimités",
-        "topup_title": "Recharge de crédits",
+        "topup_title": "Formule Fondateur",
         "unlimited_scans": "Scans illimités par IA",
+        "usageThisMonth": "Usage ce mois-ci :",
+        "scanCount": "{count} / 3 scans utilisés",
+        "unlimitedScans": "Scans illimités (Pro)",
+        "billingPortalBtn": "Gérer mon abonnement / Annuler",
+        "deductibleDisclaimer": "Abonnement déductible à 120% en Belgique (à confirmer avec votre comptable)",
+        "pricingAnnualDesc": "Facturé annuellement (soit 7,41€/mois)",
+        "founderLimitBadge": "Il reste seulement {remaining} places !",
+        "founderLimitBadgeFull": "Complet !",
         "packs": {
-            "discovery": "Pack Découverte",
-            "pro": "Pack Pro",
-            "business": "Pack Business",
-            "monthly": "Abonnement Mensuel",
-            "yearly": "Abonnement Annuel"
+            "free": "Gratuit",
+            "pro_monthly": "Klaaro Pro Mensuel",
+            "pro_yearly": "Klaaro Pro Annuel",
+            "founder_monthly": "Klaaro Fondateur"
         },
         "periods": {
             "month": "mois",
@@ -315,18 +322,18 @@
                 "cta": "Passer au Pro",
                 "popular": "Populaire"
             },
-            "proPlus": {
-                "name": "Pro+ (Bientôt)",
-                "price": "14,99€",
+            "founder": {
+                "name": "Fondateur (Limité)",
+                "price": "7,99€",
                 "period": "/mois",
                 "features": [
-                    "Tout le plan Pro",
-                    "Envoi automatique Peppol",
-                    "Zéro logiciel tiers requis",
-                    "Statuts de réception en direct"
+                    "Offre de lancement (100 places)",
+                    "Scans illimités par IA",
+                    "Génération UBL Peppol",
+                    "Archivage sécurisé (5 ans)",
+                    "Tarif bloqué à vie"
                 ],
-                "cta": "S'inscrire à la liste d'attente",
-                "comingSoon": "Bientôt disponible"
+                "cta": "Devenir Fondateur"
             }
         }
     },

@@ -225,41 +225,48 @@
         "welcome": "Intelligente Boekhouding"
     },
     "Credits": {
-        "myCredits": "Mijn Credits",
-        "available": "beschikbaar",
-        "buyPack": "Kopen",
+        "myCredits": "Mijn Abonnement",
+        "available": "Huidig plan",
+        "buyPack": "Abonneren",
         "popular": "Populair",
         "success": "Betaling geslaagd!",
-        "success_desc": "Uw credits zijn toegevoegd aan uw account.",
+        "success_desc": "Uw abonnement is geactiveerd. Bedankt voor uw vertrouwen!",
         "canceled": "Betaling geannuleerd",
-        "canceled_desc": "Er is geen bedrag afgeschreven.",
+        "canceled_desc": "De transactie is geannuleerd.",
         "logout": "Uitloggen",
         "stripe_secure": "Veilige betaling via Stripe.",
-        "instant": "Credits worden direct na validatie toegevoegd.",
+        "instant": "Via uw Stripe-klantenportaal kunt u uw abonnement in één klik annuleren of wijzigen.",
         "unlimited": "Onbeperkt",
-        "credits": "credits",
+        "credits": "scans",
         "pro_badge": "PRO",
-        "current_plan": "HUIDIG PLAN",
+        "current_plan": "HUIDIGE FORMULE",
         "subscriptions_title": "Onbeperkte Abonnementen",
-        "topup_title": "Credits Opladen",
+        "topup_title": "Oprichter Formule",
         "unlimited_scans": "Onbeperkte AI-scans",
+        "usageThisMonth": "Verbruik deze maand:",
+        "scanCount": "{count} / 3 scans gebruikt",
+        "unlimitedScans": "Onbeperkte scans (Pro)",
+        "billingPortalBtn": "Abonnement beheren / Annuleren",
+        "deductibleDisclaimer": "Abonnement 120% fiscaal aftrekbaar in België (te bevestigen met uw boekhouder)",
+        "pricingAnnualDesc": "Jaarlijks gefactureerd (gelijk aan 7,41€/maand)",
+        "founderLimitBadge": "Nog maar {remaining} plaatsen over!",
+        "founderLimitBadgeFull": "Uitverkocht!",
         "packs": {
-            "discovery": "Ontdekkingspakket",
-            "pro": "Pro-pakket",
-            "business": "Business-pakket",
-            "monthly": "Maandabonnement",
-            "yearly": "Jaarabonnement"
+            "free": "Gratis",
+            "pro_monthly": "Klaaro Pro Maandelijks",
+            "pro_yearly": "Klaaro Pro Jaarlijks",
+            "founder_monthly": "Klaaro Oprichter"
         },
         "periods": {
             "month": "maand",
             "year": "jaar"
         },
         "android": {
-            "message": "Beheer uw abonnement en credits vanuit uw webruimte op {url}",
+            "message": "Beheer uw abonnement vanuit uw webruimte op {url}",
             "cta": "Ga naar het Web"
         },
         "Nav": {
-            "credits": "Credits"
+            "credits": "Abonnement"
         }
     },
     "Dashboard": {
@@ -315,18 +322,18 @@
                 "cta": "Ga Pro",
                 "popular": "Populair"
             },
-            "proPlus": {
-                "name": "Pro+ (Binnenkort)",
-                "price": "€14.99",
+            "founder": {
+                "name": "Oprichter (Beperkt)",
+                "price": "7,99€",
                 "period": "/maand",
                 "features": [
-                    "Alle Pro-functies",
-                    "Automatische Peppol-verzending",
-                    "Geen software van derden vereist",
-                    "Live leveringsstatus"
+                    "Lanceringsaanbieding (100 plaatsen)",
+                    "Onbeperkte AI-scans",
+                    "Peppol UBL-generatie",
+                    "Veilige archivering (5 jaar)",
+                    "Levenslange prijsgarantie"
                 ],
-                "cta": "Word lid van de wachtlijst",
-                "comingSoon": "Binnenkort beschikbaar"
+                "cta": "Word Oprichter"
             }
         }
     },

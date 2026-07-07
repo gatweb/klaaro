@@ -38,7 +38,7 @@ export async function updateSession(request: NextRequest, response?: NextRespons
     // Check for protected routes (dashboard, scan, credits, app)
     // We look for the path segment regardless of locale prefix
     const path = request.nextUrl.pathname;
-    const isProtectedRoute = path.includes('/dashboard') || path.includes('/scan') || path.includes('/credits') || path.includes('/(app)');
+    const isProtectedRoute = path.includes('/dashboard') || path.includes('/scan') || path.includes('/subscription') || path.includes('/(app)');
     const isLoginRoute = path.includes('/login');
 
     if (!user && isProtectedRoute) {

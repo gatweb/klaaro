@@ -32,45 +32,63 @@ export async function POST(request: NextRequest) {
         const userId = session.metadata?.userId;
         const credits = parseInt(session.metadata?.credits || '0');
         const type = session.metadata?.type; // 'subscription' or 'payment'
+        const packId = session.metadata?.packId;
+
+        if (userId && type === 'subscription') {
+            const { error } = await supabase
+                .from('profiles')
+                .update({
+                    is_pro: true,
+                    active_plan: packId
+                })
+                .eq('id', userId);
+
+            if (error) console.error('Failed to update is_pro status:', error);
+            else console.log(`✅ User ${userId} is now PRO on plan ${packId}`);
+        } else if (userId && type === 'payment') {
+            // Get current credits
+            const { data: profile } = await supabase
+                .from('profiles')
+                .select('credits')
+                .eq('id', userId)
+                .single();
+
+            const currentBalance = profile?.credits ?? 0;
+            const newBalance = currentBalance + credits;
+
+            // Update profile
+            const { error } = await supabase
+                .from('profiles')
+                .update({ credits: newBalance })
+                .eq('id', userId);
+
+            if (error) {
+                console.error('Failed to update credits:', error);
+                return NextResponse.json({ error: 'Database update failed' }, { status: 500 });
+            }
+
+            console.log(`✅ Credits updated for user ${userId}: +${credits} (New Balance: ${newBalance})`);
+        }
+    }
+
+    if (event.type === 'customer.subscription.updated') {
+        const subscription = event.data.object as any;
+        const userId = subscription.metadata?.userId;
+        const packId = subscription.metadata?.packId;
+        const status = subscription.status; // 'active', 'trialing', 'past_due', 'unpaid', 'canceled'
 
         if (userId) {
-            if (type === 'subscription') {
-                // Update is_pro status and active plan
-                const packId = session.metadata?.packId;
-                const { error } = await supabase
-                    .from('profiles')
-                    .update({
-                        is_pro: true,
-                        active_plan: packId
-                    })
-                    .eq('id', userId);
+            const isPro = status === 'active' || status === 'trialing';
+            const { error } = await supabase
+                .from('profiles')
+                .update({
+                    is_pro: isPro,
+                    active_plan: isPro ? packId : null
+                })
+                .eq('id', userId);
 
-                if (error) console.error('Failed to update is_pro status:', error);
-                else console.log(`✅ User ${userId} is now PRO on plan ${packId}`);
-            } else {
-                // Get current credits
-                const { data: profile } = await supabase
-                    .from('profiles')
-                    .select('credits')
-                    .eq('id', userId)
-                    .single();
-
-                const currentBalance = profile?.credits ?? 0;
-                const newBalance = currentBalance + credits;
-
-                // Update profile
-                const { error } = await supabase
-                    .from('profiles')
-                    .update({ credits: newBalance })
-                    .eq('id', userId);
-
-                if (error) {
-                    console.error('Failed to update credits:', error);
-                    return NextResponse.json({ error: 'Database update failed' }, { status: 500 });
-                }
-
-                console.log(`✅ Credits updated for user ${userId}: +${credits} (New Balance: ${newBalance})`);
-            }
+            if (error) console.error('Failed to update subscription status:', error);
+            else console.log(`🔄 Subscription updated for user ${userId}: is_pro=${isPro}, active_plan=${isPro ? packId : null}`);
         }
     }
 

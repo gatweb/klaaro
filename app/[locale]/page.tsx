@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle2, Scan, Camera, Shield, Send, ChevronDown, Plus
 import { useTranslations } from 'next-intl';
 import LanguageSwitcher from '@/components/language-switcher';
 import { clsx } from 'clsx';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ProPlusWaitlistModal } from '@/components/modals/ProPlusWaitlistModal';
 
 export default function LandingPage() {
@@ -13,6 +13,20 @@ export default function LandingPage() {
     const tPrivacy = useTranslations('Legal.privacy');
     const tLegalFooter = useTranslations('Legal.footer');
     const [showWaitlist, setShowWaitlist] = useState(false);
+    const [founderSeatsRemaining, setFounderSeatsRemaining] = useState<number | null>(null);
+
+    useEffect(() => {
+        async function fetchSeats() {
+            try {
+                const res = await fetch('/api/founder-seats');
+                const data = await res.json();
+                setFounderSeatsRemaining(data.remaining);
+            } catch (err) {
+                console.error('Failed to fetch founder seats:', err);
+            }
+        }
+        fetchSeats();
+    }, []);
 
     return (
         <div className="flex flex-col min-h-screen bg-slate-50 relative overflow-hidden">
@@ -183,11 +197,11 @@ export default function LandingPage() {
                         <p className="text-slate-500 text-lg max-w-2xl mx-auto">{useTranslations('Pricing')('subtitle')}</p>
                     </div>
 
-                    <div className="grid md:grid-cols-3 gap-8">
-                        {['free', 'pro', 'proPlus'].map((planKey) => {
+                    <div className="grid md:grid-cols-3 gap-8 items-stretch">
+                        {['free', 'pro', 'founder'].map((planKey) => {
                             const features = useTranslations('Pricing').raw(`plans.${planKey}.features`) as string[];
                             const isPro = planKey === 'pro';
-                            const isProPlus = planKey === 'proPlus';
+                            const isFounder = planKey === 'founder';
 
                             return (
                                 <div 
@@ -196,12 +210,21 @@ export default function LandingPage() {
                                         "relative p-8 rounded-[2.5rem] border flex flex-col h-full transition-all duration-300",
                                         isPro 
                                             ? "bg-white border-blue-200 shadow-xl shadow-blue-500/10 scale-105 z-10" 
-                                            : "bg-white/50 border-slate-200"
+                                            : isFounder
+                                                ? "bg-white border-purple-200 shadow-lg shadow-purple-500/5 ring-2 ring-purple-500/20"
+                                                : "bg-white/50 border-slate-200"
                                     )}
                                 >
                                     {isPro && (
                                         <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">
                                             {useTranslations('Pricing')('plans.pro.popular')}
+                                        </div>
+                                    )}
+                                    {isFounder && (
+                                        <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-purple-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest whitespace-nowrap shadow-md">
+                                            {founderSeatsRemaining !== null && founderSeatsRemaining === 0 
+                                                ? "Complet !" 
+                                                : `Il reste ${founderSeatsRemaining ?? '...'} places !`}
                                         </div>
                                     )}
 
@@ -216,35 +239,36 @@ export default function LandingPage() {
                                     <ul className="space-y-4 mb-8 flex-1">
                                         {features.map((feature, idx) => (
                                             <li key={idx} className="flex items-start gap-3 text-slate-600 text-sm">
-                                                <CheckCircle2 className="w-5 h-5 text-blue-500 shrink-0" />
+                                                <CheckCircle2 className={clsx("w-5 h-5 shrink-0", isFounder ? "text-purple-500" : "text-blue-500")} />
                                                 {feature}
                                             </li>
                                         ))}
                                     </ul>
 
-                                    {isProPlus ? (
-                                        <button
-                                            onClick={() => setShowWaitlist(true)}
-                                            className="w-full py-4 rounded-xl font-bold text-center transition-all bg-slate-900 text-white hover:bg-slate-800 shadow-lg"
-                                        >
-                                            {useTranslations('Pricing')(`plans.${planKey}.cta`)}
-                                        </button>
-                                    ) : (
-                                        <Link
-                                            href="/login"
-                                            className={clsx(
-                                                "w-full py-4 rounded-xl font-bold text-center transition-all",
-                                                isPro 
-                                                    ? "bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/20" 
+                                    <Link
+                                        href={isFounder && founderSeatsRemaining === 0 ? '#' : '/login'}
+                                        className={clsx(
+                                            "w-full py-4 rounded-xl font-bold text-center transition-all block",
+                                            isPro 
+                                                ? "bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/20" 
+                                                : isFounder
+                                                    ? founderSeatsRemaining === 0
+                                                        ? "bg-slate-300 text-slate-500 cursor-not-allowed pointer-events-none"
+                                                        : "bg-purple-600 text-white hover:bg-purple-700 shadow-lg shadow-purple-500/20"
                                                     : "bg-slate-900 text-white hover:bg-slate-800"
-                                            )}
-                                        >
-                                            {useTranslations('Pricing')(`plans.${planKey}.cta`)}
-                                        </Link>
-                                    )}
+                                        )}
+                                    >
+                                        {useTranslations('Pricing')(`plans.${planKey}.cta`)}
+                                    </Link>
                                 </div>
                             );
                         })}
+                    </div>
+
+                    <div className="text-center mt-12">
+                        <p className="text-sm font-semibold text-slate-500 tracking-wide bg-slate-100 border border-slate-200 rounded-full px-6 py-2.5 inline-block">
+                            💡 Abonnement déductible à 120% en Belgique (à confirmer avec votre comptable)
+                        </p>
                     </div>
                 </div>
             </section>

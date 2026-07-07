@@ -20,6 +20,27 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Invalid pack' }, { status: 400 });
         }
 
+        // Check founder seats limit if purchasing founder plan
+        if (packId === 'sub_founder_monthly') {
+            const { count, error: countError } = await supabase
+                .from('profiles')
+                .select('*', { count: 'exact', head: true })
+                .eq('active_plan', 'sub_founder_monthly');
+
+            if (countError) {
+                console.error('Failed to query founder plan active seats count:', countError);
+                return NextResponse.json({ error: 'Database query failed' }, { status: 500 });
+            }
+
+            const used = count || 0;
+            if (used >= 100) {
+                return NextResponse.json(
+                    { error: 'Le plan fondateur est complet (limite de 100 places atteinte).' },
+                    { status: 400 }
+                );
+            }
+        }
+
         const isSubscription = packId.startsWith('sub_');
         const mode = isSubscription ? 'subscription' : 'payment';
 
@@ -32,8 +53,8 @@ export async function POST(request: NextRequest) {
         const localeMatch = referer.match(/\/(fr|en|nl)\//);
         const locale = localeMatch ? localeMatch[1] : 'fr';
 
-        const successUrl = `${baseUrl}/${locale}/credits?success=true&session_id={CHECKOUT_SESSION_ID}`;
-        const cancelUrl = `${baseUrl}/${locale}/credits?canceled=true`;
+        const successUrl = `${baseUrl}/${locale}/subscription?success=true&session_id={CHECKOUT_SESSION_ID}`;
+        const cancelUrl = `${baseUrl}/${locale}/subscription?canceled=true`;
 
         const sessionOptions: any = {
             payment_method_types: ['card'],
@@ -64,6 +85,14 @@ export async function POST(request: NextRequest) {
                 credits: ('credits' in pack ? pack.credits : 0).toString(),
                 type: mode
             },
+            ...(isSubscription ? {
+                subscription_data: {
+                    metadata: {
+                        userId: user.id,
+                        packId: pack.id,
+                    }
+                }
+            } : {})
         };
 
         const session = await stripe.checkout.sessions.create(sessionOptions);

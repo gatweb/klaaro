@@ -225,41 +225,48 @@
         "welcome": "Intelligent Accounting"
     },
     "Credits": {
-        "myCredits": "My Credits",
-        "available": "available",
-        "buyPack": "Buy",
+        "myCredits": "My Subscription",
+        "available": "Current plan",
+        "buyPack": "Subscribe",
         "popular": "Popular",
         "success": "Payment successful!",
-        "success_desc": "Your credits have been added to your account.",
+        "success_desc": "Your subscription has been activated. Thank you for your support!",
         "canceled": "Payment canceled",
-        "canceled_desc": "No amount was debited.",
+        "canceled_desc": "The transaction was canceled.",
         "logout": "Log out",
         "stripe_secure": "Secure payment by Stripe.",
-        "instant": "Credits are added instantly after validation.",
+        "instant": "Your Stripe customer portal allows you to cancel or modify your plan in one click.",
         "unlimited": "Unlimited",
-        "credits": "credits",
+        "credits": "scans",
         "pro_badge": "PRO",
-        "current_plan": "CURRENT PLAN",
+        "current_plan": "CURRENT FORMULA",
         "subscriptions_title": "Unlimited Subscriptions",
-        "topup_title": "Credits Recharge",
+        "topup_title": "Founder Plan",
         "unlimited_scans": "Unlimited AI scans",
+        "usageThisMonth": "Usage this month:",
+        "scanCount": "{count} / 3 scans used",
+        "unlimitedScans": "Unlimited scans (Pro)",
+        "billingPortalBtn": "Manage subscription / Cancel",
+        "deductibleDisclaimer": "Subscription 120% tax deductible in Belgium (to confirm with your accountant)",
+        "pricingAnnualDesc": "Billed annually (equals 7.41€/month)",
+        "founderLimitBadge": "Only {remaining} spots left!",
+        "founderLimitBadgeFull": "Sold out!",
         "packs": {
-            "discovery": "Discovery Pack",
-            "pro": "Pro Pack",
-            "business": "Business Pack",
-            "monthly": "Monthly Subscription",
-            "yearly": "Yearly Subscription"
+            "free": "Free",
+            "pro_monthly": "Klaaro Pro Monthly",
+            "pro_yearly": "Klaaro Pro Annual",
+            "founder_monthly": "Klaaro Founder"
         },
         "periods": {
             "month": "month",
             "year": "year"
         },
         "android": {
-            "message": "Manage your subscription and credits from your web space at {url}",
+            "message": "Manage your subscription from your web space at {url}",
             "cta": "Go to Web"
         },
         "Nav": {
-            "credits": "Credits"
+            "credits": "Subscription"
         }
     },
     "Dashboard": {
@@ -315,18 +322,18 @@
                 "cta": "Go Pro",
                 "popular": "Popular"
             },
-            "proPlus": {
-                "name": "Pro+ (Soon)",
-                "price": "€14.99",
+            "founder": {
+                "name": "Founder (Limited)",
+                "price": "7.99€",
                 "period": "/month",
                 "features": [
-                    "All Pro features",
-                    "Automatic Peppol sending",
-                    "Zero third-party software required",
-                    "Live delivery status"
+                    "Launch offer (100 spots)",
+                    "Unlimited AI scans",
+                    "Peppol UBL generation",
+                    "Secure archiving (5 years)",
+                    "Lifetime price lock"
                 ],
-                "cta": "Join waitlist",
-                "comingSoon": "Coming soon"
+                "cta": "Become Founder"
             }
         }
     },
