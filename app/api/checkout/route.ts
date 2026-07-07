@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
             metadata: {
                 userId: user.id,
                 packId: pack.id,
-                credits: ('credits' in pack ? pack.credits : 0).toString(),
+                credits: '0',
                 type: mode
             },
             ...(isSubscription ? {
