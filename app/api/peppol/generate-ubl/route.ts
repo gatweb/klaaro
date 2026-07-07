@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/utils/supabase/server';
 import { generateUBL } from '@/lib/peppol/generators/ublGenerator';
 import { validateInvoice } from '@/lib/peppol/validators/invoiceValidator';
+import { autoFixInvoiceData } from '@/lib/peppol/autoFix';
 
 export async function POST(request: NextRequest) {
     const supabase = await createClient();
@@ -47,6 +48,20 @@ export async function POST(request: NextRequest) {
         }
 
         // 4. Validate Invoice
+        const { conflict } = autoFixInvoiceData(invoice.extracted_data as any);
+        if (conflict) {
+            return NextResponse.json({ 
+                error: 'VALIDATION_FAILED', 
+                errors: [{
+                    field: 'total_amount',
+                    code: 'TOTALS_DISCREPANCY_CONFLICT',
+                    message_fr: `Divergence détectée : le total lu (${conflict.totalLu.toFixed(2)}€) ne correspond pas à la somme des lignes (${conflict.sommeLignes.toFixed(2)}€).`,
+                    message_en: `Totals discrepancy: read total (${conflict.totalLu.toFixed(2)}€) does not match sum of items (${conflict.sommeLignes.toFixed(2)}€).`,
+                    message_nl: `Afwijking gedetecteerd: gelezen totaal (${conflict.totalLu.toFixed(2)}€) komt niet overeen met regels (${conflict.sommeLignes.toFixed(2)}€).`
+                }]
+            }, { status: 422 });
+        }
+
         const validation = validateInvoice(invoice.extracted_data as any, profile, client);
         if (!validation.valid) {
             return NextResponse.json({ 
