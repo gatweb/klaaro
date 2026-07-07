@@ -22,6 +22,7 @@ export function InvoiceForm({ initialData, initialIsB2B = true, onSave, onCancel
     const [originalData, setOriginalData] = useState<InvoiceData>(initialData)
     const [formData, setFormData] = useState<InvoiceData>(initialData)
     const [autoFixes, setAutoFixes] = useState<AutoFix[]>([])
+    const [conflict, setConflict] = useState<{ totalLu: number; sommeLignes: number; divergencePercent: number } | null>(null)
     const [isB2B, setIsB2B] = useState(initialIsB2B)
     const [vatMode, setVatMode] = useState<'TTC' | 'HT'>('TTC')
     const [itemsPriceMode, setItemsPriceMode] = useState<'HT' | 'TTC'>('HT')
@@ -30,11 +31,23 @@ export function InvoiceForm({ initialData, initialIsB2B = true, onSave, onCancel
     const t = useTranslations('Scan.form')
 
     useEffect(() => {
-        const { data, fixes } = autoFixInvoiceData(initialData)
+        const { data, fixes, conflict: detectedConflict } = autoFixInvoiceData(initialData)
         setOriginalData(initialData)
-        setFormData(data)
-        setAutoFixes(fixes)
+        if (detectedConflict) {
+            setFormData(initialData)
+            setAutoFixes([])
+            setConflict(detectedConflict)
+        } else {
+            setFormData(data)
+            setAutoFixes(fixes)
+            setConflict(null)
+        }
     }, [initialData])
+
+    const resolveConflictKeepTotal = () => {
+        setConflict(null)
+        toast.info("Total d'origine conservé")
+    }
 
     const undoAllFixes = () => {
         setFormData(originalData)
@@ -194,6 +207,7 @@ export function InvoiceForm({ initialData, initialIsB2B = true, onSave, onCancel
             ...totals
         }))
 
+        setConflict(null)
         setJustRecalculated(true)
         setTimeout(() => setJustRecalculated(false), 2000)
         toast.success("Calculs mis à jour")
@@ -215,6 +229,10 @@ export function InvoiceForm({ initialData, initialIsB2B = true, onSave, onCancel
     }
 
     const handleSubmit = async () => {
+        if (conflict) {
+            toast.error("Veuillez d'abord trancher le conflit entre le total et la somme des lignes.")
+            return
+        }
         if (!validationResult?.valid) {
             toast.error("Veuillez corriger les erreurs avant d'enregistrer")
             // Mark all error fields as touched to show them
@@ -263,6 +281,34 @@ export function InvoiceForm({ initialData, initialIsB2B = true, onSave, onCancel
                     </button>
                 </div>
             </div>
+
+            {conflict && (
+                <div className="bg-amber-50 border border-amber-300 rounded-xl overflow-hidden animate-in fade-in slide-in-from-top-2">
+                    <div className="p-4 flex items-start gap-3">
+                        <Info className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                        <div className="flex-1 space-y-2">
+                            <h3 className="font-bold text-amber-900 text-sm">{t('conflictTitle')}</h3>
+                            <p className="text-sm text-amber-700 font-medium">
+                                {t('conflictDesc', { totalLu: conflict.totalLu.toFixed(2), sommeLignes: conflict.sommeLignes.toFixed(2) })}
+                            </p>
+                            <div className="pt-2 flex flex-wrap gap-3">
+                                <button 
+                                    onClick={resolveConflictKeepTotal} 
+                                    className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-bold transition-colors shadow-sm"
+                                >
+                                    {t('conflictKeepTotal')}
+                                </button>
+                                <button 
+                                    onClick={recalculateTotalFromItems} 
+                                    className="px-4 py-2 bg-white border border-amber-300 hover:bg-amber-100 text-amber-800 rounded-lg text-xs font-bold transition-colors shadow-sm"
+                                >
+                                    {t('conflictRecalculate')}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {autoFixes.length > 0 && (
                 <div className="bg-blue-50 border border-blue-200 rounded-xl overflow-hidden animate-in fade-in slide-in-from-top-2">
@@ -449,7 +495,7 @@ export function InvoiceForm({ initialData, initialIsB2B = true, onSave, onCancel
                     </div>
 
                     {/* ITEMS EDITOR */}
-                    <div className="space-y-3">
+                    <div className={cn("space-y-3 p-3 rounded-xl transition-all", conflict ? "border-2 border-dashed border-amber-300 bg-amber-50/10" : "")}>
                         <div className="flex justify-between items-center">
                             <div className="flex items-center gap-4">
                                 <label className="text-xs font-semibold text-slate-500 uppercase">{t('items')}</label>
@@ -577,7 +623,7 @@ export function InvoiceForm({ initialData, initialIsB2B = true, onSave, onCancel
                     </div>
 
                     {/* READ-ONLY TOTALS BLOCK */}
-                    <div className="bg-slate-900 rounded-xl p-4 space-y-3 text-white">
+                    <div className={cn("bg-slate-900 rounded-xl p-4 space-y-3 text-white transition-all border-2", conflict ? "border-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.3)] ring-2 ring-amber-500" : "border-slate-800")}>
                         <div className="flex items-center gap-2 border-b border-slate-700 pb-2">
                             <Calculator className="w-4 h-4 text-slate-400" />
                             <span className="text-xs font-bold uppercase tracking-wider text-slate-300">{t('totalsBlockTitle')}</span>
@@ -618,7 +664,7 @@ export function InvoiceForm({ initialData, initialIsB2B = true, onSave, onCancel
                         </div>
                     </div>
 
-                    <button disabled={isSaving} onClick={handleSubmit} className="w-full bg-brand-primary text-white p-4 rounded-xl font-bold shadow-lg shadow-blue-200/50 flex items-center justify-center gap-2 hover:bg-blue-700 transition-all disabled:opacity-70 active:scale-95">
+                    <button disabled={isSaving || !!conflict} onClick={handleSubmit} className="w-full bg-brand-primary text-white p-4 rounded-xl font-bold shadow-lg shadow-blue-200/50 flex items-center justify-center gap-2 hover:bg-blue-700 transition-all disabled:opacity-50 active:scale-95">
                         {isSaving ? <Loader2 className="animate-spin w-5 h-5" /> : <Save className="w-5 h-5" />}
                         {isSaving ? t('saving') : t('save')}
                     </button>

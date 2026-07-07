@@ -14,8 +14,13 @@ function round(val: number): number {
 }
 
 export function autoFixInvoiceData(originalData: InvoiceData): { 
-  data: InvoiceData, 
-  fixes: AutoFix[] 
+  data: InvoiceData;
+  fixes: AutoFix[];
+  conflict?: {
+    totalLu: number;
+    sommeLignes: number;
+    divergencePercent: number;
+  };
 } {
   const data = JSON.parse(JSON.stringify(originalData)) as InvoiceData;
   const fixes: AutoFix[] = [];
@@ -49,6 +54,26 @@ export function autoFixInvoiceData(originalData: InvoiceData): {
   totalHT = round(totalHT);
   totalTVA = round(totalTVA);
   
+  const sommeLignes = round(totalHT + totalTVA);
+  const totalLu = originalData.total_amount || 0;
+  
+  const diff = Math.abs(totalLu - sommeLignes);
+  const divergence = totalLu > 0 ? diff / totalLu : (sommeLignes > 0 ? 1 : 0);
+
+  if (divergence > 0.02) {
+    // Conflict! Divergence > 2%. Do not auto-fix the main totals.
+    return {
+      data: originalData,
+      fixes: [], // We clear fixes since we are in conflict mode
+      conflict: {
+        totalLu,
+        sommeLignes,
+        divergencePercent: round(divergence * 100)
+      }
+    };
+  }
+
+  // Silent auto-fix as usual since divergence <= 2%
   const currentTotalHT = round((data.total_amount || 0) - (data.tax_amount || 0));
   if (Math.abs(totalHT - currentTotalHT) > 0.01) {
     fixes.push({
