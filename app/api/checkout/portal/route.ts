@@ -14,15 +14,34 @@ export async function POST(request: NextRequest) {
 
     try {
         // Find or create customer in Stripe by email
-        let customerId: string;
+        let customerId: string | null = null;
         const customers = await stripe.customers.list({
             email: user.email || undefined,
-            limit: 1
+            limit: 10
         });
 
-        if (customers.data.length > 0) {
+        // Scan the customers list to find one with active/trialing subscriptions
+        for (const customer of customers.data) {
+            const subscriptions = await stripe.subscriptions.list({
+                customer: customer.id,
+                status: 'all', // Fetch all statuses to see if they have any subscriptions
+                limit: 5
+            });
+            
+            // If they have any subscriptions (even trialing/active/past_due/canceled), prioritize this customer account
+            if (subscriptions.data.length > 0) {
+                customerId = customer.id;
+                break;
+            }
+        }
+
+        // Fallback to the first customer with this email if none found with subscriptions
+        if (!customerId && customers.data.length > 0) {
             customerId = customers.data[0].id;
-        } else {
+        }
+
+        // Create new customer if absolutely none found
+        if (!customerId) {
             const customer = await stripe.customers.create({
                 email: user.email || undefined,
                 metadata: {
