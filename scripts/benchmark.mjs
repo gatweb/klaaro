@@ -7,7 +7,7 @@ import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
 import { Mistral } from '@mistralai/mistralai';
-import { extractInvoiceDataOcr3, extractInvoiceDataAnnotations } from '../lib/ocr/mistralOcr3.js';
+import { extractInvoiceDataOcr4, extractInvoiceDataAnnotations } from '../lib/ocr/mistralOcr4.js';
 import { validateInvoice } from '../lib/peppol/validators/invoiceValidator.js';
 import { autoFixInvoiceData } from '../lib/peppol/autoFix.js';
 
@@ -50,12 +50,12 @@ async function runBenchmark() {
         const base64Image = getFileAsBase64(filePath);
 
         // --- METHOD 1: 2-Stage Pipeline ---
-        console.log(`  -> Running 2-Stage Pipeline (OCR3 + Large)...`);
+        console.log(`  -> Running 2-Stage Pipeline (OCR4 + Large)...`);
         const start2Step = Date.now();
         let result2Step = null;
         let error2Step = null;
         try {
-            result2Step = await extractInvoiceDataOcr3(base64Image);
+            result2Step = await extractInvoiceDataOcr4(base64Image);
         } catch (e) {
             error2Step = e.message;
         }
@@ -96,9 +96,9 @@ async function runBenchmark() {
         // Compute cost estimates
         const pages = 1; // assuming single page for benchmark
         const cost2Step = result2Step?.usage
-            ? (pages * 0.002) + ((result2Step.usage.inputTokens || 0) * 0.000002) + ((result2Step.usage.outputTokens || 0) * 0.000006)
+            ? (pages * 0.004) + ((result2Step.usage.inputTokens || 0) * 0.000002) + ((result2Step.usage.outputTokens || 0) * 0.000006)
             : 0;
-        const costAnnotations = resultAnnotations?.usage ? pages * 0.003 : 0;
+        const costAnnotations = resultAnnotations?.usage ? pages * 0.005 : 0;
 
         results.push({
             fileName,
@@ -135,7 +135,7 @@ async function runBenchmark() {
         const step2 = r['2-Step'];
         const annot = r['Annotations'];
 
-        console.log(`| **${r.fileName}** | 2-Stage (OCR3 + Large) | ${step2.success ? '✅ Success' : '❌ Error: ' + step2.error} | ${(step2.latencyMs / 1000).toFixed(2)}s | ${step2.validation || '-'} | ${step2.autoFixes ?? '-'} | $${step2.costUsd} |`);
+        console.log(`| **${r.fileName}** | 2-Stage (OCR4 + Large) | ${step2.success ? '✅ Success' : '❌ Error: ' + step2.error} | ${(step2.latencyMs / 1000).toFixed(2)}s | ${step2.validation || '-'} | ${step2.autoFixes ?? '-'} | $${step2.costUsd} |`);
         console.log(`| | Annotations API | ${annot.success ? '✅ Success' : '❌ Error: ' + annot.error} | ${(annot.latencyMs / 1000).toFixed(2)}s | ${annot.validation || '-'} | ${annot.autoFixes ?? '-'} | $${annot.costUsd} |`);
         console.log('| --- | --- | --- | --- | --- | --- | --- |');
     }

@@ -70,14 +70,14 @@ export interface ExtractionResult {
     };
 }
 
-export async function processOcr3(base64Image: string) {
+export async function processOcr4(base64Image: string) {
     const apiKey = process.env.MISTRAL_API_KEY;
     if (!apiKey) throw new Error("MISTRAL_API_KEY missing");
     const client = new Mistral({ apiKey });
 
-    // Step 1: Call v1/ocr with mistral-ocr-2512 and extra parameters
+    // Step 1: Call v1/ocr with mistral-ocr-4-0 and extra parameters
     const response = await client.ocr.process({
-        model: 'mistral-ocr-2512',
+        model: 'mistral-ocr-4-0',
         document: {
             type: 'image_url',
             imageUrl: base64Image
@@ -90,13 +90,13 @@ export async function processOcr3(base64Image: string) {
     return response;
 }
 
-export async function extractInvoiceDataOcr3(base64Image: string): Promise<ExtractionResult> {
+export async function extractInvoiceDataOcr4(base64Image: string): Promise<ExtractionResult> {
     const apiKey = process.env.MISTRAL_API_KEY;
     if (!apiKey) throw new Error("MISTRAL_API_KEY missing");
     const client = new Mistral({ apiKey });
 
     // Step 1: OCR
-    const ocrResponse = await processOcr3(base64Image);
+    const ocrResponse = await processOcr4(base64Image);
 
     // Extract pages markdown, headers, footers, and tables
     const pageMarkdowns = ocrResponse.pages.map(page => {
@@ -133,7 +133,7 @@ Format attendu:
   "supplier_phone": "Numéro de téléphone du fournisseur",
   "invoice_date": "YYYY-MM-DD",
   "due_date": "YYYY-MM-DD",
-  "invoice_number": "Numéro de facture",
+  "invoice_number": "Nom de facture",
   "total_amount": 0.00 (nombre),
   "currency": "EUR",
   "tax_amount": 0.00 (nombre),
@@ -166,7 +166,7 @@ Format attendu:
             ocrPages: ocrResponse.usageInfo.pagesProcessed,
             inputTokens: chatResponse.usage?.promptTokens,
             outputTokens: chatResponse.usage?.completionTokens,
-            model: 'mistral-ocr-2512 + mistral-large-latest',
+            model: 'mistral-ocr-4-0 + mistral-large-latest',
             method: '2step'
         }
     };
@@ -177,9 +177,9 @@ export async function extractInvoiceDataAnnotations(base64Image: string): Promis
     if (!apiKey) throw new Error("MISTRAL_API_KEY missing");
     const client = new Mistral({ apiKey });
 
-    // Call v1/ocr with model mistral-ocr-2512 and documentAnnotationFormat schema
+    // Call v1/ocr with model mistral-ocr-4-0 and documentAnnotationFormat schema
     const ocrResponse = await client.ocr.process({
-        model: 'mistral-ocr-2512',
+        model: 'mistral-ocr-4-0',
         document: {
             type: 'image_url',
             imageUrl: base64Image
@@ -200,7 +200,7 @@ export async function extractInvoiceDataAnnotations(base64Image: string): Promis
         data: parsed,
         usage: {
             ocrPages: ocrResponse.usageInfo.pagesProcessed,
-            model: 'mistral-ocr-2512 (Document AI Annotations)',
+            model: 'mistral-ocr-4-0 (Document AI Annotations)',
             method: 'annotations'
         }
     };

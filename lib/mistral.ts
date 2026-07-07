@@ -43,11 +43,11 @@ export interface ExtractionResponse {
 export async function extractInvoiceData(base64Image: string): Promise<ExtractionResponse> {
     const ocrEngine = process.env.OCR_ENGINE || 'legacy';
 
-    if (ocrEngine === 'ocr3') {
-        const { extractInvoiceDataOcr3 } = require('./ocr/mistralOcr3');
-        return await extractInvoiceDataOcr3(base64Image);
+    if (ocrEngine === 'ocr3' || ocrEngine === 'ocr4') {
+        const { extractInvoiceDataOcr4 } = require('./ocr/mistralOcr4');
+        return await extractInvoiceDataOcr4(base64Image);
     } else if (ocrEngine === 'annotations') {
-        const { extractInvoiceDataAnnotations } = require('./ocr/mistralOcr3');
+        const { extractInvoiceDataAnnotations } = require('./ocr/mistralOcr4');
         return await extractInvoiceDataAnnotations(base64Image);
     }
 
