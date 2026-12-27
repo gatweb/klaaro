@@ -99,6 +99,9 @@ export function DemoExperience() {
     const blocked = Boolean(conflict && !recalculated);
     const xml = final && !blocked ? generateUBL(final, DEMO_CUSTOMER) : null;
 
+    // Sans numéro du fournisseur, le réseau Peppol refuse le fichier.
+    const supplierIdentified = /\d{8,}/.test((final?.supplier_vat || '').replace(/[^a-z0-9]/gi, ''));
+
     const download = () => {
         if (!xml || !final) return;
         const url = URL.createObjectURL(new Blob([xml], { type: 'application/xml' }));
@@ -274,9 +277,15 @@ export function DemoExperience() {
 
                             {xml && (
                                 <div className="mt-6">
-                                    <p className="flex items-center gap-2 font-medium text-green-800">
-                                        <Check className="h-5 w-5 shrink-0" aria-hidden /> {t('ready')}
-                                    </p>
+                                    {supplierIdentified ? (
+                                        <p className="flex items-center gap-2 font-medium text-green-800">
+                                            <Check className="h-5 w-5 shrink-0" aria-hidden /> {t('ready')}
+                                        </p>
+                                    ) : (
+                                        <p className="flex items-start gap-2 text-amber-950">
+                                            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden /> {t('supplierVatMissing')}
+                                        </p>
+                                    )}
                                     <div className="mt-4 flex flex-wrap gap-3">
                                         <button
                                             type="button"

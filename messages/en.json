@@ -568,6 +568,7 @@
             "desc": "The printed total is {read}, but the lines add up to {computed}. Klaaro will not create the file until this is settled.",
             "fix": "Use the total of the lines"
         },
+        "supplierVatMissing": "The supplier's VAT number was not found on the invoice. Add it in your software: Peppol rejects a file without it.",
         "ready": "The UBL file is ready",
         "download": "Download the UBL file",
         "showXml": "View the content",

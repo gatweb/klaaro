@@ -568,6 +568,7 @@
             "desc": "Le total imprimé est de {read}, mais les lignes donnent {computed}. Klaaro ne crée pas le fichier tant que ce n'est pas réglé.",
             "fix": "Utiliser le total des lignes"
         },
+        "supplierVatMissing": "Le numéro de TVA du fournisseur n'a pas été trouvé sur la facture. Ajoutez-le dans votre logiciel : Peppol refuse un fichier sans ce numéro.",
         "ready": "Le fichier UBL est prêt",
         "download": "Télécharger le fichier UBL",
         "showXml": "Voir le contenu",

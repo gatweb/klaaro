@@ -568,6 +568,7 @@
             "desc": "Het gedrukte totaal is {read}, maar de lijnen geven {computed}. Klaaro maakt het bestand pas aan als dit opgelost is.",
             "fix": "Gebruik het totaal van de lijnen"
         },
+        "supplierVatMissing": "Het btw-nummer van de leverancier staat niet op de factuur of werd niet gevonden. Vul het aan in uw software: Peppol weigert een bestand zonder dit nummer.",
         "ready": "Het UBL-bestand is klaar",
         "download": "UBL-bestand downloaden",
         "showXml": "Inhoud bekijken",

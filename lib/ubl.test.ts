@@ -52,9 +52,8 @@ describe('UBL Generation', () => {
         expect(xml).toContain('<cbc:RegistrationName>Tech Belgian SA</cbc:RegistrationName>')
         expect(xml).toContain('<cbc:RegistrationName>Client Business BV</cbc:RegistrationName>')
 
-        // BG-16 PaymentMeans
-        expect(xml).toContain('<cac:PaymentMeans>')
-        expect(xml).toContain('<cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>')
+        // Un virement sans IBAN est refusé (BR-61) : pas de moyen de paiement
+        expect(xml).not.toContain('PaymentMeans')
     })
 
     it('should compute tax subtotals correctly', () => {
@@ -115,5 +114,53 @@ describe('UBL and zero-rated lines', () => {
         expect(xml).toContain('<cbc:ID>Z</cbc:ID>')
         expect(xml).toContain('<cbc:DueDate>2026-12-31</cbc:DueDate>')
         expect(xml).toContain('<cbc:CompanyID>BE0888777666</cbc:CompanyID>')
+    })
+})
+
+describe('Peppol rules on awkward invoices', () => {
+    const invoice = (items: InvoiceData['items'], rest: Partial<InvoiceData> = {}): InvoiceData => ({
+        invoice_number: '1', invoice_date: '2026-12-01', supplier_name: 'A', supplier_vat: '0999.999.922',
+        supplier_address: 'Rue du Vieux Moulin 14, 7700 Mouscron',
+        total_amount: 100, tax_amount: 0, currency: 'EUR', items, ...rest,
+    })
+    const customer = { company_name: 'B', vat_number: 'BE0999999625' }
+
+    it('declares the gap between line total and quantity x price', () => {
+        const xml = generateUBL(invoice([{ description: 'x', quantity: 2, unit_price: 50, total: 90, tax_rate: 21 }]), customer)
+        expect(xml).toContain('<cbc:ChargeIndicator>false</cbc:ChargeIndicator>')
+        expect(xml).toContain('<cbc:Amount currencyID="EUR">10.00</cbc:Amount>')
+    })
+
+    it('turns a negative price into a negative quantity', () => {
+        const xml = generateUBL(invoice([{ description: 'remise', quantity: 1, unit_price: -10, total: -10, tax_rate: 21 }]), customer)
+        expect(xml).toContain('<cbc:InvoicedQuantity unitCode="C62">-1</cbc:InvoicedQuantity>')
+        expect(xml).toContain('<cbc:PriceAmount currencyID="EUR">10</cbc:PriceAmount>')
+        expect(xml).not.toContain('AllowanceCharge')
+    })
+
+    it('makes the VAT total equal the sum of its rounded parts', () => {
+        const xml = generateUBL(invoice([
+            { description: 'a', quantity: 1, unit_price: 10.54, total: 10.54, tax_rate: 21 },
+            { description: 'b', quantity: 1, unit_price: 10.54, total: 10.54, tax_rate: 6 },
+        ]), customer)
+        const amounts = [...xml.matchAll(/<cbc:TaxAmount[^>]*>([\d.]+)/g)].map((m) => Number(m[1]))
+        expect(amounts[0]).toBeCloseTo(amounts[1] + amounts[2], 5)
+    })
+
+    it('deduces the rate when there are no lines', () => {
+        const xml = generateUBL(invoice([], { total_amount: 106, tax_amount: 6 }), customer)
+        expect(xml).toContain('<cbc:Percent>6</cbc:Percent>')
+    })
+
+    it('adds the country prefix, splits the address and leaves no empty element', () => {
+        const xml = generateUBL(invoice([{ description: 'x', quantity: 1, unit_price: 100, total: 100 }]), { company_name: 'x@y.be' })
+        expect(xml).toContain('<cbc:CompanyID>BE0999999922</cbc:CompanyID>')
+        expect(xml).toContain('<cbc:CityName>Mouscron</cbc:CityName><cbc:PostalZone>7700</cbc:PostalZone>')
+        expect(xml).not.toMatch(/<(\S+)[^>]*><\/\1>/)
+    })
+
+    it('keeps the scheme of a full Peppol identifier', () => {
+        const xml = generateUBL(invoice([{ description: 'x', quantity: 1, unit_price: 100, total: 100 }]), { ...customer, peppol_id: '0208:0999999724' })
+        expect(xml).toContain('<cbc:EndpointID schemeID="0208">0999999724</cbc:EndpointID>')
     })
 })
