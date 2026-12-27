@@ -134,7 +134,6 @@ export default function SubscriptionPage() {
         <div className="min-h-screen bg-slate-50 pb-24">
             {/* Header */}
             <div className="relative pt-12 pb-6 px-4 overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-blue-600/10 to-transparent pointer-events-none" />
                 <header className="relative z-10 flex flex-col items-center text-center space-y-2">
                     <div className="p-3 bg-white/50 backdrop-blur-md rounded-2xl shadow-sm border border-white/50 inline-flex ring-1 ring-blue-100">
                         <Wallet className="h-8 w-8 text-blue-600" />

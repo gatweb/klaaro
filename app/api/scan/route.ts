@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { extractInvoiceData } from '@/lib/mistral';
+import { estimateCostUsd } from '@/lib/ocr/models';
 import { createClient } from '@/utils/supabase/server';
 import { getStartOfCurrentMonth, isScanAllowed } from '@/lib/peppol/subscription';
 
@@ -105,20 +106,8 @@ export async function POST(request: NextRequest) {
 
         // Log scan usage and cost to peppol_logs table
         if (extraction.usage) {
-            let cost = 0;
             const pages = extraction.usage.ocrPages || 1;
-            if (extraction.usage.method === 'annotations') {
-                cost = pages * 0.005;
-            } else if (extraction.usage.method === '2step') {
-                const inputTokens = extraction.usage.inputTokens || 0;
-                const outputTokens = extraction.usage.outputTokens || 0;
-                cost = (pages * 0.004) + (inputTokens * 0.000002) + (outputTokens * 0.000006);
-            } else {
-                // legacy
-                const inputTokens = extraction.usage.inputTokens || 0;
-                const outputTokens = extraction.usage.outputTokens || 0;
-                cost = (pages * 0.001) + (inputTokens * 0.000002) + (outputTokens * 0.000006);
-            }
+            const cost = estimateCostUsd(extraction.usage);
 
             const { error: logError } = await supabase.from('peppol_logs').insert({
                 user_id: user.id,

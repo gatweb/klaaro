@@ -28,13 +28,13 @@ export default function LanguageSwitcher() {
             <span className="sr-only">Langue</span>
             <select
                 defaultValue={locale}
-                className="bg-white/50 border border-slate-200 text-slate-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 backdrop-blur-sm"
+                className="bg-white border border-slate-200 text-slate-700 text-sm rounded-md focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
                 onChange={onSelectChange}
                 disabled={isPending}
             >
-                <option value="fr">🇫🇷 FR</option>
-                <option value="en">🇬🇧 EN</option>
-                <option value="nl">🇳🇱 NL</option>
+                <option value="fr">FR</option>
+                <option value="en">EN</option>
+                <option value="nl">NL</option>
             </select>
         </label>
     );

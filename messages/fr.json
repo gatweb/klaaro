@@ -139,43 +139,61 @@
         }
     },
     "Landing": {
-        "badge": "Conforme Peppol BIS 3.0 · Hébergement européen",
-        "hero": {
-            "title": "Vos factures Peppol prêtes en une photo.",
-            "subtitle": "Scannez n'importe quelle facture papier ou PDF. Klaaro extrait les données par IA et génère un fichier UBL conforme, prêt à envoyer via votre Access Point préféré (Billit, Accountable, e-invoice.be, Odoo...).",
-            "cta_start": "Essayer gratuitement →",
-            "cta_demo": "Voir la démo (1 min)",
-            "trust_signal": "Built in Belgium 🇧🇪",
-            "mockup": {
-                "label": "Factures",
-                "status": "En règle"
-            }
+        "nav": {
+            "demo": "Démo",
+            "pricing": "Tarifs",
+            "login": "Connexion"
         },
-        "trust": {
-            "europe": "🇪🇺 Données hébergées en Europe",
-            "gdpr": "🔒 RGPD-native",
-            "peppol": "✅ Peppol BIS 3.0"
+        "hero": {
+            "title": "Vos factures papier, prêtes pour Peppol",
+            "subtitle": "Photographiez une facture ou déposez un PDF. Klaaro lit les données, vérifie les calculs et crée le fichier UBL à importer dans Billit, Accountable, Odoo ou chez votre comptable.",
+            "cta_start": "Créer un compte",
+            "cta_demo": "Essayer la démo",
+            "note": "Démo sans inscription. 3 factures gratuites par mois.",
+            "example": {
+                "alt": "Facture manuscrite d'un plombier",
+                "title": "Données lues",
+                "supplier": {
+                    "label": "Fournisseur",
+                    "value": "Plomberie Verlinde"
+                },
+                "number": {
+                    "label": "Facture",
+                    "value": "N° 127"
+                },
+                "vat": {
+                    "label": "TVA 6 %",
+                    "value": "54,00 €"
+                },
+                "total": {
+                    "label": "À payer",
+                    "value": "954,00 €"
+                }
+            }
         },
         "partners": {
-            "title": "Compatible avec votre outil préféré",
-            "subtitle": "Klaaro génère un UBL standard que vous importez dans n'importe quel logiciel Peppol. Aucun lock-in, vous gardez le contrôle.",
-            "tooltip": "Voir comment importer dans {partner}"
+            "title": "Un fichier UBL standard, à importer dans l'outil que vous utilisez déjà."
         },
         "features": {
-            "title": "Comment ça marche ?",
+            "title": "Comment ça marche",
             "scan": {
-                "title": "Scan intelligent",
-                "desc": "Photo ou PDF, l'IA extrait automatiquement TVA, date, montants, fournisseur. Vous validez les données en 1 clic."
+                "title": "Photographiez",
+                "desc": "Papier, PDF ou manuscrit. Klaaro lit le fournisseur, les dates, chaque ligne et la TVA."
             },
-            "organize": {
-                "title": "UBL conforme garanti",
-                "desc": "Génération automatique d'un fichier UBL BIS 3.0 conforme à la réglementation belge et européenne. Validé contre les spécifications officielles Peppol."
+            "check": {
+                "title": "Vérifiez",
+                "desc": "Les totaux sont recalculés. Si la facture se contredit, Klaaro vous le dit et vous laisse trancher."
             },
             "export": {
-                "title": "Envoyez via votre AP",
-                "accountant_love": "Téléchargez le UBL et importez-le dans Billit, Accountable, Odoo ou votre logiciel comptable. Aucun changement d'outil."
+                "title": "Importez",
+                "desc": "Vous téléchargez un fichier UBL au format Peppol BIS 3.0 et l'ouvrez dans votre logiciel comptable."
             }
         },
+        "founder": {
+            "remaining": "{count, plural, one {Il reste # place} other {Il reste # places}}",
+            "full": "Complet"
+        },
+        "deduction": "Abonnement déductible à 120 % en Belgique, à confirmer avec votre comptable.",
         "faq": {
             "title": "Questions fréquentes",
             "questions": [
@@ -193,7 +211,7 @@
                 },
                 {
                     "q": "Mes données sont-elles en sécurité ?",
-                    "a": "Oui. Klaaro héberge toutes les données en Europe sur infrastructure propre (pas de cloud américain), avec chiffrement RGPD-native. Vos factures sont privées et ne sont jamais partagées."
+                    "a": "Vos factures sont enregistrées en Europe, sur notre propre serveur. La lecture est faite par Mistral, une entreprise française d'intelligence artificielle. Vos factures ne sont ni vendues ni partagées."
                 },
                 {
                     "q": "Combien ça coûte vraiment ?",
@@ -202,18 +220,13 @@
             ]
         },
         "footer": {
-            "tagline": "Vos factures Peppol en 1 photo.",
-            "made_in": "Conçu en Belgique 🇧🇪",
-            "product": "Produit",
+            "tagline": "Vos factures papier, prêtes pour Peppol.",
             "pricing": "Tarifs",
             "demo": "Démo",
             "faq": "FAQ",
             "waitlist": "Liste d'attente Pro+",
-            "legal_contact": "Légal & Contact",
             "tos": "Conditions Générales d'Utilisation",
-            "sales_terms": "Conditions Générales de Vente",
-            "mentions": "Mentions Légales",
-            "copyright": "© {year} GD-Solutions · BCE: BE0XXX.XXX.XXX · Mouscron, Belgique"
+            "copyright": "© {year} GD-Solutions, Mouscron, Belgique. BCE et TVA BE 0793.093.972"
         }
     },
     "Auth": {
@@ -277,7 +290,7 @@
         "empty": {
             "title": "C'est calme ici !",
             "desc": "Scannez votre première facture pour commencer.",
-            "offer": "🎁 Offre de lancement : Vos 10 premiers crédits sont offerts !",
+            "offer": "3 factures gratuites chaque mois.",
             "cta": "Scanner ma première facture"
         },
         "supplierUnknown": "Inconnu",
@@ -342,7 +355,7 @@
         "verification": "Vérification",
         "previewTab": "Aperçu",
         "cost": "Coût du scan : 1 crédit",
-        "takePhoto": "Prendre une photo",
+        "takePhoto": "Photo ou PDF de la facture",
         "scanning": "Analyse intelligente en cours...",
         "error": "Une erreur est survenue",
         "save": "Enregistrer",
@@ -508,6 +521,64 @@
             "tos": "Conditions Générales d'Utilisation",
             "sales_terms": "Conditions Générales de Vente",
             "mentions": "Mentions Légales"
+        }
+    },
+    "Demo": {
+        "title": "Essayez Klaaro sur une vraie lecture",
+        "intro": "Choisissez une facture d'exemple ou prenez la vôtre. L'IA la lit devant vous et prépare le fichier UBL.",
+        "choose": "Choisir une facture",
+        "samples": {
+            "garage": "Facture imprimée",
+            "plombier": "Facture manuscrite",
+            "imprimeur": "Facture avec une erreur"
+        },
+        "own": "Ma facture",
+        "invoiceAlt": "Facture à lire",
+        "read": "Lire cette facture",
+        "reading": "Lecture en cours…",
+        "fictional": "Entreprises et numéros fictifs.",
+        "privacy": "Votre facture est envoyée à Mistral pour être lue. Klaaro ne l'enregistre pas.",
+        "waitingTitle": "Ce qui va se passer",
+        "steps": {
+            "read": "L'IA lit la facture : fournisseur, dates, lignes, TVA.",
+            "check": "Klaaro cherche chaque valeur dans le texte du document et refait les calculs.",
+            "export": "Vous téléchargez le fichier UBL pour votre logiciel comptable."
+        },
+        "liveBy": "Lu en direct en {seconds} s par {model}",
+        "prepared": "Résultat préparé à l'avance : la lecture en direct n'est pas disponible pour le moment.",
+        "fields": {
+            "supplier_name": "Fournisseur",
+            "supplier_vat": "Numéro de TVA",
+            "invoice_number": "Numéro",
+            "invoice_date": "Date",
+            "due_date": "Échéance",
+            "tax_amount": "TVA",
+            "total_amount": "Total TVAC"
+        },
+        "lines": {
+            "description": "Ligne",
+            "quantity": "Qté",
+            "vat": "TVA",
+            "total": "Total HTVA"
+        },
+        "found": "Lu sur la facture",
+        "review": "À vérifier",
+        "conflict": {
+            "title": "Cette facture se contredit",
+            "desc": "Le total imprimé est de {read}, mais les lignes donnent {computed}. Klaaro ne crée pas le fichier tant que ce n'est pas réglé.",
+            "fix": "Utiliser le total des lignes"
+        },
+        "ready": "Le fichier UBL est prêt",
+        "download": "Télécharger le fichier UBL",
+        "showXml": "Voir le contenu",
+        "hideXml": "Masquer le contenu",
+        "next": "Pour enregistrer vos factures et les retrouver,",
+        "nextCta": "créez un compte gratuit",
+        "errors": {
+            "demo_limit": "La démo a atteint sa limite pour le moment. Réessayez plus tard ou créez un compte gratuit.",
+            "file_too_large": "Ce fichier dépasse 8 Mo. Essayez une photo plus légère.",
+            "file_type": "Ce format n'est pas accepté. Utilisez une photo JPG ou PNG, ou un PDF.",
+            "generic": "La lecture n'a pas abouti. Réessayez avec une photo nette et bien cadrée."
         }
     }
 }

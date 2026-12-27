@@ -87,9 +87,6 @@ export default function InvoiceDetailClient({ invoice, userProfile }: InvoiceDet
 
     return (
         <div className="min-h-screen bg-slate-50 relative overflow-hidden pb-24">
-            {/* Background Gradients */}
-            <div className="absolute top-0 inset-x-0 h-96 bg-gradient-to-b from-blue-600/10 to-transparent pointer-events-none" />
-            <div className="absolute -top-20 -right-20 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 p-4 space-y-6">
                 <header className="flex items-center justify-between">

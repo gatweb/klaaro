@@ -19,6 +19,16 @@ function escapeXml(unsafe: string | number | undefined | null): string {
         .replace(/'/g, '&apos;');
 }
 
+// Peppol scheme 0208 : numéro d'entreprise belge, chiffres uniquement
+const digitsOnly = (value: string | undefined) => (value || '').replace(/\D/g, '');
+// Numéro de TVA sans espaces ni points ; vide si ce n'en est pas un (« Exonéré »)
+const cleanVat = (value: string | undefined) => {
+    const vat = (value || '').replace(/[^a-z0-9]/gi, '').toUpperCase();
+    return /\d{8,}/.test(vat) ? vat : '';
+};
+// S = taux normal ou réduit, Z = taux zéro (S à 0 % est refusé par Peppol)
+const taxCategory = (rate: number) => (rate === 0 ? 'Z' : 'S');
+
 // Group items by tax rate and compute subtotals per rate
 function computeTaxSubtotals(items: NonNullable<InvoiceData['items']>, currency: string): { xml: string; totalTax: number; totalHT: number } {
     const rateMap = new Map<number, { taxableAmount: number; taxAmount: number }>();
@@ -46,7 +56,7 @@ function computeTaxSubtotals(items: NonNullable<InvoiceData['items']>, currency:
             <cbc:TaxableAmount currencyID="${currency}">${amounts.taxableAmount.toFixed(2)}</cbc:TaxableAmount>
             <cbc:TaxAmount currencyID="${currency}">${amounts.taxAmount.toFixed(2)}</cbc:TaxAmount>
             <cac:TaxCategory>
-                <cbc:ID>S</cbc:ID>
+                <cbc:ID>${taxCategory(rate)}</cbc:ID>
                 <cbc:Percent>${rate}</cbc:Percent>
                 <cac:TaxScheme>
                     <cbc:ID>VAT</cbc:ID>
@@ -64,15 +74,15 @@ export function generateUBL(invoice: InvoiceData, userProfile: UserProfile): str
     const currency = escapeXml(invoice.currency || 'EUR');
 
     const supplierName = escapeXml(invoice.supplier_name || 'Fournisseur Inconnu');
-    const supplierVat = escapeXml(invoice.supplier_vat || '');
+    const supplierVat = cleanVat(invoice.supplier_vat);
     const supplierAddress = escapeXml(invoice.supplier_address || '');
     const customerName = escapeXml(userProfile.company_name || 'Client Inconnu');
     const customerAddress = escapeXml(userProfile.address || '');
 
     // Buyer Party / Peppol Logic
-    const rawBuyerVAT = (userProfile.vat_number || '').replace(/\s/g, '').replace('BE', '');
+    const rawBuyerVAT = digitsOnly(userProfile.vat_number);
     const buyerPeppol = (userProfile.peppol_id || '').replace(/\D/g, '') || rawBuyerVAT;
-    const buyerVAT = escapeXml(userProfile.vat_number || '');
+    const buyerVAT = cleanVat(userProfile.vat_number);
 
     // Compute amounts from line items when available
     const hasItems = invoice.items && invoice.items.length > 0;
@@ -115,14 +125,15 @@ export function generateUBL(invoice: InvoiceData, userProfile: UserProfile): str
     <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
     <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
     <cbc:ID>${invoiceId}</cbc:ID>
-    <cbc:IssueDate>${issueDate}</cbc:IssueDate>
+    <cbc:IssueDate>${issueDate}</cbc:IssueDate>${invoice.due_date ? `
+    <cbc:DueDate>${escapeXml(invoice.due_date)}</cbc:DueDate>` : ''}
     <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
     <cbc:DocumentCurrencyCode>${currency}</cbc:DocumentCurrencyCode>
     <cbc:BuyerReference>${buyerReference}</cbc:BuyerReference>
 
     <cac:AccountingSupplierParty>
         <cac:Party>
-            <cbc:EndpointID schemeID="0208">${supplierVat}</cbc:EndpointID>
+            <cbc:EndpointID schemeID="0208">${digitsOnly(supplierVat)}</cbc:EndpointID>
             <cac:PartyName>
                 <cbc:Name>${supplierName}</cbc:Name>
             </cac:PartyName>
@@ -193,8 +204,8 @@ export function generateUBL(invoice: InvoiceData, userProfile: UserProfile): str
         <cac:Item>
             <cbc:Name>${escapeXml(item.description)}</cbc:Name>
             <cac:ClassifiedTaxCategory>
-                <cbc:ID>S</cbc:ID>
-                <cbc:Percent>${item.tax_rate || 21}</cbc:Percent>
+                <cbc:ID>${taxCategory(item.tax_rate ?? 21)}</cbc:ID>
+                <cbc:Percent>${item.tax_rate ?? 21}</cbc:Percent>
                 <cac:TaxScheme>
                     <cbc:ID>VAT</cbc:ID>
                 </cac:TaxScheme>

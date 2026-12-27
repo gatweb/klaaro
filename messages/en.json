@@ -139,43 +139,61 @@
         }
     },
     "Landing": {
-        "badge": "Peppol BIS 3.0 Compliant · European Hosting",
-        "hero": {
-            "title": "Your Peppol invoices ready in one photo.",
-            "subtitle": "Scan any paper or PDF invoice. Klaaro extracts data using AI and generates a compliant UBL file, ready to send via your favorite Access Point (Billit, Accountable, e-invoice.be, Odoo...).",
-            "cta_start": "Try for free →",
-            "cta_demo": "Watch demo (1 min)",
-            "trust_signal": "Built in Belgium 🇧🇪",
-            "mockup": {
-                "label": "Invoices",
-                "status": "On track"
-            }
+        "nav": {
+            "demo": "Demo",
+            "pricing": "Pricing",
+            "login": "Log in"
         },
-        "trust": {
-            "europe": "🇪🇺 Data hosted in Europe",
-            "gdpr": "🔒 GDPR-native",
-            "peppol": "✅ Peppol BIS 3.0"
+        "hero": {
+            "title": "Your paper invoices, ready for Peppol",
+            "subtitle": "Take a photo of an invoice or drop a PDF. Klaaro reads the data, checks the sums and creates the UBL file to import into Billit, Accountable, Odoo or send to your accountant.",
+            "cta_start": "Create an account",
+            "cta_demo": "Try the demo",
+            "note": "No sign-up for the demo. 3 free invoices a month.",
+            "example": {
+                "alt": "Handwritten plumber's invoice",
+                "title": "Data read",
+                "supplier": {
+                    "label": "Supplier",
+                    "value": "Plomberie Verlinde"
+                },
+                "number": {
+                    "label": "Invoice",
+                    "value": "No. 127"
+                },
+                "vat": {
+                    "label": "VAT 6%",
+                    "value": "€54.00"
+                },
+                "total": {
+                    "label": "To pay",
+                    "value": "€954.00"
+                }
+            }
         },
         "partners": {
-            "title": "Compatible with your favorite tool",
-            "subtitle": "Klaaro generates a standard UBL that you import into any Peppol software. No lock-in, you stay in control.",
-            "tooltip": "See how to import into {partner}"
+            "title": "A standard UBL file, ready to import into the tool you already use."
         },
         "features": {
-            "title": "How it works?",
+            "title": "How it works",
             "scan": {
-                "title": "Intelligent Scan",
-                "desc": "Photo or PDF, AI automatically extracts VAT, date, amounts, supplier. You validate data in 1 click."
+                "title": "Take a photo",
+                "desc": "Paper, PDF or handwritten. Klaaro reads the supplier, the dates, every line and the VAT."
             },
-            "organize": {
-                "title": "Guaranteed Compliant UBL",
-                "desc": "Automatic generation of a UBL BIS 3.0 file compliant with Belgian and European regulations. Validated against official Peppol specifications."
+            "check": {
+                "title": "Check",
+                "desc": "Totals are recalculated. If the invoice contradicts itself, Klaaro tells you and lets you decide."
             },
             "export": {
-                "title": "Send via your AP",
-                "accountant_love": "Download the UBL and import it into Billit, Accountable, Odoo or your accounting software. No tool changes."
+                "title": "Import",
+                "desc": "You download a UBL file in Peppol BIS 3.0 format and open it in your accounting software."
             }
         },
+        "founder": {
+            "remaining": "{count, plural, one {# place left} other {# places left}}",
+            "full": "Sold out"
+        },
+        "deduction": "Subscription 120% tax-deductible in Belgium, to be confirmed with your accountant.",
         "faq": {
             "title": "Frequently Asked Questions",
             "questions": [
@@ -192,8 +210,8 @@
                     "a": "Klaaro doesn't replace your accountant. You scan your invoices, download the UBL, and send it to your accountant as usual. Most Belgian accountants accept UBL natively."
                 },
                 {
-                    "q": "Is my data secure?",
-                    "a": "Yes. Klaaro hosts all data in Europe on its own infrastructure (no US cloud), with GDPR-native encryption. Your invoices are private and never shared."
+                    "q": "Is my data safe?",
+                    "a": "Your invoices are stored in Europe, on our own server. They are read by Mistral, a French artificial intelligence company. Your invoices are never sold or shared."
                 },
                 {
                     "q": "How much does it really cost?",
@@ -202,18 +220,13 @@
             ]
         },
         "footer": {
-            "tagline": "Your Peppol invoices in 1 photo.",
-            "made_in": "Designed in Belgium 🇧🇪",
-            "product": "Product",
+            "tagline": "Your paper invoices, ready for Peppol.",
             "pricing": "Pricing",
             "demo": "Demo",
             "faq": "FAQ",
             "waitlist": "Pro+ Waitlist",
-            "legal_contact": "Legal & Contact",
             "tos": "Terms of Service",
-            "sales_terms": "Terms of Sale",
-            "mentions": "Legal Mentions",
-            "copyright": "© {year} GD-Solutions · BCE: BE0XXX.XXX.XXX · Mouscron, Belgium"
+            "copyright": "© {year} GD-Solutions, Mouscron, Belgium. Company and VAT number BE 0793.093.972"
         }
     },
     "Auth": {
@@ -277,7 +290,7 @@
         "empty": {
             "title": "It's quiet here!",
             "desc": "Scan your first invoice to get started.",
-            "offer": "🎁 Launch offer: Your first 10 credits are free!",
+            "offer": "3 free invoices every month.",
             "cta": "Scan my first invoice"
         },
         "supplierUnknown": "Unknown",
@@ -342,7 +355,7 @@
         "verification": "Verification",
         "previewTab": "Preview",
         "cost": "Scan cost: 1 credit",
-        "takePhoto": "Take a photo",
+        "takePhoto": "Photo or PDF of the invoice",
         "scanning": "Smart scanning in progress...",
         "error": "An error occurred",
         "save": "Save",
@@ -508,6 +521,64 @@
             "tos": "Terms of Service",
             "sales_terms": "General Terms of Sale",
             "mentions": "Legal Mentions"
+        }
+    },
+    "Demo": {
+        "title": "Try Klaaro on a real reading",
+        "intro": "Pick a sample invoice or use your own. The AI reads it in front of you and prepares the UBL file.",
+        "choose": "Choose an invoice",
+        "samples": {
+            "garage": "Printed invoice",
+            "plombier": "Handwritten invoice",
+            "imprimeur": "Invoice with an error"
+        },
+        "own": "My invoice",
+        "invoiceAlt": "Invoice to read",
+        "read": "Read this invoice",
+        "reading": "Reading…",
+        "fictional": "Fictional companies and numbers.",
+        "privacy": "Your invoice is sent to Mistral to be read. Klaaro does not store it.",
+        "waitingTitle": "What happens next",
+        "steps": {
+            "read": "The AI reads the invoice: supplier, dates, lines, VAT.",
+            "check": "Klaaro looks up each value in the document text and redoes the sums.",
+            "export": "You download the UBL file for your accounting software."
+        },
+        "liveBy": "Read live in {seconds} s by {model}",
+        "prepared": "Result prepared in advance: live reading is not available right now.",
+        "fields": {
+            "supplier_name": "Supplier",
+            "supplier_vat": "VAT number",
+            "invoice_number": "Number",
+            "invoice_date": "Date",
+            "due_date": "Due date",
+            "tax_amount": "VAT",
+            "total_amount": "Total incl. VAT"
+        },
+        "lines": {
+            "description": "Line",
+            "quantity": "Qty",
+            "vat": "VAT",
+            "total": "Total excl. VAT"
+        },
+        "found": "Read on the invoice",
+        "review": "To check",
+        "conflict": {
+            "title": "This invoice contradicts itself",
+            "desc": "The printed total is {read}, but the lines add up to {computed}. Klaaro will not create the file until this is settled.",
+            "fix": "Use the total of the lines"
+        },
+        "ready": "The UBL file is ready",
+        "download": "Download the UBL file",
+        "showXml": "View the content",
+        "hideXml": "Hide the content",
+        "next": "To save your invoices and find them again,",
+        "nextCta": "create a free account",
+        "errors": {
+            "demo_limit": "The demo has reached its limit for now. Try again later or create a free account.",
+            "file_too_large": "This file is over 8 MB. Try a smaller photo.",
+            "file_type": "This format is not accepted. Use a JPG or PNG photo, or a PDF.",
+            "generic": "The reading did not work. Try again with a sharp, well-framed photo."
         }
     }
 }

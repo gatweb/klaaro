@@ -44,7 +44,7 @@ describe('UBL Generation', () => {
         expect(xml).toContain('<cbc:BuyerReference>0111222333</cbc:BuyerReference>')
 
         // BT-34/BT-49 EndpointIDs
-        expect(xml).toContain('schemeID="0208">BE0888777666</cbc:EndpointID>')
+        expect(xml).toContain('schemeID="0208">0888777666</cbc:EndpointID>')
         expect(xml).toContain('schemeID="0208">0111222333</cbc:EndpointID>')
 
         // PartyLegalEntity
@@ -101,5 +101,19 @@ describe('UBL Generation', () => {
         const xml = generateUBL(mockInvoice, profileWithPeppol)
         expect(xml).toContain('<cbc:EndpointID schemeID="0208">0123456789</cbc:EndpointID>')
         expect(xml).toContain('<cbc:BuyerReference>0123456789</cbc:BuyerReference>')
+    })
+})
+
+describe('UBL and zero-rated lines', () => {
+    it('keeps a 0% line at 0% and writes the due date', () => {
+        const xml = generateUBL({
+            invoice_number: '1', invoice_date: '2026-12-01', due_date: '2026-12-31', supplier_name: 'A', supplier_vat: 'BE 0888.777.666',
+            total_amount: 100, tax_amount: 0, currency: 'EUR',
+            items: [{ description: 'x', quantity: 1, unit_price: 100, total: 100, tax_rate: 0 }],
+        }, { company_name: 'B' })
+        expect(xml).not.toContain('<cbc:Percent>21</cbc:Percent>')
+        expect(xml).toContain('<cbc:ID>Z</cbc:ID>')
+        expect(xml).toContain('<cbc:DueDate>2026-12-31</cbc:DueDate>')
+        expect(xml).toContain('<cbc:CompanyID>BE0888777666</cbc:CompanyID>')
     })
 })
