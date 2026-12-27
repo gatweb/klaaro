@@ -46,7 +46,7 @@ export default async function Dashboard() {
             </div>
 
             <div className="bg-green-50 border border-green-100 p-4 rounded-xl flex items-center gap-3 text-green-700 max-w-sm mx-auto">
-              <Gift className="w-6 h-6 flex-shrink-0 animate-bounce" />
+              <Gift className="w-6 h-6 flex-shrink-0" />
               <p className="text-sm font-bold text-left">{t('empty.offer')}</p>
             </div>
 

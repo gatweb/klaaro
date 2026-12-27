@@ -20,8 +20,8 @@
 @theme inline {
   --color-background: var(--color-bg);
   --color-foreground: var(--color-primary);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: ui-monospace, monospace;
 
   /* Mapping new tokens to Tailwind colors */
   --color-brand-primary: var(--color-primary);
@@ -35,8 +35,8 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-bg);
+  color: #0f172a;
   font-family: var(--font-sans), sans-serif;
   -webkit-font-smoothing: antialiased;
 }

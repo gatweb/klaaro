@@ -139,43 +139,61 @@
         }
     },
     "Landing": {
-        "badge": "Conform Peppol BIS 3.0 · Europese hosting",
-        "hero": {
-            "title": "Uw Peppol-facturen klaar in één foto.",
-            "subtitle": "Scan elke papieren of PDF-factuur. Klaaro extraheert gegevens met behulp van AI en genereert een conform UBL-bestand, klaar om te verzenden via uw favoriete Access Point (Billit, Accountable, e-invoice.be, Odoo...).",
-            "cta_start": "Gratis proberen →",
-            "cta_demo": "Bekijk demo (1 min)",
-            "trust_signal": "Gebouwd in België 🇧🇪",
-            "mockup": {
-                "label": "Facturen",
-                "status": "In orde"
-            }
+        "nav": {
+            "demo": "Demo",
+            "pricing": "Prijzen",
+            "login": "Inloggen"
         },
-        "trust": {
-            "europe": "🇪🇺 Gegevens gehost in Europa",
-            "gdpr": "🔒 GDPR-native",
-            "peppol": "✅ Peppol BIS 3.0"
+        "hero": {
+            "title": "Uw papieren facturen, klaar voor Peppol",
+            "subtitle": "Neem een foto van een factuur of kies een pdf. Klaaro leest de gegevens, controleert de berekeningen en maakt het UBL-bestand dat u importeert in Billit, Accountable, Odoo of bezorgt aan uw boekhouder.",
+            "cta_start": "Account aanmaken",
+            "cta_demo": "Probeer de demo",
+            "note": "Demo zonder registratie. 3 gratis facturen per maand.",
+            "example": {
+                "alt": "Handgeschreven factuur van een loodgieter",
+                "title": "Gelezen gegevens",
+                "supplier": {
+                    "label": "Leverancier",
+                    "value": "Plomberie Verlinde"
+                },
+                "number": {
+                    "label": "Factuur",
+                    "value": "Nr. 127"
+                },
+                "vat": {
+                    "label": "Btw 6%",
+                    "value": "€ 54,00"
+                },
+                "total": {
+                    "label": "Te betalen",
+                    "value": "€ 954,00"
+                }
+            }
         },
         "partners": {
-            "title": "Compatibel met uw favoriete tool",
-            "subtitle": "Klaaro genereert een standaard UBL die u in elke Peppol-software importeert. Geen lock-in, u houdt de controle.",
-            "tooltip": "Bekijk hoe u kunt importeren in {partner}"
+            "title": "Een standaard UBL-bestand, te importeren in de software die u al gebruikt."
         },
         "features": {
-            "title": "Hoe werkt het?",
+            "title": "Hoe het werkt",
             "scan": {
-                "title": "Intelligent Scannen",
-                "desc": "Foto of PDF, AI extraheert automatisch BTW, datum, bedragen, leverancier. U valideert gegevens in 1 klik."
+                "title": "Neem een foto",
+                "desc": "Papier, pdf of handgeschreven. Klaaro leest de leverancier, de datums, elke lijn en de btw."
             },
-            "organize": {
-                "title": "Gegarandeerd conform UBL",
-                "desc": "Automatische generatie van een UBL BIS 3.0-bestand dat voldoet aan de Belgische en Europese regelgeving. Gevalideerd tegen officiële Peppol-specificaties."
+            "check": {
+                "title": "Controleer",
+                "desc": "De totalen worden herberekend. Spreekt de factuur zichzelf tegen, dan meldt Klaaro dat en beslist u."
             },
             "export": {
-                "title": "Verzenden via uw AP",
-                "accountant_love": "Download de UBL en importeer deze in Billit, Accountable, Odoo of uw boekhoudsoftware. Geen verandering van tool."
+                "title": "Importeer",
+                "desc": "U downloadt een UBL-bestand in het formaat Peppol BIS 3.0 en opent het in uw boekhoudsoftware."
             }
         },
+        "founder": {
+            "remaining": "{count, plural, one {Nog # plaats} other {Nog # plaatsen}}",
+            "full": "Volzet"
+        },
+        "deduction": "Abonnement 120% aftrekbaar in België, te bevestigen met uw boekhouder.",
         "faq": {
             "title": "Veelgestelde vragen",
             "questions": [
@@ -193,7 +211,7 @@
                 },
                 {
                     "q": "Zijn mijn gegevens veilig?",
-                    "a": "Ja. Klaaro host alle gegevens in Europa op zijn eigen infrastructuur (geen Amerikaanse cloud), met GDPR-native encryptie. Uw facturen zijn privé en worden nooit gedeeld."
+                    "a": "Uw facturen worden in Europa bewaard, op onze eigen server. Ze worden gelezen door Mistral, een Frans bedrijf voor artificiële intelligentie. Uw facturen worden nooit verkocht of gedeeld."
                 },
                 {
                     "q": "Hoeveel kost het echt?",
@@ -202,18 +220,13 @@
             ]
         },
         "footer": {
-            "tagline": "Uw Peppol-facturen in 1 foto.",
-            "made_in": "Ontworpen in België 🇧🇪",
-            "product": "Product",
+            "tagline": "Uw papieren facturen, klaar voor Peppol.",
             "pricing": "Tarieven",
             "demo": "Demo",
             "faq": "FAQ",
             "waitlist": "Pro+ Wachtlijst",
-            "legal_contact": "Juridisch & Contact",
             "tos": "Algemene Voorwaarden",
-            "sales_terms": "Verkoopvoorwaarden",
-            "mentions": "Juridische Vermeldingen",
-            "copyright": "© {year} GD-Solutions · BTW: BE0XXX.XXX.XXX · Moeskroen, België"
+            "copyright": "© {year} GD-Solutions, Moeskroen, België. Ondernemings- en btw-nummer BE 0793.093.972"
         }
     },
     "Auth": {
@@ -277,7 +290,7 @@
         "empty": {
             "title": "Het is hier stil!",
             "desc": "Scan uw eerste factuur om te beginnen.",
-            "offer": "🎁 Lanceringaanbieding: Uw eerste 10 credits zijn gratis!",
+            "offer": "Elke maand 3 gratis facturen.",
             "cta": "Scan mijn eerste factuur"
         },
         "supplierUnknown": "Onbekend",
@@ -342,7 +355,7 @@
         "verification": "Verificatie",
         "previewTab": "Voorbeeld",
         "cost": "Scankosten: 1 credit",
-        "takePhoto": "Maak een foto",
+        "takePhoto": "Foto of pdf van de factuur",
         "scanning": "Intelligent scannen in uitvoering...",
         "error": "Er is een fout opgetreden",
         "save": "Opslaan",
@@ -508,6 +521,65 @@
             "tos": "Algemene Voorwaarden",
             "sales_terms": "Algemene Verkoopvoorwaarden",
             "mentions": "Juridische Vermeldingen"
+        }
+    },
+    "Demo": {
+        "title": "Probeer Klaaro op een echte lezing",
+        "intro": "Kies een voorbeeldfactuur of neem uw eigen factuur. De AI leest ze voor uw ogen en maakt het UBL-bestand klaar.",
+        "choose": "Kies een factuur",
+        "samples": {
+            "garage": "Gedrukte factuur",
+            "plombier": "Handgeschreven factuur",
+            "imprimeur": "Factuur met een fout"
+        },
+        "own": "Mijn factuur",
+        "invoiceAlt": "Te lezen factuur",
+        "read": "Lees deze factuur",
+        "reading": "Bezig met lezen…",
+        "fictional": "Fictieve bedrijven en nummers.",
+        "privacy": "Uw factuur wordt naar Mistral gestuurd om gelezen te worden. Klaaro bewaart ze niet.",
+        "waitingTitle": "Wat er gebeurt",
+        "steps": {
+            "read": "De AI leest de factuur: leverancier, datums, lijnen, btw.",
+            "check": "Klaaro zoekt elke waarde op in de tekst van het document en rekent alles na.",
+            "export": "U downloadt het UBL-bestand voor uw boekhoudsoftware."
+        },
+        "liveBy": "Live gelezen in {seconds} s door {model}",
+        "prepared": "Vooraf voorbereid resultaat: live lezen is momenteel niet beschikbaar.",
+        "fields": {
+            "supplier_name": "Leverancier",
+            "supplier_vat": "Btw-nummer",
+            "invoice_number": "Nummer",
+            "invoice_date": "Datum",
+            "due_date": "Vervaldatum",
+            "tax_amount": "Btw",
+            "total_amount": "Totaal incl. btw"
+        },
+        "lines": {
+            "description": "Lijn",
+            "quantity": "Aantal",
+            "vat": "Btw",
+            "total": "Totaal excl. btw"
+        },
+        "found": "Gelezen op de factuur",
+        "review": "Te controleren",
+        "conflict": {
+            "title": "Deze factuur spreekt zichzelf tegen",
+            "desc": "Het gedrukte totaal is {read}, maar de lijnen geven {computed}. Klaaro maakt het bestand pas aan als dit opgelost is.",
+            "fix": "Gebruik het totaal van de lijnen"
+        },
+        "supplierVatMissing": "Het btw-nummer van de leverancier staat niet op de factuur of werd niet gevonden. Vul het aan in uw software: Peppol weigert een bestand zonder dit nummer.",
+        "ready": "Het UBL-bestand is klaar",
+        "download": "UBL-bestand downloaden",
+        "showXml": "Inhoud bekijken",
+        "hideXml": "Inhoud verbergen",
+        "next": "Om uw facturen te bewaren en terug te vinden,",
+        "nextCta": "maak een gratis account aan",
+        "errors": {
+            "demo_limit": "De demo heeft voorlopig haar limiet bereikt. Probeer het later opnieuw of maak een gratis account aan.",
+            "file_too_large": "Dit bestand is groter dan 8 MB. Probeer een kleinere foto.",
+            "file_type": "Dit formaat wordt niet aanvaard. Gebruik een JPG- of PNG-foto, of een pdf.",
+            "generic": "Het lezen is niet gelukt. Probeer opnieuw met een scherpe, goed gekadreerde foto."
         }
     }
 }

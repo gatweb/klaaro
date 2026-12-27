@@ -12,8 +12,8 @@ const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
 const outfit = Outfit({ subsets: ["latin"], variable: '--font-outfit' });
 
 export const metadata: Metadata = {
-    title: "Klaaro - Facturation Intelligente",
-    description: "Scanner, gérer et envoyer vos factures en un clic.",
+    title: "Klaaro, vos factures prêtes pour Peppol",
+    description: "Photographiez une facture, Klaaro crée le fichier UBL pour votre logiciel comptable.",
     manifest: "/manifest.json",
     appleWebApp: {
         capable: true,
@@ -35,7 +35,6 @@ export const viewport: Viewport = {
     themeColor: "#2563EB",
     width: "device-width",
     initialScale: 1,
-    maximumScale: 1,
 };
 
 

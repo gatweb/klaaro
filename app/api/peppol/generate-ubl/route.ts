@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
             }, { status: 422 });
         }
 
-        const validation = validateInvoice(invoice.extracted_data as any, profile, client);
+        const validation = validateInvoice(invoice.extracted_data as any, true, profile, client);
         if (!validation.valid) {
             return NextResponse.json({ 
                 error: 'VALIDATION_FAILED', 

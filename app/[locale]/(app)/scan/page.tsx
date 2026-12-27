@@ -133,10 +133,6 @@ export default function ScanPage() {
 
     return (
         <div className="min-h-screen bg-slate-50 relative overflow-hidden pb-24">
-            {/* Background Gradients */}
-            <div className="absolute top-0 inset-x-0 h-96 bg-gradient-to-b from-blue-600/10 to-transparent pointer-events-none" />
-            <div className="absolute -top-20 -right-20 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute top-40 -left-20 w-72 h-72 bg-indigo-400/20 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 p-4 space-y-6">
                 <header className="flex items-center gap-3">
@@ -178,8 +174,7 @@ export default function ScanPage() {
                                 type="file"
                                 ref={fileInputRef}
                                 className="hidden"
-                                accept="image/*"
-                                capture="environment"
+                                accept="image/jpeg,image/png,image/webp,application/pdf"
                                 onChange={handleFileUpload}
                             />
                         </div>

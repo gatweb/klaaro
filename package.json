@@ -10,7 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@mistralai/mistralai": "^1.11.0",
+    "@mistralai/mistralai": "^4.3.0",
     "@react-pdf/renderer": "^4.5.1",
     "@stripe/stripe-js": "^8.6.0",
     "@supabase/ssr": "^0.8.0",
