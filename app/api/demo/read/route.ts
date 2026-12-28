@@ -3,7 +3,7 @@ import { readFile } from 'fs/promises';
 import path from 'path';
 import { extractInvoiceData } from '@/lib/mistral';
 import { SAMPLE_IDS, type SampleId } from '@/lib/demo/samples';
-import { classifyScanError } from '@/lib/ocr/scanFailure';
+import { classifyScanError, providerErrorCode } from '@/lib/ocr/scanFailure';
 import { takeDemoSlot } from '@/lib/demo/limits';
 
 export const runtime = 'nodejs';
@@ -55,6 +55,6 @@ export async function POST(request: NextRequest) {
     } catch (error) {
         const reason = classifyScanError(error);
         console.error(`Demo scan error (${reason}):`, error instanceof Error ? error.message : error);
-        return NextResponse.json({ error: 'scan_failed', reason }, { status: 502 });
+        return NextResponse.json({ error: 'scan_failed', reason, code: providerErrorCode(error) }, { status: 502 });
     }
 }
