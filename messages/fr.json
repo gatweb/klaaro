@@ -407,6 +407,8 @@
             "too_many_requests": "Trop de requêtes. Veuillez patienter une minute.",
             "insufficient_credits": "Crédits insuffisants. Veuillez recharger votre compte.",
             "scan_failed": "L'analyse de la facture a échoué.",
+            "file_too_large": "Ce fichier est trop lourd. Prenez une photo de la facture ou un PDF plus léger.",
+            "server_unavailable": "Le serveur n'a pas pu traiter la demande. Réessayez dans un instant.",
             "reviewWarningTitle": "Vérifiez attentivement les données extraites par l'IA",
             "reviewWarningDesc": "L'IA a une précision élevée mais peut faire des erreurs sur :\n• Les montants (notamment TVA et arrondis)\n• Le numéro de TVA du fournisseur\n• La date d'émission\n\nTous les champs ci-dessous sont modifiables. Cliquez sur chaque champ pour vérifier ou corriger.",
             "needsReview": "À vérifier ⚠️",
@@ -577,7 +579,8 @@
         "nextCta": "créez un compte gratuit",
         "errors": {
             "demo_limit": "La démo a atteint sa limite pour le moment. Réessayez plus tard ou créez un compte gratuit.",
-            "file_too_large": "Ce fichier dépasse 8 Mo. Essayez une photo plus légère.",
+            "server_unavailable": "Le serveur n'a pas pu traiter la demande. Réessayez dans un instant.",
+            "file_too_large": "Ce fichier est trop lourd. Essayez une photo ou un PDF plus léger.",
             "file_type": "Ce format n'est pas accepté. Utilisez une photo JPG ou PNG, ou un PDF.",
             "generic": "La lecture n'a pas abouti. Réessayez avec une photo nette et bien cadrée."
         }

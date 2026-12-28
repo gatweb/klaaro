@@ -7,6 +7,7 @@ import { toast } from 'sonner'
 import { saveInvoice } from '@/app/actions/invoices'
 import { sendInvoiceEmail } from '@/app/actions/email'
 import { InvoiceData } from '@/lib/mistral'
+import { preparePhoto, readScanResponse } from '@/lib/ocr/upload'
 import { Link } from '@/i18n/routing'
 import { EmailModal } from '@/components/invoice/email-modal'
 import { exportToPDF } from '@/utils/pdf-export'
@@ -58,18 +59,20 @@ export default function ScanPage() {
         setFormData(null)
         setSavedInvoice(null)
 
-        const uploadFormData = new FormData()
-        uploadFormData.append('file', file)
+        // Sans cela, reprendre le même fichier après une erreur ne relance rien.
+        event.target.value = ''
 
         try {
+            const uploadFormData = new FormData()
+            uploadFormData.append('file', await preparePhoto(file))
             const response = await fetch('/api/scan', {
                 method: 'POST',
                 body: uploadFormData,
             })
 
-            const data = await response.json()
+            const data = await readScanResponse(response)
 
-            if (!response.ok) {
+            if (!response.ok || data.error) {
                 if (data.error === 'limit_reached') {
                     setError(data.message);
                     return;
@@ -79,8 +82,9 @@ export default function ScanPage() {
                 return;
             }
 
-            setResult(data)
-            setFormData({ ...data, items: data.items || [] })
+            const invoice = data as InvoiceData
+            setResult(invoice)
+            setFormData({ ...invoice, items: invoice.items || [] })
             setStep('edit')
         } catch (err) {
             setError(err instanceof Error ? err.message : t('error'))
