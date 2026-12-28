@@ -407,6 +407,8 @@
             "too_many_requests": "Too many requests. Please wait a minute.",
             "insufficient_credits": "Insufficient credits. Please recharge your account.",
             "scan_failed": "Invoice scan failed.",
+            "file_too_large": "This file is too large. Take a photo of the invoice or use a smaller PDF.",
+            "server_unavailable": "The server could not process the request. Please try again in a moment.",
             "reviewWarningTitle": "Check extracted data carefully",
             "reviewWarningDesc": "AI has high accuracy but can make mistakes on:\n• Amounts (VAT and rounding)\n• Supplier VAT number\n• Issue date\n\nAll fields below are editable. Click on each field to check or correct.",
             "needsReview": "To verify ⚠️",
@@ -577,7 +579,8 @@
         "nextCta": "create a free account",
         "errors": {
             "demo_limit": "The demo has reached its limit for now. Try again later or create a free account.",
-            "file_too_large": "This file is over 8 MB. Try a smaller photo.",
+            "server_unavailable": "The server could not process the request. Please try again in a moment.",
+            "file_too_large": "This file is too large. Try a photo or a smaller PDF.",
             "file_type": "This format is not accepted. Use a JPG or PNG photo, or a PDF.",
             "generic": "The reading did not work. Try again with a sharp, well-framed photo."
         }

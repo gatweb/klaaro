@@ -407,6 +407,8 @@
             "too_many_requests": "Te veel aanvragen. Wacht een minuut.",
             "insufficient_credits": "Onvoldoende credits. Laad uw account op.",
             "scan_failed": "Factuurscan mislukt.",
+            "file_too_large": "Dit bestand is te groot. Neem een foto van de factuur of gebruik een lichtere pdf.",
+            "server_unavailable": "De server kon de aanvraag niet verwerken. Probeer het zo meteen opnieuw.",
             "reviewWarningTitle": "Controleer geëxtraheerde gegevens zorgvuldig",
             "reviewWarningDesc": "AI heeft een hoge nauwkeurigheid, maar kan fouten maken bij:\n• Bedragen (BTW en afronding)\n• BTW-nummer leverancier\n• Factuurdatum\n\nAlle velden hieronder zijn bewerkbaar. Klik op elk veld om te controleren of te corrigeren.",
             "needsReview": "Te verifiëren ⚠️",
@@ -577,7 +579,8 @@
         "nextCta": "maak een gratis account aan",
         "errors": {
             "demo_limit": "De demo heeft voorlopig haar limiet bereikt. Probeer het later opnieuw of maak een gratis account aan.",
-            "file_too_large": "Dit bestand is groter dan 8 MB. Probeer een kleinere foto.",
+            "server_unavailable": "De server kon de aanvraag niet verwerken. Probeer het zo meteen opnieuw.",
+            "file_too_large": "Dit bestand is te groot. Probeer een foto of een lichtere pdf.",
             "file_type": "Dit formaat wordt niet aanvaard. Gebruik een JPG- of PNG-foto, of een pdf.",
             "generic": "Het lezen is niet gelukt. Probeer opnieuw met een scherpe, goed gekadreerde foto."
         }

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { AlertTriangle, Check, Download, Loader2, Upload } from 'lucide-react';
 import { clsx } from 'clsx';
 import type { InvoiceData } from '@/lib/mistral';
+import { preparePhoto, readScanResponse } from '@/lib/ocr/upload';
 import type { CheckedField, FieldChecks } from '@/lib/ocr/fieldChecks';
 import { autoFixInvoiceData } from '@/lib/peppol/autoFix';
 import { generateUBL } from '@/lib/ubl';
@@ -18,7 +19,7 @@ interface Result {
     live?: { model: string; durationMs: number };
 }
 
-const ERRORS = ['demo_limit', 'file_too_large', 'file_type'];
+const ERRORS = ['demo_limit', 'file_too_large', 'file_type', 'server_unavailable'];
 
 export function DemoExperience() {
     const t = useTranslations('Demo');
@@ -57,13 +58,13 @@ export function DemoExperience() {
     const read = async () => {
         reset();
         setBusy(true);
-        const body = new FormData();
-        if (sample) body.append('sample', sample);
-        else if (upload) body.append('file', upload.file);
         try {
+            const body = new FormData();
+            if (sample) body.append('sample', sample);
+            else if (upload) body.append('file', await preparePhoto(upload.file));
             const response = await fetch('/api/demo/read', { method: 'POST', body });
-            const json = await response.json();
-            if (!response.ok) throw new Error(json.error);
+            const json = await readScanResponse(response);
+            if (!response.ok || json.error) throw new Error(json.error);
             setResult({ data: json.data, checks: json.checks, live: { model: json.model, durationMs: json.durationMs } });
         } catch (e) {
             if (sample) {

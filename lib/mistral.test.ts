@@ -9,6 +9,7 @@ import { PREPARED_RESULTS } from './demo/samples';
 let server: Server;
 let requests: Array<{ url: string; body: any }> = [];
 let failChat = false;
+let chatContent: unknown;
 
 const invoice = { ...PREPARED_RESULTS.plombier, due_date: null };
 
@@ -42,7 +43,7 @@ beforeAll(async () => {
             return send(200, {
                 id: '1', object: 'chat.completion', model: body.model, created: 1,
                 usage: { prompt_tokens: 900, completion_tokens: 200, total_tokens: 1100 },
-                choices: [{ index: 0, finish_reason: 'stop', message: { role: 'assistant', content: JSON.stringify(invoice) } }],
+                choices: [{ index: 0, finish_reason: 'stop', message: { role: 'assistant', content: chatContent } }],
             });
         });
     });
@@ -51,7 +52,7 @@ beforeAll(async () => {
     vi.stubEnv('MISTRAL_SERVER_URL', `http://127.0.0.1:${(server.address() as AddressInfo).port}`);
 });
 afterAll(() => { vi.unstubAllEnvs(); server.close(); });
-beforeEach(() => { requests = []; failChat = false; });
+beforeEach(() => { requests = []; failChat = false; chatContent = JSON.stringify(invoice); });
 
 describe('extractInvoiceData', () => {
     it('reads with OCR 4.1, structures with Large 4 and checks each value', async () => {
@@ -66,6 +67,18 @@ describe('extractInvoiceData', () => {
             invoice_date: 'found', total_amount: 'found', tax_amount: 'found',
         });
         expect(usage).toMatchObject({ ocrPages: 1, inputTokens: 900, outputTokens: 200, method: '2step' });
+    });
+
+    it('reads the answer of a reasoning model, sent as thinking and text chunks', async () => {
+        chatContent = [
+            { type: 'thinking', thinking: [{ type: 'text', text: 'Le total est {954}.' }], closed: true },
+            { type: 'text', text: JSON.stringify(invoice) },
+        ];
+        const { data, usage } = await extractInvoiceData('data:image/jpeg;base64,AAAA');
+        expect(requests).toHaveLength(2);
+        expect(requests[1].body.reasoning_effort).toBe('low');
+        expect(data.total_amount).toBe(954);
+        expect(usage.method).toBe('2step');
     });
 
     it('sends PDF files as documents', async () => {
