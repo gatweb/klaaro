@@ -30,13 +30,13 @@ export default function LandingPage() {
     }, []);
 
     return (
-        <div className="min-h-screen bg-white text-slate-900">
+        <div className="min-h-screen bg-slate-50 text-slate-900">
             <SiteHeader />
 
             <section className="border-b border-slate-200 bg-slate-50">
                 <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 lg:grid-cols-2 lg:py-20">
                     <div>
-                        <h1 className="text-4xl leading-[1.08] font-semibold tracking-tight text-balance lg:text-[3.25rem]">{t('hero.title')}</h1>
+                        <h1 className="font-serif text-[2.75rem] leading-[1.06] font-normal tracking-tight text-balance lg:text-6xl">{t('hero.title')}</h1>
                         <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">{t('hero.subtitle')}</p>
                         <div className="mt-8 flex flex-wrap gap-3">
                             <Link href="/demo" className="inline-flex min-h-12 items-center rounded-md bg-blue-700 px-6 font-semibold text-white transition-colors hover:bg-blue-800">
@@ -53,7 +53,7 @@ export default function LandingPage() {
             </section>
 
             <section className="mx-auto max-w-6xl px-5 py-16 lg:py-20">
-                <h2 className="text-3xl font-semibold tracking-tight">{t('features.title')}</h2>
+                <h2 className="font-serif text-4xl font-normal tracking-tight">{t('features.title')}</h2>
                 <ol className="mt-10 grid gap-10 md:grid-cols-3">
                     {STEPS.map(step => (
                         <li key={step} className="border-t-2 border-slate-900 pt-5">
@@ -64,7 +64,7 @@ export default function LandingPage() {
                 </ol>
             </section>
 
-            <section className="border-y border-slate-200">
+            <section className="border-y border-slate-200 bg-white">
                 <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-10 lg:flex-row lg:items-center lg:justify-between">
                     <p className="max-w-sm text-slate-600">{t('partners.title')}</p>
                     <ul className="flex flex-wrap items-center gap-x-10 gap-y-6">
@@ -79,7 +79,7 @@ export default function LandingPage() {
             </section>
 
             <section id="pricing" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-16 lg:py-20">
-                <h2 className="text-3xl font-semibold tracking-tight">{tPricing('title')}</h2>
+                <h2 className="font-serif text-4xl font-normal tracking-tight">{tPricing('title')}</h2>
                 <p className="mt-3 text-lg text-slate-600">{tPricing('subtitle')}</p>
                 <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-slate-300 bg-slate-300 md:grid-cols-3">
                     {PLANS.map(plan => {
@@ -88,7 +88,7 @@ export default function LandingPage() {
                             <div key={plan} className="flex flex-col bg-white p-7">
                                 <h3 className="font-semibold">{tPricing(`plans.${plan}.name`)}</h3>
                                 <p className="mt-3">
-                                    <span className="text-4xl font-semibold tracking-tight">{tPricing(`plans.${plan}.price`)}</span>
+                                    <span className="font-serif text-4xl tracking-tight">{tPricing(`plans.${plan}.price`)}</span>
                                     <span className="text-slate-500">{tPricing(`plans.${plan}.period`)}</span>
                                 </p>
                                 <p className="mt-2 min-h-6 text-sm text-slate-500">
@@ -122,9 +122,9 @@ export default function LandingPage() {
                 <p className="mt-5 text-sm text-slate-500">{t('deduction')}</p>
             </section>
 
-            <section id="faq" className="scroll-mt-6 border-t border-slate-200">
+            <section id="faq" className="scroll-mt-6 border-t border-slate-200 bg-white">
                 <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 lg:grid-cols-[1fr_2fr] lg:py-20">
-                    <h2 className="text-3xl font-semibold tracking-tight">{t('faq.title')}</h2>
+                    <h2 className="font-serif text-4xl font-normal tracking-tight">{t('faq.title')}</h2>
                     <div className="border-t border-slate-300">
                         {(t.raw('faq.questions') as Array<{ q: string; a: string }>).map(({ q, a }) => (
                             <details key={q} className="border-b border-slate-300 py-5">
@@ -146,13 +146,13 @@ function HeroExample() {
     const t = useTranslations('Landing.hero.example');
     const rows = ['supplier', 'number', 'vat', 'total'] as const;
     return (
-        <div className="relative pb-24 sm:pb-16">
-            <div className="h-[340px] overflow-hidden rounded-md border border-slate-300 shadow-md sm:mr-24 sm:h-[400px]">
+        <div>
+            <div className="mr-6 h-[300px] overflow-hidden bg-blue-700 p-4 sm:mr-20 sm:h-[340px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/demo/plombier.jpg" alt={t('alt')} width={900} height={1200} className="w-full" />
+                <img src="/demo/plombier.jpg" alt={t('alt')} width={900} height={1200} className="h-full w-full object-cover object-top" />
             </div>
-            <div className="absolute right-0 bottom-0 w-[17.5rem] rounded-md border border-slate-300 bg-white p-5 shadow-lg">
-                <p className="font-semibold">{t('title')}</p>
+            <div className="mt-4 ml-6 border-[3px] border-blue-700 bg-white px-5 pt-4 pb-3 sm:ml-20">
+                <p className="font-semibold text-blue-700">{t('title')}</p>
                 <dl className="mt-3 text-sm">
                     {rows.map(row => (
                         <div key={row} className="flex justify-between gap-4 border-t border-slate-200 py-2">

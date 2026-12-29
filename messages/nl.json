@@ -140,6 +140,7 @@
     },
     "Landing": {
         "nav": {
+            "by": "door GD-Solutions",
             "demo": "Demo",
             "pricing": "Prijzen",
             "login": "Inloggen"

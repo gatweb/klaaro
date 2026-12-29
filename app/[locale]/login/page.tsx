@@ -1,5 +1,6 @@
 import { login, signup } from './actions'
 import { User, Lock } from 'lucide-react'
+import { KlaaroMark } from '@/components/klaaro-mark'
 import LanguageSwitcher from '@/components/language-switcher'
 import { getTranslations } from 'next-intl/server'
 
@@ -21,9 +22,9 @@ export default async function LoginPage(props: { params: Promise<{ locale: strin
             <div className="w-full max-w-sm space-y-8 bg-white border border-slate-200 rounded-lg p-8 relative z-10">
                 <div className="text-center">
                     <div className="w-16 h-16 flex items-center justify-center mx-auto mb-5">
-                        <img src="/logo-klaaro.png" alt="Klaaro Logo" className="w-full h-full object-contain" />
+                        <KlaaroMark className="h-14 w-14" />
                     </div>
-                    <h2 className="text-3xl font-extrabold text-brand-dark tracking-tight">
+                    <h2 className="font-serif text-4xl font-normal tracking-tight">
                         {t('login')}
                     </h2>
                     <p className="mt-2 text-slate-500 text-sm font-medium">

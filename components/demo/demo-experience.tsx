@@ -125,7 +125,7 @@ export function DemoExperience() {
 
     return (
         <main className="mx-auto max-w-6xl px-5 pt-10 pb-20 lg:pt-14">
-            <h1 className="text-3xl font-semibold tracking-tight lg:text-4xl">{t('title')}</h1>
+            <h1 className="font-serif text-4xl tracking-tight lg:text-5xl">{t('title')}</h1>
             <p className="mt-3 max-w-2xl text-lg text-slate-600">{t('intro')}</p>
 
             <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label={t('choose')}>

@@ -2,15 +2,15 @@
 
 :root {
   /* Design Tokens - Klaaro V2 */
-  --color-primary: #2563eb;
+  --color-primary: #1f4e9e;
   --color-accent: #10B981;
-  --color-secondary: #6366F1;
+  --color-secondary: #3a64b3;
   --color-warning: #F59E0B;
   --color-danger: #EF4444;
-  --color-bg: #FAFAFA;
-  --color-card: #FFFFFF;
-  --color-border: #E2E8F0;
-  --color-text-muted: #64748B;
+  --color-bg: #f7f4ee;
+  --color-card: #fdfbf7;
+  --color-border: #e3ddd1;
+  --color-text-muted: #6b6154;
 
   /* Legacy / Glassmorphism */
   --glass-border: rgba(255, 255, 255, 0.5);
@@ -20,7 +20,32 @@
 @theme inline {
   --color-background: var(--color-bg);
   --color-foreground: var(--color-primary);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-texte);
+  --font-serif: var(--font-titre);
+
+  /* Identité GD-Solutions : papier, encre et bleu Klaaro à la place des teintes de Tailwind */
+  --color-white: #fdfbf7;
+  --color-slate-50: #f7f4ee;
+  --color-slate-100: #efeae1;
+  --color-slate-200: #e3ddd1;
+  --color-slate-300: #cfc6b7;
+  --color-slate-400: #8f8474;
+  --color-slate-500: #6b6154;
+  --color-slate-600: #5e554a;
+  --color-slate-700: #463f36;
+  --color-slate-800: #322c25;
+  --color-slate-900: #1f1b16;
+  --color-slate-950: #15120e;
+  --color-blue-50: #eef3fb;
+  --color-blue-100: #dbe5f6;
+  --color-blue-200: #bacdec;
+  --color-blue-300: #8fabdd;
+  --color-blue-400: #5f84ca;
+  --color-blue-500: #3a64b3;
+  --color-blue-600: #2657ab;
+  --color-blue-700: #1f4e9e;
+  --color-blue-800: #183f82;
+  --color-blue-900: #143366;
   --font-mono: ui-monospace, monospace;
 
   /* Mapping new tokens to Tailwind colors */
@@ -36,7 +61,7 @@
 
 body {
   background: var(--color-bg);
-  color: #0f172a;
+  color: #1f1b16;
   font-family: var(--font-sans), sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -60,7 +85,7 @@ body {
 }
 
 .glass-card:hover {
-  border-color: rgba(37, 99, 235, 0.2);
+  border-color: rgba(31, 78, 158, 0.2);
   /* brand-primary with opacity */
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
 }

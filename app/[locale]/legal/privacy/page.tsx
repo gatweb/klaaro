@@ -16,7 +16,7 @@ export default function PrivacyPage() {
                     {useTranslations('Common')('back')}
                 </Link>
                 <div className="bg-white p-8 sm:p-12 rounded-3xl shadow-sm border border-slate-200">
-                    <h1 className="text-3xl font-black text-slate-900 mb-8">{t('title')}</h1>
+                    <h1 className="font-serif text-4xl text-slate-900 mb-8">{t('title')}</h1>
                     <div className="prose prose-slate max-w-none">
                         <p className="text-slate-600 leading-relaxed whitespace-pre-wrap">
                             {t('content')}
