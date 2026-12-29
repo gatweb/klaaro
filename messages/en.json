@@ -140,6 +140,7 @@
     },
     "Landing": {
         "nav": {
+            "by": "by GD-Solutions",
             "demo": "Demo",
             "pricing": "Pricing",
             "login": "Log in"

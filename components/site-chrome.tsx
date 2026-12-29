@@ -3,18 +3,22 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
+import { KlaaroMark } from '@/components/klaaro-mark';
 import LanguageSwitcher from '@/components/language-switcher';
 import { ProPlusWaitlistModal } from '@/components/modals/ProPlusWaitlistModal';
 
 export function SiteHeader() {
     const t = useTranslations('Landing.nav');
     return (
-        <header className="border-b border-slate-200 bg-white">
+        <header className="border-b border-slate-200 bg-slate-50">
             <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 sm:gap-7">
-                <Link href="/" className="mr-auto flex items-center gap-2 text-lg font-semibold tracking-tight">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/logo-klaaro.png" alt="" className="h-8 w-auto" /> Klaaro
-                </Link>
+                <div className="mr-auto flex items-center gap-2.5">
+                    <Link href="/" aria-label="Klaaro"><KlaaroMark /></Link>
+                    <div className="flex flex-col leading-tight sm:flex-row sm:items-center sm:gap-3">
+                        <Link href="/" className="text-lg leading-tight font-semibold tracking-tight">Klaaro</Link>
+                        <a href="https://gd-s.be" className="text-xs font-medium whitespace-nowrap text-[#2f5d4e] hover:underline sm:border-l sm:border-slate-300 sm:pl-3 sm:text-sm">{t('by')}</a>
+                    </div>
+                </div>
                 <Link href="/demo" className="hidden text-sm font-medium text-slate-700 hover:text-slate-950 sm:block">{t('demo')}</Link>
                 <Link href="/#pricing" className="hidden text-sm font-medium text-slate-700 hover:text-slate-950 sm:block">{t('pricing')}</Link>
                 <Link href="/login" className="text-sm font-medium text-slate-700 hover:text-slate-950">{t('login')}</Link>
@@ -33,7 +37,7 @@ export function SiteFooter() {
         <footer className="bg-slate-900 text-slate-300">
             <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[2fr_1fr_1.4fr]">
                 <div>
-                    <p className="text-lg font-semibold text-white">Klaaro</p>
+                    <p className="font-serif text-2xl text-white">Klaaro</p>
                     <p className="mt-2 max-w-xs">{t('tagline')}</p>
                     <a href="mailto:hello@klaaro.be" className="mt-4 inline-block text-white underline underline-offset-4">hello@klaaro.be</a>
                 </div>

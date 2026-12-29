@@ -3,13 +3,13 @@ import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { Toaster } from 'sonner';
-import { Inter, Outfit } from "next/font/google";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import "../globals.css";
 import type { Metadata, Viewport } from "next";
 import GoogleAnalytics from '@/components/google-analytics';
 
-const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
-const outfit = Outfit({ subsets: ["latin"], variable: '--font-outfit' });
+const texte = Instrument_Sans({ subsets: ["latin"], variable: '--font-texte' });
+const titre = Newsreader({ subsets: ["latin"], axes: ['opsz'], variable: '--font-titre' });
 
 export const metadata: Metadata = {
     title: "Klaaro, vos factures prêtes pour Peppol",
@@ -22,17 +22,17 @@ export const metadata: Metadata = {
     },
     icons: {
         icon: [
-            { url: "/logo-klaaro.png" },
-            { url: "/logo-klaaro.png", sizes: "32x32", type: "image/png" },
-            { url: "/logo-klaaro.png", sizes: "16x16", type: "image/png" },
+            { url: "/icone-klaaro.png" },
+            { url: "/icone-klaaro.png", sizes: "32x32", type: "image/png" },
+            { url: "/icone-klaaro.png", sizes: "16x16", type: "image/png" },
         ],
-        shortcut: "/logo-klaaro.png",
-        apple: "/logo-klaaro.png",
+        shortcut: "/icone-klaaro.png",
+        apple: "/icone-klaaro.png",
     }
 };
 
 export const viewport: Viewport = {
-    themeColor: "#2563EB",
+    themeColor: "#f7f4ee",
     width: "device-width",
     initialScale: 1,
 };
@@ -58,7 +58,7 @@ export default async function LocaleLayout({
     const messages = await getMessages();
 
     return (
-        <html lang={locale} className={`${inter.variable} ${outfit.variable} antialiased bg-slate-50`} suppressHydrationWarning>
+        <html lang={locale} className={`${texte.variable} ${titre.variable} antialiased bg-slate-50`} suppressHydrationWarning>
             <GoogleAnalytics GA_MEASUREMENT_ID="G-MR1Z24DCKW" />
             <body className="min-h-screen pb-safe">
                 <NextIntlClientProvider messages={messages}>
